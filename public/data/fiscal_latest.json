@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-30T20:35:48+08:00",
+    "updated_at": "2026-12-30T21:05:37+08:00",
     "latest_period": "2026年1-11月",
     "data_source_status": "live",
     "schema_version": "1.0.0",
@@ -10,7 +10,7 @@
         "key": "mof",
         "name": "财政部国库司 月度财政收支情况",
         "status": "live",
-        "note": "已解析 20 期官方公告（本次新增 21 篇）"
+        "note": "已解析 20 期官方公告（本次新增 0 篇）"
       },
       {
         "key": "akshare",
