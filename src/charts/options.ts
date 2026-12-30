@@ -320,3 +320,47 @@ export function sparkOption(values: number[], color: string, fill: string): ECha
     ],
   };
 }
+
+/* ------------------------------------------------------------------ */
+/* 详情页通用折线（GC001 / 国债收益率 等）                               */
+/* ------------------------------------------------------------------ */
+export interface LineSpec {
+  name: string;
+  values: number[];
+  color: string;
+  width?: number;
+  dashed?: boolean;
+  endLabel?: boolean;
+}
+
+export function metricLineOption(dates: string[], lines: LineSpec[], p: Palette, digits = 3, unit = '%'): EChartsCoreOption {
+  const all = lines.flatMap((l) => l.values).filter((v) => Number.isFinite(v));
+  const span = Math.max(...all) - Math.min(...all) || 0.1;
+  const lo = Math.min(...all) - span * 0.12;
+  const hi = Math.max(...all) + span * 0.12;
+  return {
+    animationDuration: 500,
+    grid: { left: 4, right: lines.some((l) => l.endLabel) ? 40 : 8, top: lines.length > 1 ? 30 : 12, bottom: 6, containLabel: true },
+    legend: lines.length > 1 ? { top: 0, left: 0, itemWidth: 14, itemHeight: 3, itemGap: 12, textStyle: { color: p.ink2, fontSize: 11 } } : { show: false },
+    tooltip: { ...baseTooltip(p), valueFormatter: (v: number) => `${Number(v).toFixed(digits)}${unit}` },
+    dataZoom: [{ type: 'inside', minSpan: 20 }],
+    xAxis: { type: 'category', data: dates.map((d) => fmt.mdSlash(d)), boundaryGap: false, ...baseAxis(p), splitLine: { show: false } },
+    yAxis: {
+      type: 'value',
+      min: lo,
+      max: hi,
+      ...baseAxis(p),
+      axisLabel: { ...baseAxis(p).axisLabel, formatter: (v: number) => v.toFixed(digits > 2 ? 2 : digits) },
+    },
+    series: lines.map((l) => ({
+      name: l.name,
+      type: 'line',
+      data: l.values,
+      symbol: 'none',
+      smooth: 0.2,
+      lineStyle: { color: l.color, width: l.width ?? 1.8, type: l.dashed ? [5, 4] : 'solid' },
+      itemStyle: { color: l.color },
+      ...(l.endLabel ? { endLabel: { show: true, formatter: (v: any) => Number(v.value).toFixed(digits), color: l.color, fontSize: 10, fontFamily: FONT_NUM } } : {}),
+    })),
+  };
+}

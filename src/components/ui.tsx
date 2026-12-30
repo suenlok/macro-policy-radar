@@ -1,14 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { IconX } from './Icons';
+import { useBackHandler } from '../lib/backStack';
 
 export function SectionTitle({ title, sub, right }: { title: string; sub?: string; right?: ReactNode }) {
   return (
-    <div className="mb-2 mt-5 flex items-end justify-between px-1">
-      <div>
-        <h2 className="text-[13px] font-semibold tracking-wide text-ink">{title}</h2>
-        {sub && <p className="mt-0.5 text-2xs text-ink-3">{sub}</p>}
+    <div className="mb-2 mt-5 flex items-end justify-between gap-2 px-1">
+      <div className="min-w-0 flex-1">
+        <h2 className="truncate text-[13px] font-semibold tracking-wide text-ink">{title}</h2>
+        {sub && <p className="mt-0.5 text-2xs leading-snug text-ink-3">{sub}</p>}
       </div>
-      {right}
+      {right && <div className="shrink-0">{right}</div>}
     </div>
   );
 }
@@ -69,12 +70,7 @@ export function Sparkline({
 
 /** 底部弹出面板 */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  useBackHandler(open, onClose);
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true">

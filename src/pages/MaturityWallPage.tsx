@@ -27,18 +27,18 @@ export function MaturityWallPage({ data }: { data: LiquiditySnapshot }) {
   const hasEstimate = wallAll.some((w) => w.items?.some((i) => (i as { source?: string }).source === 'seed'));
 
   return (
-    <div className="px-4 pb-6 pt-3">
+    <div className="pb-6 pt-3">
       <div className="grid grid-cols-3 gap-2.5 animate-fade-up">
-        <Stat label="未来 7 个交易日" value={fmt.amt(total7)} unit="亿" />
+        <Stat label="近 7 交易日" value={fmt.amt(total7)} unit="亿" />
         <Stat label="未来 30 天" value={fmt.amt(total30)} unit="亿" />
         <Stat label="单日峰值" value={peak ? fmt.amt(peak.total_due) : '—'} unit={peak ? fmt.mdSlash(peak.date) : ''} />
       </div>
 
       <section className="card mt-3 px-3 pb-2 pt-3 animate-fade-up">
-        <div className="mb-1 flex items-center justify-between px-1">
-          <div>
-            <h2 className="text-[13px] font-semibold">滚动到期压力墙</h2>
-            <p className="text-2xs text-ink-3">点击柱子查看当日明细</p>
+        <div className="mb-1 flex items-center justify-between gap-2 px-1">
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-[13px] font-semibold">滚动到期压力墙</h2>
+            <p className="truncate text-2xs text-ink-3">点击柱子查看当日明细</p>
           </div>
           <Segmented
             id="wall-range"
@@ -73,7 +73,7 @@ export function MaturityWallPage({ data }: { data: LiquiditySnapshot }) {
             onClick={() => setSelected(i)}
             className={`pressable flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors ${selected === i ? 'bg-sunken' : ''}`}
           >
-            <div className="w-[52px] shrink-0">
+            <div className="w-[48px] shrink-0">
               <p className="num text-[13px] font-semibold">{fmt.mdSlash(w.date)}</p>
               <p className="text-2xs text-ink-3">{w.weekday}</p>
             </div>
@@ -91,8 +91,8 @@ export function MaturityWallPage({ data }: { data: LiquiditySnapshot }) {
                 ))}
               </div>
             </div>
-            <div className="w-[72px] shrink-0 text-right">
-              <p className={`num text-[14px] font-semibold ${w.total_due === 0 ? 'text-ink-3' : ''}`}>{fmt.amt(w.total_due)}</p>
+            <div className="w-[68px] shrink-0 text-right">
+              <p className={`num truncate text-[14px] font-semibold ${w.total_due === 0 ? 'text-ink-3' : ''}`}>{fmt.amt(w.total_due)}</p>
               <p className="text-2xs text-ink-3">{w.items?.length ?? 0} 笔</p>
             </div>
           </button>
@@ -124,7 +124,7 @@ function DayDetail({ day, wall, index }: { day: MaturityDay; wall: MaturityDay[]
       <div className="grid grid-cols-3 gap-2">
         <Stat label="当日到期" value={fmt.amt(day.total_due)} unit="亿" />
         <Stat label="到期笔数" value={String(items.length)} unit="笔" />
-        <Stat label="含当日 5 日累计" value={fmt.amt(cum5)} unit="亿" />
+        <Stat label="5 日累计" value={fmt.amt(cum5)} unit="亿" />
       </div>
       <div>
         <p className="eyebrow mb-2">到期明细</p>
@@ -143,7 +143,7 @@ function DayDetail({ day, wall, index }: { day: MaturityDay; wall: MaturityDay[]
                     {it.op_date} 操作 · 利率 {it.rate ? `${it.rate.toFixed(2)}%` : '—'}
                   </p>
                 </div>
-                <p className="num text-[15px] font-semibold">{fmt.amt(it.amount)}</p>
+                <p className="num shrink-0 text-[15px] font-semibold">{fmt.amt(it.amount)}</p>
               </div>
             ))}
           </div>
@@ -155,12 +155,12 @@ function DayDetail({ day, wall, index }: { day: MaturityDay; wall: MaturityDay[]
           {next5.map((w) => {
             const max = Math.max(1, ...next5.map((x) => x.total_due));
             return (
-              <div key={w.date} className="flex flex-1 flex-col items-center gap-1">
-                <span className="num text-2xs text-ink-2">{w.total_due >= 10000 ? `${(w.total_due / 10000).toFixed(1)}万` : fmt.amt(w.total_due)}</span>
+              <div key={w.date} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                <span className="num max-w-full truncate text-2xs text-ink-2">{w.total_due >= 10000 ? `${(w.total_due / 10000).toFixed(1)}万` : fmt.amt(w.total_due)}</span>
                 <div className="flex h-16 w-full items-end overflow-hidden rounded-md bg-sunken">
                   <span className={`w-full rounded-md ${w.date === day.date ? 'bg-navy dark:bg-accent' : 'bg-ink-3/50'}`} style={{ height: `${Math.max(4, (w.total_due / max) * 100)}%` }} />
                 </div>
-                <span className="num text-2xs text-ink-3">{fmt.mdSlash(w.date)}</span>
+                <span className="num whitespace-nowrap text-2xs text-ink-3">{fmt.mdSlash(w.date)}</span>
               </div>
             );
           })}
@@ -172,11 +172,11 @@ function DayDetail({ day, wall, index }: { day: MaturityDay; wall: MaturityDay[]
 
 function Stat({ label, value, unit }: { label: string; value: string; unit: string }) {
   return (
-    <div className="card px-3 py-2.5">
+    <div className="card min-w-0 overflow-hidden px-2.5 py-2">
       <p className="truncate text-2xs text-ink-3">{label}</p>
       <p className="mt-0.5 flex items-baseline gap-0.5">
-        <span className="num text-[17px] font-semibold tracking-tight">{value}</span>
-        <span className="num text-2xs text-ink-3">{unit}</span>
+        <span className="num truncate text-[15px] font-semibold tracking-tight sm:text-[17px]">{value}</span>
+        <span className="num shrink-0 whitespace-nowrap text-2xs text-ink-3">{unit}</span>
       </p>
     </div>
   );

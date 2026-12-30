@@ -37,14 +37,14 @@ export function Thermometer({
         ))}
         <span
           className="absolute top-1/2 h-[18px] w-[18px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-surface bg-ink shadow-lift transition-[left] duration-700 ease-out"
-          style={{ left: `${p}%` }}
+          style={{ left: `clamp(9px, ${p}%, calc(100% - 9px))` }}
           aria-label={`当前分位 ${fmt.pct(p)}%`}
         />
       </div>
-      <div className="mt-1.5 flex justify-between text-2xs text-ink-3 num">
-        <span>松 · {fmt.bp(minBp)}BP</span>
-        <span>当前 {fmt.bp(spreadBp)}BP</span>
-        <span>{fmt.bp(maxBp)}BP · 紧</span>
+      <div className="num mt-1.5 flex items-center justify-between gap-1 text-2xs text-ink-3">
+        <span className="whitespace-nowrap">松 {fmt.bp(minBp)}</span>
+        <span className="truncate font-medium text-ink-2">当前 {fmt.bp(spreadBp)}BP</span>
+        <span className="whitespace-nowrap">{fmt.bp(maxBp)} 紧</span>
       </div>
     </div>
   );

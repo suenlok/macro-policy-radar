@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { App as CapApp } from '@capacitor/app';
+import { isNative } from './lib/native';
+import { popBack } from './lib/backStack';
 import { useSettings } from './hooks/useSettings';
 import { useLiquidity } from './hooks/useLiquidity';
 import { usePullToRefresh } from './hooks/usePullToRefresh';
@@ -55,6 +58,29 @@ export default function App() {
     setTab(k);
     sessionStorage.setItem(TAB_KEY, k);
   };
+
+  // Android 返回键：先关详情页 / 面板 → 再回首页 → 最后退到后台
+  const goRef = useRef(go);
+  goRef.current = go;
+  const tabRef = useRef(tab);
+  tabRef.current = tab;
+  useEffect(() => {
+    if (!isNative()) return;
+    let remove: (() => void) | undefined;
+    let disposed = false;
+    void CapApp.addListener('backButton', () => {
+      if (popBack()) return;
+      if (tabRef.current !== 'radar') goRef.current('radar');
+      else void CapApp.minimizeApp();
+    }).then((h) => {
+      if (disposed) void h.remove();
+      else remove = () => void h.remove();
+    });
+    return () => {
+      disposed = true;
+      remove?.();
+    };
+  }, []);
 
   // 切换 Tab 时恢复各自滚动位置
   useEffect(() => {

@@ -10,7 +10,7 @@ import { useSettings } from '../hooks/useSettings';
 type View = 'corridor' | 'layer' | 'net';
 
 const VIEW_META: Record<View, { title: string; sub: string }> = {
-  corridor: { title: 'DR007 vs OMO 政策利率走廊', sub: '阴影 = 7D OMO ±10BP；虚线 = 政策利率；双指缩放查看区间' },
+  corridor: { title: 'DR007 vs OMO 政策利率走廊', sub: '阴影 = 7D OMO ±10BP · 支持双指缩放' },
   layer: { title: 'R007 − DR007 流动性分层', sub: '柱 = 分层利差（右轴 BP）；线 = 利率（左轴 %）' },
   net: { title: '净投放 × 10Y 国债收益率', sub: '柱 = 逆回购净投放（左轴 亿元）；线 = 10Y（右轴 %）' },
 };
@@ -32,7 +32,7 @@ export function TrendsPage({ data }: { data: LiquiditySnapshot }) {
   const rows = useMemo(() => [...hist].reverse(), [hist]);
 
   return (
-    <div className="px-4 pb-6 pt-3">
+    <div className="pb-6 pt-3">
       <div className="flex justify-center animate-fade-up">
         <Segmented
           id="trend-view"
@@ -54,9 +54,9 @@ export function TrendsPage({ data }: { data: LiquiditySnapshot }) {
         <EChart option={option} height={270} themeKey={`${themeKey}-${view}`} ariaLabel={VIEW_META[view].title} />
         <div className="mt-2 grid grid-cols-3 gap-2 border-t hairline px-1 pt-2.5">
           {stats.map((s) => (
-            <div key={s.label}>
-              <p className="text-2xs text-ink-3">{s.label}</p>
-              <p className={`num text-[14px] font-semibold ${s.tone ?? ''}`}>{s.value}</p>
+            <div key={s.label} className="min-w-0">
+              <p className="truncate text-2xs text-ink-3">{s.label}</p>
+              <p className={`num truncate text-[13.5px] font-semibold ${s.tone ?? ''}`}>{s.value}</p>
             </div>
           ))}
         </div>
@@ -104,7 +104,7 @@ function statsFor(view: View, h: HistoryPoint[]): { label: string; value: string
     return [
       { label: '60 日平均偏离', value: `${fmt.bp(avg(s))}BP`, tone: toneClass(avg(s)) },
       { label: '偏离区间', value: `${Math.min(...s).toFixed(0)} ~ ${Math.max(...s).toFixed(0)}` },
-      { label: '高于政策利率天数', value: `${above}/${s.length}` },
+      { label: '高于 OMO', value: `${above}/${s.length}` },
     ];
   }
   if (view === 'layer') {

@@ -24,12 +24,12 @@ const WEBHOOK_LABEL: Record<WebhookKind, string> = {
 function Row({ title, desc, right, children }: { title: ReactNode; desc?: ReactNode; right?: ReactNode; children?: ReactNode }) {
   return (
     <div className="px-4 py-3">
-      <div className="flex items-center gap-3">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="min-w-0 flex-1 basis-[120px]">
           <div className="text-[13.5px] font-medium">{title}</div>
           {desc && <div className="mt-0.5 text-2xs leading-relaxed text-ink-3">{desc}</div>}
         </div>
-        {right}
+        {right && <div className="shrink-0">{right}</div>}
       </div>
       {children}
     </div>
@@ -312,14 +312,14 @@ export function ReportPage({ data, alerts }: { data: LiquiditySnapshot; alerts: 
               if (e.target.value) update({ webhookKind: detectWebhookKind(e.target.value) });
             }}
           />
-          <div className="mt-2 flex items-center justify-between gap-2">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
             <Segmented
               id="seg-webhook"
               value={settings.webhookKind}
               options={(Object.keys(WEBHOOK_LABEL) as WebhookKind[]).filter((k) => k !== 'generic').map((k) => ({ value: k, label: WEBHOOK_LABEL[k] }))}
               onChange={(v) => update({ webhookKind: v })}
             />
-            <button type="button" id="btn-test-webhook" className="btn-ghost px-3 py-2 text-xs" disabled={testing === 'hook'} onClick={testWebhook}>
+            <button type="button" id="btn-test-webhook" className="btn-ghost shrink-0 px-3 py-2 text-xs" disabled={testing === 'hook'} onClick={testWebhook}>
               {testing === 'hook' ? '发送中…' : '测试推送'}
             </button>
           </div>

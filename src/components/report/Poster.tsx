@@ -84,12 +84,12 @@ export const Poster = forwardRef<HTMLDivElement, { data: LiquiditySnapshot }>(fu
                 <span className="text-[10px] font-medium text-ink-2">公开市场{net >= 0 ? '净投放' : '净回笼'}</span>
               </div>
               <div className="mt-1 flex items-baseline gap-1">
-                <span className={`num text-[40px] font-bold leading-none tracking-tighter ${net > 0 ? 'text-up' : net < 0 ? 'text-down' : 'text-ink'}`}>
+                <span className={`num ${Math.abs(net) >= 10000 ? 'text-[32px]' : 'text-[38px]'} font-bold leading-none tracking-tighter ${net > 0 ? 'text-up' : net < 0 ? 'text-down' : 'text-ink'}`}>
                   {fmt.amt(net, true)}
                 </span>
-                <span className="whitespace-nowrap text-[11px] font-medium text-ink-2">亿元</span>
+                <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-ink-2">亿元</span>
               </div>
-              <div className="num mt-1.5 text-[9px] text-ink-3">
+              <div className="num mt-1.5 truncate text-[9px] text-ink-3">
                 7D OMO {fmt.rate(om.rate_7d)}%{om.rate_on ? ` · 隔夜 ${fmt.rate(om.rate_on)}%` : ''}
               </div>
             </div>
@@ -138,7 +138,7 @@ export const Poster = forwardRef<HTMLDivElement, { data: LiquiditySnapshot }>(fu
             <div className="relative mt-2 h-[7px] rounded-full" style={{ background: 'linear-gradient(90deg, rgb(var(--c-down)) 0%, rgb(var(--c-down) / .55) 22%, rgb(var(--c-ink-3) / .45) 50%, rgb(var(--c-warn)) 76%, rgb(var(--c-up)) 100%)' }}>
               <span
                 className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-ink"
-                style={{ left: `${Math.min(100, Math.max(0, mm.tightness_percentile))}%` }}
+                style={{ left: `clamp(6px, ${Math.min(100, Math.max(0, mm.tightness_percentile))}%, calc(100% - 6px))` }}
               />
             </div>
             <div className="num mt-1.5 flex justify-between whitespace-nowrap text-[8.5px] text-ink-3">

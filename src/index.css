@@ -97,6 +97,8 @@
     @apply bg-bg text-ink font-sans antialiased;
     font-feature-settings: 'cv11', 'ss01';
     overscroll-behavior-y: none;
+    /* 兜底：超长不可断字符串（URL 等）在溢出时换行，不影响正常排版 */
+    overflow-wrap: break-word;
     /* 纸质纹理：极轻的噪点，避免大面积纯色平面 */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.16 0 0 0 0 0.26 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -135,7 +137,7 @@
     @apply text-xs text-ink-2;
   }
   .chip {
-    @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-2xs font-semibold num;
+    @apply inline-flex max-w-full items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-2xs font-semibold num;
   }
   .chip-up {
     @apply chip bg-up/10 text-up;
@@ -156,10 +158,10 @@
     @apply transition-transform duration-150 ease-out active:scale-[0.97];
   }
   .seg {
-    @apply inline-flex rounded-lg bg-sunken p-0.5 text-xs font-medium;
+    @apply inline-flex shrink-0 rounded-lg bg-sunken p-0.5 text-xs font-medium;
   }
   .seg > button {
-    @apply rounded-md px-3 py-1.5 text-ink-2 transition-colors duration-150;
+    @apply whitespace-nowrap rounded-md px-2.5 py-1.5 text-ink-2 transition-colors duration-150;
   }
   .seg > button[aria-pressed='true'] {
     @apply bg-surface text-ink shadow-card;
