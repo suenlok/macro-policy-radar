@@ -4,26 +4,34 @@ import { isNative } from './lib/native';
 import { popBack } from './lib/backStack';
 import { useSettings } from './hooks/useSettings';
 import { useLiquidity } from './hooks/useLiquidity';
+import { useFiscal } from './hooks/useFiscal';
 import { usePullToRefresh } from './hooks/usePullToRefresh';
-import { TABS, TabBar, TopBar, type TabKey } from './components/Chrome';
+import { FISCAL_TABS, MONETARY_TABS, TabBar, TopBar, type EngineKey, type FiscalTabKey, type TabKey } from './components/Chrome';
 import { Skeleton, ToastHost, toast } from './components/ui';
 import { IconArrowDown, IconRefresh } from './components/Icons';
 import { RadarPage } from './pages/RadarPage';
 import { MaturityWallPage } from './pages/MaturityWallPage';
 import { TrendsPage } from './pages/TrendsPage';
 import { ReportPage } from './pages/ReportPage';
+import { FiscalOverviewPage } from './pages/fiscal/FiscalOverviewPage';
+import { ProvincesPage } from './pages/fiscal/ProvincesPage';
+import { LocalDebtPage } from './pages/fiscal/LocalDebtPage';
+import { FiscalReportPage } from './pages/fiscal/FiscalReportPage';
 
+const ENGINE_KEY = 'radar.engine';
 const TAB_KEY = 'radar.tab';
-const TITLES: Record<TabKey, string> = {
-  radar: '今日雷达',
-  wall: '到期压力墙',
-  trend: '资金价格与趋势',
-  report: '早报 · 预警设置',
-};
+const FTAB_KEY = 'radar.ftab';
 
+function initialEngine(): EngineKey {
+  return sessionStorage.getItem(ENGINE_KEY) === 'fiscal' ? 'fiscal' : 'monetary';
+}
 function initialTab(): TabKey {
   const t = sessionStorage.getItem(TAB_KEY) as TabKey | null;
-  return t && TABS.some((x) => x.key === t) ? t : 'radar';
+  return t && MONETARY_TABS.some((x) => x.key === t) ? t : 'radar';
+}
+function initialFiscalTab(): FiscalTabKey {
+  const t = sessionStorage.getItem(FTAB_KEY) as FiscalTabKey | null;
+  return t && FISCAL_TABS.some((x) => x.key === t) ? t : 'overview';
 }
 
 function LoadingView() {
@@ -44,33 +52,56 @@ function LoadingView() {
 export default function App() {
   const { settings } = useSettings();
   const liq = useLiquidity(settings);
+  const fiscal = useFiscal(settings);
+
+  const [engine, setEngine] = useState<EngineKey>(initialEngine);
   const [tab, setTab] = useState<TabKey>(initialTab);
+  const [ftab, setFtab] = useState<FiscalTabKey>(initialFiscalTab);
   const scrollRef = useRef<HTMLElement>(null);
-  const positions = useRef<Partial<Record<TabKey, number>>>({});
+  const positions = useRef<Record<string, number>>({});
+
+  const activeKey = engine === 'monetary' ? `m:${tab}` : `f:${ftab}`;
 
   const refresh = async () => {
-    await liq.refresh();
+    await (engine === 'monetary' ? liq.refresh() : fiscal.refresh());
   };
   const { pull, active, progress } = usePullToRefresh(scrollRef, refresh);
 
-  const go = (k: TabKey) => {
-    if (scrollRef.current) positions.current[tab] = scrollRef.current.scrollTop;
+  const saveScroll = () => {
+    if (scrollRef.current) positions.current[activeKey] = scrollRef.current.scrollTop;
+  };
+
+  const switchEngine = (next: EngineKey) => {
+    if (next === engine) return;
+    saveScroll();
+    setEngine(next);
+    sessionStorage.setItem(ENGINE_KEY, next);
+  };
+
+  const goMonetary = (k: TabKey) => {
+    saveScroll();
     setTab(k);
     sessionStorage.setItem(TAB_KEY, k);
   };
 
-  // Android 返回键：先关详情页 / 面板 → 再回首页 → 最后退到后台
-  const goRef = useRef(go);
-  goRef.current = go;
-  const tabRef = useRef(tab);
-  tabRef.current = tab;
+  const goFiscal = (k: FiscalTabKey) => {
+    saveScroll();
+    setFtab(k);
+    sessionStorage.setItem(FTAB_KEY, k);
+  };
+
+  // Android 返回键：先关详情页 / 面板 → 再回当前引擎首页 → 最后退到后台
+  const stateRef = useRef({ engine, tab, ftab, goMonetary, goFiscal });
+  stateRef.current = { engine, tab, ftab, goMonetary, goFiscal };
   useEffect(() => {
     if (!isNative()) return;
     let remove: (() => void) | undefined;
     let disposed = false;
     void CapApp.addListener('backButton', () => {
       if (popBack()) return;
-      if (tabRef.current !== 'radar') goRef.current('radar');
+      const s = stateRef.current;
+      if (s.engine === 'monetary' && s.tab !== 'radar') s.goMonetary('radar');
+      else if (s.engine === 'fiscal' && s.ftab !== 'overview') s.goFiscal('overview');
       else void CapApp.minimizeApp();
     }).then((h) => {
       if (disposed) void h.remove();
@@ -82,26 +113,29 @@ export default function App() {
     };
   }, []);
 
-  // 切换 Tab 时恢复各自滚动位置
+  // 切换引擎 / Tab 时恢复各自滚动位置
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: positions.current[tab] ?? 0 });
-  }, [tab]);
+    scrollRef.current?.scrollTo({ top: positions.current[activeKey] ?? 0 });
+  }, [activeKey]);
 
   // 数据源回落提示（仅提示一次）
   const warned = useRef('');
+  const curWarnings = engine === 'monetary' ? liq.warnings : fiscal.warnings;
   useEffect(() => {
-    const w = liq.warnings[0];
+    const w = curWarnings[0];
     if (w && warned.current !== w) {
       warned.current = w;
       toast(w.length > 60 ? `${w.slice(0, 60)}…` : w);
     }
-  }, [liq.warnings]);
+  }, [curWarnings]);
 
-  const data = liq.data;
+  const isMonetary = engine === 'monetary';
+  const curStatus = isMonetary ? liq.data?.meta.data_source_status : fiscal.data?.meta.data_source_status;
+  const curRefreshing = isMonetary ? liq.refreshing : fiscal.refreshing;
 
   return (
-    <div className="mx-auto flex h-full max-w-[480px] flex-col bg-bg/40">
-      <TopBar title={TITLES[tab]} refreshing={liq.refreshing} onRefresh={() => void refresh()} status={data?.meta.data_source_status} />
+    <div className={`mx-auto flex h-full max-w-[480px] flex-col bg-bg/40 ${engine === 'fiscal' ? 'engine-fiscal' : ''}`}>
+      <TopBar engine={engine} onEngineChange={switchEngine} refreshing={curRefreshing} onRefresh={() => void refresh()} status={curStatus} />
 
       <main ref={scrollRef} className="scroll-area relative flex-1 overflow-y-auto overscroll-contain">
         {/* 下拉刷新指示器 */}
@@ -122,28 +156,65 @@ export default function App() {
         </div>
 
         <div className="px-4 pb-6" style={{ transform: pull ? `translateY(${pull}px)` : undefined, transition: pull === 0 || active ? 'transform .25s' : 'none' }}>
-          {!data && liq.loading && <LoadingView />}
-          {!data && !liq.loading && (
-            <div className="card card-pad mt-6 text-center">
-              <p className="text-sm font-semibold">数据加载失败</p>
-              <p className="mt-1 text-xs text-ink-3">{liq.error ?? '无可用数据'}</p>
-              <button type="button" className="btn-primary mt-4 w-full" onClick={() => void refresh()}>
-                重试
-              </button>
-            </div>
-          )}
-          {data && (
-            <div key={tab}>
-              {tab === 'radar' && <RadarPage data={data} origin={liq.origin} fetchedAt={liq.fetchedAt} alerts={liq.alerts} onNavigate={go} />}
-              {tab === 'wall' && <MaturityWallPage data={data} />}
-              {tab === 'trend' && <TrendsPage data={data} />}
-              {tab === 'report' && <ReportPage data={data} alerts={liq.alerts} />}
-            </div>
+          {isMonetary ? (
+            <>
+              {!liq.data && liq.loading && <LoadingView />}
+              {!liq.data && !liq.loading && (
+                <div className="card card-pad mt-6 text-center">
+                  <p className="text-sm font-semibold">流动性数据加载失败</p>
+                  <p className="mt-1 text-xs text-ink-3">{liq.error ?? '无可用数据'}</p>
+                  <button type="button" className="btn-primary mt-4 w-full" onClick={() => void liq.refresh()}>
+                    重试
+                  </button>
+                </div>
+              )}
+              {liq.data && (
+                <div key={`m-${tab}`}>
+                  {tab === 'radar' && <RadarPage data={liq.data} origin={liq.origin} fetchedAt={liq.fetchedAt} alerts={liq.alerts} onNavigate={goMonetary} />}
+                  {tab === 'wall' && <MaturityWallPage data={liq.data} />}
+                  {tab === 'trend' && <TrendsPage data={liq.data} />}
+                  {tab === 'report' && <ReportPage data={liq.data} alerts={liq.alerts} />}
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              {!fiscal.data && fiscal.loading && <LoadingView />}
+              {!fiscal.data && !fiscal.loading && (
+                <div className="card card-pad mt-6 text-center">
+                  <p className="text-sm font-semibold">财政数据加载失败</p>
+                  <p className="mt-1 text-xs text-ink-3">{fiscal.error ?? '无可用数据'}</p>
+                  <button type="button" className="btn-primary mt-4 w-full" onClick={() => void fiscal.refresh()}>
+                    重试
+                  </button>
+                </div>
+              )}
+              {fiscal.data && (
+                <div key={`f-${ftab}`}>
+                  {ftab === 'overview' && (
+                    <FiscalOverviewPage
+                      data={fiscal.data}
+                      origin={fiscal.origin}
+                      fetchedAt={fiscal.fetchedAt}
+                      alerts={fiscal.alerts}
+                      onNavigateReport={() => goFiscal('fiscal_report')}
+                    />
+                  )}
+                  {ftab === 'provinces' && <ProvincesPage data={fiscal.data} />}
+                  {ftab === 'debt' && <LocalDebtPage data={fiscal.data} />}
+                  {ftab === 'fiscal_report' && <FiscalReportPage data={fiscal.data} alerts={fiscal.alerts} />}
+                </div>
+              )}
+            </>
           )}
         </div>
       </main>
 
-      <TabBar active={tab} onChange={go} />
+      {isMonetary ? (
+        <TabBar items={MONETARY_TABS} active={tab} onChange={goMonetary} />
+      ) : (
+        <TabBar items={FISCAL_TABS} active={ftab} onChange={goFiscal} />
+      )}
       <ToastHost />
     </div>
   );

@@ -1,0 +1,1010 @@
+{
+  "2026-11": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202612/t20261218_4006919.htm",
+    "year": 2026,
+    "month": 11,
+    "ym": "2026-11",
+    "period": "2026年1-11月",
+    "general_rev_ytd": 209592.0,
+    "general_rev_yoy": 4.5,
+    "tax_rev_ytd": 174121.0,
+    "tax_rev_yoy": 5.6,
+    "non_tax_rev_ytd": 35471.0,
+    "non_tax_yoy": -0.6,
+    "general_exp_ytd": 250293.0,
+    "general_exp_yoy": 0.7,
+    "fund_rev_ytd": 34752.0,
+    "fund_rev_yoy": -13.7,
+    "fund_exp_ytd": 80004.0,
+    "fund_exp_yoy": -13.2,
+    "land_sales_ytd": 22557.0,
+    "land_sales_yoy": -22.5,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 66998.0,
+        "yoy": 5.3
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 42428.0,
+        "yoy": 5.5
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 17968.0,
+        "yoy": 22.3
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 15083.0,
+        "yoy": -3.6
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 4907.0,
+        "yoy": 21.3
+      }
+    ]
+  },
+  "2026-10": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202611/t20261119_4004986.htm",
+    "year": 2026,
+    "month": 10,
+    "ym": "2026-10",
+    "period": "2026年1-10月",
+    "general_rev_ytd": 195671.0,
+    "general_rev_yoy": 4.9,
+    "tax_rev_ytd": 162622.0,
+    "tax_rev_yoy": 6.0,
+    "non_tax_rev_ytd": 33049.0,
+    "non_tax_yoy": -0.2,
+    "general_exp_ytd": 228042.0,
+    "general_exp_yoy": 1.0,
+    "fund_rev_ytd": 29123.0,
+    "fund_rev_yoy": -15.5,
+    "fund_exp_ytd": 69746.0,
+    "fund_exp_yoy": -13.8,
+    "land_sales_ytd": 18526.0,
+    "land_sales_yoy": -25.8,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 61996.0,
+        "yoy": 5.3
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 41480.0,
+        "yoy": 5.9
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 16428.0,
+        "yoy": 22.9
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 13917.0,
+        "yoy": -3.3
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 4712.0,
+        "yoy": 24.6
+      }
+    ]
+  },
+  "2026-09": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202610/t20261023_4003380.htm",
+    "year": 2026,
+    "month": 9,
+    "ym": "2026-09",
+    "period": "2026年1-9月",
+    "general_rev_ytd": 172292.0,
+    "general_rev_yoy": 5.1,
+    "tax_rev_ytd": 140706.0,
+    "tax_rev_yoy": 6.1,
+    "non_tax_rev_ytd": 31586.0,
+    "non_tax_yoy": 1.2,
+    "general_exp_ytd": 210199.0,
+    "general_exp_yoy": 1.0,
+    "fund_rev_ytd": 25010.0,
+    "fund_rev_yoy": -18.6,
+    "fund_exp_ytd": 62754.0,
+    "fund_exp_yoy": -16.2,
+    "land_sales_ytd": 16087.0,
+    "land_sales_yoy": -27.9,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 55416.0,
+        "yoy": 6.0
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 34832.0,
+        "yoy": 7.1
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 13464.0,
+        "yoy": 14.1
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 12402.0,
+        "yoy": -4.1
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 4121.0,
+        "yoy": 31.1
+      }
+    ]
+  },
+  "2026-08": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202609/t20260918_3997709.htm",
+    "year": 2026,
+    "month": 8,
+    "ym": "2026-08",
+    "period": "2026年1-8月",
+    "general_rev_ytd": 156633.0,
+    "general_rev_yoy": 5.7,
+    "tax_rev_ytd": 129104.0,
+    "tax_rev_yoy": 6.6,
+    "non_tax_rev_ytd": 27529.0,
+    "non_tax_yoy": 1.5,
+    "general_exp_ytd": 181451.0,
+    "general_exp_yoy": 1.2,
+    "fund_rev_ytd": 21419.0,
+    "fund_rev_yoy": -19.0,
+    "fund_exp_ytd": 51948.0,
+    "fund_exp_yoy": -17.0,
+    "land_sales_ytd": 13753.0,
+    "land_sales_yoy": -28.6,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 50179.0,
+        "yoy": 5.9
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 33786.0,
+        "yoy": 7.3
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 12080.0,
+        "yoy": 14.5
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 11111.0,
+        "yoy": -3.6
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 3858.0,
+        "yoy": 35.6
+      }
+    ]
+  },
+  "2026-07": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202608/t20260814_3995497.htm",
+    "year": 2026,
+    "month": 7,
+    "ym": "2026-07",
+    "period": "2026年1-7月",
+    "general_rev_ytd": 143696.0,
+    "general_rev_yoy": 5.8,
+    "tax_rev_ytd": 118381.0,
+    "tax_rev_yoy": 6.7,
+    "non_tax_rev_ytd": 25315.0,
+    "non_tax_yoy": 1.6,
+    "general_exp_ytd": 162889.0,
+    "general_exp_yoy": 1.3,
+    "fund_rev_ytd": 18219.0,
+    "fund_rev_yoy": -21.2,
+    "fund_exp_ytd": 45410.0,
+    "fund_exp_yoy": -16.4,
+    "land_sales_ytd": 11731.0,
+    "land_sales_yoy": -30.8,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 45149.0,
+        "yoy": 6.1
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 32769.0,
+        "yoy": 7.2
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 10662.0,
+        "yoy": 14.9
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 9984.0,
+        "yoy": -2.2
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 3530.0,
+        "yoy": 38.0
+      }
+    ]
+  },
+  "2026-06": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202607/t20260722_3993943.htm",
+    "year": 2026,
+    "month": 6,
+    "ym": "2026-06",
+    "period": "2026年1-6月",
+    "general_rev_ytd": 121047.0,
+    "general_rev_yoy": 4.7,
+    "tax_rev_ytd": 97865.0,
+    "tax_rev_yoy": 5.3,
+    "non_tax_rev_ytd": 23182.0,
+    "non_tax_yoy": 2.3,
+    "general_exp_ytd": 143329.0,
+    "general_exp_yoy": 1.5,
+    "fund_rev_ytd": 15244.0,
+    "fund_rev_yoy": -21.6,
+    "fund_exp_ytd": 38705.0,
+    "fund_exp_yoy": -16.4,
+    "land_sales_ytd": 9778.0,
+    "land_sales_yoy": -31.5,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 38581.0,
+        "yoy": 6.0
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 25880.0,
+        "yoy": 3.9
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 8982.0,
+        "yoy": 13.1
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 8673.0,
+        "yoy": -3.4
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 2752.0,
+        "yoy": 40.9
+      }
+    ]
+  },
+  "2026-05": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202606/t20260622_3992033.htm",
+    "year": 2026,
+    "month": 5,
+    "ym": "2026-05",
+    "period": "2026年1-5月",
+    "general_rev_ytd": 100465.0,
+    "general_rev_yoy": 4.0,
+    "tax_rev_ytd": 82617.0,
+    "tax_rev_yoy": 4.4,
+    "non_tax_rev_ytd": 17848.0,
+    "non_tax_yoy": 2.2,
+    "general_exp_ytd": 113877.0,
+    "general_exp_yoy": 0.8,
+    "fund_rev_ytd": 12518.0,
+    "fund_rev_yoy": -19.2,
+    "fund_exp_ytd": 30734.0,
+    "fund_exp_yoy": -4.3,
+    "land_sales_ytd": 8048.0,
+    "land_sales_yoy": -28.7,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 32765.0,
+        "yoy": 6.2
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 21880.0,
+        "yoy": 0.2
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 7375.0,
+        "yoy": 12.2
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 7488.0,
+        "yoy": -3.1
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 2426.0,
+        "yoy": 35.8
+      }
+    ]
+  },
+  "2026-04": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202605/t20260515_3989956.htm",
+    "year": 2026,
+    "month": 4,
+    "ym": "2026-04",
+    "period": "2026年1-4月",
+    "general_rev_ytd": 83404.0,
+    "general_rev_yoy": 3.5,
+    "tax_rev_ytd": 68097.0,
+    "tax_rev_yoy": 3.9,
+    "non_tax_rev_ytd": 15307.0,
+    "non_tax_yoy": 1.6,
+    "general_exp_ytd": 94809.0,
+    "general_exp_yoy": 1.3,
+    "fund_rev_ytd": 10208.0,
+    "fund_rev_yoy": -18.9,
+    "fund_exp_ytd": 25431.0,
+    "fund_exp_yoy": -2.7,
+    "land_sales_ytd": 6801.0,
+    "land_sales_yoy": -27.2,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 27806.0,
+        "yoy": 5.9
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 17249.0,
+        "yoy": -0.5
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 6031.0,
+        "yoy": 12.2
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 6286.0,
+        "yoy": -3.3
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 2063.0,
+        "yoy": 27.8
+      }
+    ]
+  },
+  "2026-03": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202604/t20260424_3988324.htm",
+    "year": 2026,
+    "month": 3,
+    "ym": "2026-03",
+    "period": "2026年1-3月",
+    "general_rev_ytd": 61613.0,
+    "general_rev_yoy": 2.4,
+    "tax_rev_ytd": 48505.0,
+    "tax_rev_yoy": 2.2,
+    "non_tax_rev_ytd": 13108.0,
+    "non_tax_yoy": 2.9,
+    "general_exp_ytd": 74706.0,
+    "general_exp_yoy": 2.6,
+    "fund_rev_ytd": 7751.0,
+    "fund_rev_yoy": -16.2,
+    "fund_exp_ytd": 20387.0,
+    "fund_exp_yoy": 3.1,
+    "land_sales_ytd": 5176.0,
+    "land_sales_yoy": -24.4,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 21473.0,
+        "yoy": 4.9
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 10369.0,
+        "yoy": -5.6
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 5018.0,
+        "yoy": 10.5
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 4990.0,
+        "yoy": -4.5
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 1417.0,
+        "yoy": 31.9
+      }
+    ]
+  },
+  "2026-02": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202603/t20260319_3985695.htm",
+    "year": 2026,
+    "month": 2,
+    "ym": "2026-02",
+    "period": "2026年1-2月",
+    "general_rev_ytd": 44154.0,
+    "general_rev_yoy": 0.7,
+    "tax_rev_ytd": 36393.0,
+    "tax_rev_yoy": 0.1,
+    "non_tax_rev_ytd": 7761.0,
+    "non_tax_yoy": 3.4,
+    "general_exp_ytd": 46706.0,
+    "general_exp_yoy": 3.6,
+    "fund_rev_ytd": 5363.0,
+    "fund_rev_yoy": -16.0,
+    "fund_exp_ytd": 13174.0,
+    "fund_exp_yoy": 16.0,
+    "land_sales_ytd": 3547.0,
+    "land_sales_yoy": -25.2,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 15838.0,
+        "yoy": 4.7
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 8759.0,
+        "yoy": -3.9
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 3846.0,
+        "yoy": -6.9
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 3827.0,
+        "yoy": -6.2
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 1143.0,
+        "yoy": 34.7
+      }
+    ]
+  },
+  "2025-11": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202512/t20251217_3979392.htm",
+    "year": 2025,
+    "month": 11,
+    "ym": "2025-11",
+    "period": "2025年1-11月",
+    "general_rev_ytd": 200516.0,
+    "general_rev_yoy": 0.8,
+    "tax_rev_ytd": 164814.0,
+    "tax_rev_yoy": 1.8,
+    "non_tax_rev_ytd": 35702.0,
+    "non_tax_yoy": -3.7,
+    "general_exp_ytd": 248538.0,
+    "general_exp_yoy": 1.4,
+    "fund_rev_ytd": 40274.0,
+    "fund_rev_yoy": -4.9,
+    "fund_exp_ytd": 92124.0,
+    "fund_exp_yoy": 13.7,
+    "land_sales_ytd": 29119.0,
+    "land_sales_yoy": -10.7,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 63629.0,
+        "yoy": 3.9
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 40234.0,
+        "yoy": 1.7
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 14689.0,
+        "yoy": 11.5
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 15639.0,
+        "yoy": 2.5
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 4044.0,
+        "yoy": 27.0
+      }
+    ]
+  },
+  "2025-10": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202511/t20251117_3976517.htm",
+    "year": 2025,
+    "month": 10,
+    "ym": "2025-10",
+    "period": "2025年1-10月",
+    "general_rev_ytd": 186490.0,
+    "general_rev_yoy": 0.8,
+    "tax_rev_ytd": 153364.0,
+    "tax_rev_yoy": 1.7,
+    "non_tax_rev_ytd": 33126.0,
+    "non_tax_yoy": -3.1,
+    "general_exp_ytd": 225825.0,
+    "general_exp_yoy": 2.0,
+    "fund_rev_ytd": 34473.0,
+    "fund_rev_yoy": -2.8,
+    "fund_exp_ytd": 80892.0,
+    "fund_exp_yoy": 15.4,
+    "land_sales_ytd": 24982.0,
+    "land_sales_yoy": -7.4,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 58858.0,
+        "yoy": 4.0
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 39182.0,
+        "yoy": 1.9
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 13363.0,
+        "yoy": 11.5
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 14390.0,
+        "yoy": 2.4
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 3781.0,
+        "yoy": 29.5
+      }
+    ]
+  },
+  "2025-09": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202510/t20251017_3974400.htm",
+    "year": 2025,
+    "month": 9,
+    "ym": "2025-09",
+    "period": "2025年1-9月",
+    "general_rev_ytd": 163876.0,
+    "general_rev_yoy": 0.5,
+    "tax_rev_ytd": 132664.0,
+    "tax_rev_yoy": 0.7,
+    "non_tax_rev_ytd": 31212.0,
+    "non_tax_yoy": -0.4,
+    "general_exp_ytd": 208064.0,
+    "general_exp_yoy": 3.1,
+    "fund_rev_ytd": 30717.0,
+    "fund_rev_yoy": -0.5,
+    "fund_exp_ytd": 74924.0,
+    "fund_exp_yoy": 23.9,
+    "land_sales_ytd": 22302.0,
+    "land_sales_yoy": -4.2,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 52271.0,
+        "yoy": 3.6
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 32527.0,
+        "yoy": 0.8
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 11799.0,
+        "yoy": 9.7
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 12934.0,
+        "yoy": 2.2
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 3142.0,
+        "yoy": 34.5
+      }
+    ]
+  },
+  "2025-08": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202509/t20250917_3972555.htm",
+    "year": 2025,
+    "month": 8,
+    "ym": "2025-08",
+    "period": "2025年1-8月",
+    "general_rev_ytd": 148198.0,
+    "general_rev_yoy": 0.3,
+    "tax_rev_ytd": 838.0,
+    "tax_rev_yoy": 0.7,
+    "non_tax_rev_ytd": 27113.0,
+    "non_tax_yoy": 1.5,
+    "general_exp_ytd": 179324.0,
+    "general_exp_yoy": 3.1,
+    "fund_rev_ytd": 26449.0,
+    "fund_rev_yoy": -1.4,
+    "fund_exp_ytd": 62602.0,
+    "fund_exp_yoy": 30.0,
+    "land_sales_ytd": 19263.0,
+    "land_sales_yoy": -4.7,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 47389.0,
+        "yoy": 3.2
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 31477.0,
+        "yoy": 0.3
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 10547.0,
+        "yoy": 8.9
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 11523.0,
+        "yoy": 2.0
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 2844.0,
+        "yoy": 27.4
+      }
+    ]
+  },
+  "2025-07": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202508/t20250819_3970405.htm",
+    "year": 2025,
+    "month": 7,
+    "ym": "2025-07",
+    "period": "2025年1-7月",
+    "general_rev_ytd": 135839.0,
+    "general_rev_yoy": 0.1,
+    "tax_rev_ytd": 110933.0,
+    "tax_rev_yoy": -0.3,
+    "non_tax_rev_ytd": 24906.0,
+    "non_tax_yoy": 2.0,
+    "general_exp_ytd": 160737.0,
+    "general_exp_yoy": 3.4,
+    "fund_rev_ytd": 23124.0,
+    "fund_rev_yoy": -0.7,
+    "fund_exp_ytd": 54287.0,
+    "fund_exp_yoy": 31.7,
+    "land_sales_ytd": 16950.0,
+    "land_sales_yoy": -4.6,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 42551.0,
+        "yoy": 3.0
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 30566.0,
+        "yoy": -0.4
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 9279.0,
+        "yoy": 8.8
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 10213.0,
+        "yoy": 2.1
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 2559.0,
+        "yoy": 20.7
+      }
+    ]
+  },
+  "2025-06": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202507/t20250725_3968635.htm",
+    "year": 2025,
+    "month": 6,
+    "ym": "2025-06",
+    "period": "2025年1-6月",
+    "general_rev_ytd": 115566.0,
+    "general_rev_yoy": -0.3,
+    "tax_rev_ytd": 92915.0,
+    "tax_rev_yoy": -1.2,
+    "non_tax_rev_ytd": 22651.0,
+    "non_tax_yoy": 3.7,
+    "general_exp_ytd": 141271.0,
+    "general_exp_yoy": 3.4,
+    "fund_rev_ytd": 19442.0,
+    "fund_rev_yoy": -2.4,
+    "fund_exp_ytd": 46273.0,
+    "fund_exp_yoy": 30.0,
+    "land_sales_ytd": 14271.0,
+    "land_sales_yoy": -6.5,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 36393.0,
+        "yoy": 2.8
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 24910.0,
+        "yoy": -1.9
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 7945.0,
+        "yoy": 8.0
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 8980.0,
+        "yoy": 1.7
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 1953.0,
+        "yoy": 19.7
+      }
+    ]
+  },
+  "2025-05": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202506/t20250620_3966204.htm",
+    "year": 2025,
+    "month": 5,
+    "ym": "2025-05",
+    "period": "2025年1-5月",
+    "general_rev_ytd": 96623.0,
+    "general_rev_yoy": -0.3,
+    "tax_rev_ytd": 79156.0,
+    "tax_rev_yoy": -1.6,
+    "non_tax_rev_ytd": 17467.0,
+    "non_tax_yoy": 6.2,
+    "general_exp_ytd": 112953.0,
+    "general_exp_yoy": 4.2,
+    "fund_rev_ytd": 15483.0,
+    "fund_rev_yoy": -6.9,
+    "fund_exp_ytd": 32125.0,
+    "fund_exp_yoy": 16.0,
+    "land_sales_ytd": 11281.0,
+    "land_sales_yoy": -11.9,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 30850.0,
+        "yoy": 2.4
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 21826.0,
+        "yoy": -2.5
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 6572.0,
+        "yoy": 8.2
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 7729.0,
+        "yoy": 1.6
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 1787.0,
+        "yoy": 18.8
+      }
+    ]
+  },
+  "2025-04": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202505/t20250520_3964136.htm",
+    "year": 2025,
+    "month": 4,
+    "ym": "2025-04",
+    "period": "2025年1-4月",
+    "general_rev_ytd": 80616.0,
+    "general_rev_yoy": -0.4,
+    "tax_rev_ytd": 65556.0,
+    "tax_rev_yoy": -2.1,
+    "non_tax_rev_ytd": 15060.0,
+    "non_tax_yoy": 7.7,
+    "general_exp_ytd": 93581.0,
+    "general_exp_yoy": 4.6,
+    "fund_rev_ytd": 12586.0,
+    "fund_rev_yoy": -6.7,
+    "fund_exp_ytd": 26136.0,
+    "fund_exp_yoy": 17.7,
+    "land_sales_ytd": 9340.0,
+    "land_sales_yoy": -11.4,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 26254.0,
+        "yoy": 1.8
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 17341.0,
+        "yoy": -3.1
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 5376.0,
+        "yoy": 7.4
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 6502.0,
+        "yoy": 1.8
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 1614.0,
+        "yoy": 18.9
+      }
+    ]
+  },
+  "2025-03": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202504/t20250418_3962244.htm",
+    "year": 2025,
+    "month": 3,
+    "ym": "2025-03",
+    "period": "2025年1-3月",
+    "general_rev_ytd": 60189.0,
+    "general_rev_yoy": -1.1,
+    "tax_rev_ytd": 47450.0,
+    "tax_rev_yoy": -3.5,
+    "non_tax_rev_ytd": 12739.0,
+    "non_tax_yoy": 8.8,
+    "general_exp_ytd": 72815.0,
+    "general_exp_yoy": 4.2,
+    "fund_rev_ytd": 9247.0,
+    "fund_rev_yoy": -11.0,
+    "fund_exp_ytd": 19769.0,
+    "fund_exp_yoy": 11.1,
+    "land_sales_ytd": 6849.0,
+    "land_sales_yoy": -15.9,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 20467.0,
+        "yoy": 2.1
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 10980.0,
+        "yoy": -6.8
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 4540.0,
+        "yoy": 7.1
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 5222.0,
+        "yoy": 2.2
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 1075.0,
+        "yoy": 21.1
+      }
+    ]
+  },
+  "2025-02": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202503/t20250324_3960418.htm",
+    "year": 2025,
+    "month": 2,
+    "ym": "2025-02",
+    "period": "2025年1-2月",
+    "general_rev_ytd": 43856.0,
+    "general_rev_yoy": -1.6,
+    "tax_rev_ytd": 36349.0,
+    "tax_rev_yoy": -3.9,
+    "non_tax_rev_ytd": 7507.0,
+    "non_tax_yoy": 11.0,
+    "general_exp_ytd": 45096.0,
+    "general_exp_yoy": 3.4,
+    "fund_rev_ytd": 6381.0,
+    "fund_rev_yoy": -10.7,
+    "fund_exp_ytd": 11358.0,
+    "fund_exp_yoy": 1.2,
+    "land_sales_ytd": 4744.0,
+    "land_sales_yoy": -15.7,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 15128.0,
+        "yoy": 1.1
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 9113.0,
+        "yoy": -10.4
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 4134.0,
+        "yoy": 26.7
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 4079.0,
+        "yoy": 0.3
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 849.0,
+        "yoy": 16.9
+      }
+    ]
+  },
+  "2024-09": {
+    "url": "https://gks.mof.gov.cn/tongjishuju/202410/t20241025_3946291.htm",
+    "year": 2024,
+    "month": 9,
+    "ym": "2024-09",
+    "period": "2024年1-9月",
+    "general_rev_ytd": 163059.0,
+    "general_rev_yoy": -2.2,
+    "tax_rev_ytd": 131715.0,
+    "tax_rev_yoy": -5.3,
+    "non_tax_rev_ytd": 31344.0,
+    "non_tax_yoy": 13.5,
+    "general_exp_ytd": 201779.0,
+    "general_exp_yoy": 2.0,
+    "fund_rev_ytd": 30861.0,
+    "fund_rev_yoy": -20.2,
+    "fund_exp_ytd": 60448.0,
+    "fund_exp_yoy": -8.9,
+    "land_sales_ytd": 23287.0,
+    "land_sales_yoy": -24.6,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 50473.0,
+        "yoy": -5.6
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 32263.0,
+        "yoy": -4.3
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 10758.0,
+        "yoy": -4.9
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 12661.0,
+        "yoy": 1.6
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 2336.0,
+        "yoy": -22.9
+      }
+    ]
+  }
+}

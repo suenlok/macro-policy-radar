@@ -1,0 +1,3025 @@
+{
+  "meta": {
+    "updated_at": "2026-12-30T20:35:48+08:00",
+    "latest_period": "2026年1-11月",
+    "data_source_status": "live",
+    "schema_version": "1.0.0",
+    "generator": "fetch_fiscal_data.py",
+    "sources": [
+      {
+        "key": "mof",
+        "name": "财政部国库司 月度财政收支情况",
+        "status": "live",
+        "note": "已解析 20 期官方公告（本次新增 21 篇）"
+      },
+      {
+        "key": "akshare",
+        "name": "akshare 宏观财政收入序列",
+        "status": "live",
+        "note": "获取 36 期历史月度收入"
+      },
+      {
+        "key": "provinces",
+        "name": "31 省市财政执行与地方债",
+        "status": "fallback",
+        "note": "实盘 0 省 · CSV 校对 0 省 · 基线模型 31 省"
+      },
+      {
+        "key": "local_debt",
+        "name": "地方政府债发行进度与 12 月到期墙",
+        "status": "fallback",
+        "note": "按 31 省额度汇总与历史到期季节性模型推算（可在 CSV 校对各省发行额）"
+      }
+    ],
+    "notes": [
+      "全国两本账及五大税种优先直取财政部月度官方公告；1 月数据财政部与 2 月合报，序列中 1 月以平滑值补全。",
+      "31 省市与地方债到期默认含基线估算项，可通过 data/provincial_overrides.csv 随时填入各省厅月报覆盖并自动重算指标。"
+    ]
+  },
+  "national_overview": {
+    "general_rev_ytd": 209592.0,
+    "general_rev_yoy": 4.5,
+    "general_rev_progress": 92.4,
+    "tax_rev_ytd": 174121.0,
+    "tax_rev_yoy": 5.6,
+    "non_tax_rev_ytd": 35471.0,
+    "non_tax_yoy": -0.6,
+    "non_tax_share": 16.92,
+    "general_exp_ytd": 250293.0,
+    "general_exp_yoy": 0.7,
+    "general_exp_progress": 83.9,
+    "fund_rev_ytd": 34752.0,
+    "fund_rev_yoy": -13.7,
+    "fund_exp_ytd": 80004.0,
+    "fund_exp_yoy": -13.2,
+    "land_sales_ytd": 22557.0,
+    "land_sales_yoy": -22.5,
+    "broad_deficit_ytd": -85953.0,
+    "scissor_gap_pp": 6.2,
+    "budget_general_rev": 226800.0,
+    "budget_general_exp": 298500.0,
+    "tax_breakdown": [
+      {
+        "name": "增值税",
+        "amount_ytd": 66998.0,
+        "yoy": 5.3,
+        "share": 38.5
+      },
+      {
+        "name": "企业所得税",
+        "amount_ytd": 42428.0,
+        "yoy": 5.5,
+        "share": 24.4
+      },
+      {
+        "name": "个人所得税",
+        "amount_ytd": 17968.0,
+        "yoy": 22.3,
+        "share": 10.3
+      },
+      {
+        "name": "消费税",
+        "amount_ytd": 15083.0,
+        "yoy": -3.6,
+        "share": 8.7
+      },
+      {
+        "name": "印花税",
+        "amount_ytd": 4907.0,
+        "yoy": 21.3,
+        "share": 2.8
+      }
+    ]
+  },
+  "provinces_31": [
+    {
+      "code": "GD",
+      "name": "广东",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 12480.0,
+      "general_rev_yoy": 1.8,
+      "general_exp_ytd": 16240.0,
+      "general_exp_yoy": 1.2,
+      "tax_rev_ytd": 9684.5,
+      "land_sales_ytd": 3120.0,
+      "self_sufficiency_rate": 76.8,
+      "tax_ratio": 77.6,
+      "land_dependency_ratio": 20.0,
+      "special_bond_issued": 3971.7,
+      "special_bond_quota": 4120,
+      "special_bond_progress": 96.4,
+      "refinancing_bond_issued": 2480.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 1.3,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 1.3,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 1.4,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.2,
+          "exp_yoy": 0.9
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 0.8,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 1.2,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.0,
+          "exp_yoy": 0.9
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 1.7,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.8,
+          "exp_yoy": 1.2
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "JS",
+      "name": "江苏",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 9160.0,
+      "general_rev_yoy": 2.4,
+      "general_exp_ytd": 13450.0,
+      "general_exp_yoy": 1.6,
+      "tax_rev_ytd": 7273.0,
+      "land_sales_ytd": 3680.0,
+      "self_sufficiency_rate": 68.1,
+      "tax_ratio": 79.4,
+      "land_dependency_ratio": 28.7,
+      "special_bond_issued": 3113.5,
+      "special_bond_quota": 3250,
+      "special_bond_progress": 95.8,
+      "refinancing_bond_issued": 2240.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 3.1,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.3,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.6
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "ZJ",
+      "name": "浙江",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 7980.0,
+      "general_rev_yoy": 2.9,
+      "general_exp_ytd": 10860.0,
+      "general_exp_yoy": 2.1,
+      "tax_rev_ytd": 6551.6,
+      "land_sales_ytd": 3450.0,
+      "self_sufficiency_rate": 73.5,
+      "tax_ratio": 82.1,
+      "land_dependency_ratio": 30.2,
+      "special_bond_issued": 2896.6,
+      "special_bond_quota": 2980,
+      "special_bond_progress": 97.2,
+      "refinancing_bond_issued": 1620.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 3.4,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.6,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 3.2,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 3.3,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 3.7,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 4.0,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 4.1,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 4.2,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.9,
+          "exp_yoy": 2.1
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "SH",
+      "name": "上海",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 7740.0,
+      "general_rev_yoy": 3.8,
+      "general_exp_ytd": 8290.0,
+      "general_exp_yoy": 2.6,
+      "tax_rev_ytd": 6671.9,
+      "land_sales_ytd": 1480.0,
+      "self_sufficiency_rate": 93.4,
+      "tax_ratio": 86.2,
+      "land_dependency_ratio": 16.1,
+      "special_bond_issued": 718.2,
+      "special_bond_quota": 760,
+      "special_bond_progress": 94.5,
+      "refinancing_bond_issued": 520.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 4.1,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 4.4,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 4.2,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 3.3,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 4.1,
+          "exp_yoy": 2.7
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 4.2,
+          "exp_yoy": 3.1
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 4.1,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 4.4,
+          "exp_yoy": 3.2
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 3.9,
+          "exp_yoy": 3.4
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 4.2,
+          "exp_yoy": 3.3
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 4.1,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 3.8,
+          "exp_yoy": 2.6
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "SD",
+      "name": "山东",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 6920.0,
+      "general_rev_yoy": 3.1,
+      "general_exp_ytd": 11420.0,
+      "general_exp_yoy": 1.9,
+      "tax_rev_ytd": 4947.8,
+      "land_sales_ytd": 2540.0,
+      "self_sufficiency_rate": 60.6,
+      "tax_ratio": 71.5,
+      "land_dependency_ratio": 26.8,
+      "special_bond_issued": 3613.4,
+      "special_bond_quota": 3760,
+      "special_bond_progress": 96.1,
+      "refinancing_bond_issued": 2650.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.7,
+          "exp_yoy": 3.0
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 3.4,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.9,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.3,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.2,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 3.4,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 3.1,
+          "exp_yoy": 1.9
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "BJ",
+      "name": "北京",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 6080.0,
+      "general_rev_yoy": 4.1,
+      "general_exp_ytd": 7260.0,
+      "general_exp_yoy": 3.0,
+      "tax_rev_ytd": 5313.9,
+      "land_sales_ytd": 1360.0,
+      "self_sufficiency_rate": 83.7,
+      "tax_ratio": 87.4,
+      "land_dependency_ratio": 18.3,
+      "special_bond_issued": 857.4,
+      "special_bond_quota": 920,
+      "special_bond_progress": 93.2,
+      "refinancing_bond_issued": 610.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 4.0,
+          "exp_yoy": 3.9
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 3.5,
+          "exp_yoy": 3.0
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 4.5,
+          "exp_yoy": 3.2
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 5.1,
+          "exp_yoy": 3.7
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 4.1,
+          "exp_yoy": 3.3
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 4.5,
+          "exp_yoy": 2.7
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 5.0,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 5.3,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 4.6,
+          "exp_yoy": 2.7
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 4.7,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 4.4,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 4.1,
+          "exp_yoy": 3.0
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "SC",
+      "name": "四川",
+      "region": "西部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 5120.0,
+      "general_rev_yoy": 3.4,
+      "general_exp_ytd": 11850.0,
+      "general_exp_yoy": 2.3,
+      "tax_rev_ytd": 3471.4,
+      "land_sales_ytd": 1890.0,
+      "self_sufficiency_rate": 43.2,
+      "tax_ratio": 67.8,
+      "land_dependency_ratio": 27.0,
+      "special_bond_issued": 2440.7,
+      "special_bond_quota": 2580,
+      "special_bond_progress": 94.6,
+      "refinancing_bond_issued": 2180.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 3.5,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.8,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 3.3,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 3.9,
+          "exp_yoy": 3.0
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 3.2,
+          "exp_yoy": 3.0
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.6,
+          "exp_yoy": 2.9
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.9,
+          "exp_yoy": 2.7
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 3.3,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 3.9,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 4.1,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 3.3,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 3.4,
+          "exp_yoy": 2.3
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "HA",
+      "name": "河南",
+      "region": "中部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 4060.0,
+      "general_rev_yoy": 1.6,
+      "general_exp_ytd": 10120.0,
+      "general_exp_yoy": 0.9,
+      "tax_rev_ytd": 2655.2,
+      "land_sales_ytd": 1240.0,
+      "self_sufficiency_rate": 40.1,
+      "tax_ratio": 65.4,
+      "land_dependency_ratio": 23.4,
+      "special_bond_issued": 2221.6,
+      "special_bond_quota": 2420,
+      "special_bond_progress": 91.8,
+      "refinancing_bond_issued": 2340.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 0.5,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 0.9,
+          "exp_yoy": 0.5
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 0.5,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 1.5,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.4,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.1,
+          "exp_yoy": 0.4
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.1,
+          "exp_yoy": -0.0
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 1.9,
+          "exp_yoy": -0.2
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 1.3,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 1.0,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 1.0,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.6,
+          "exp_yoy": 0.9
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "HE",
+      "name": "河北",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 3980.0,
+      "general_rev_yoy": 2.1,
+      "general_exp_ytd": 8840.0,
+      "general_exp_yoy": 1.4,
+      "tax_rev_ytd": 2658.6,
+      "land_sales_ytd": 1120.0,
+      "self_sufficiency_rate": 45.0,
+      "tax_ratio": 66.8,
+      "land_dependency_ratio": 22.0,
+      "special_bond_issued": 2019.6,
+      "special_bond_quota": 2160,
+      "special_bond_progress": 93.5,
+      "refinancing_bond_issued": 1890.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 1.4,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.5,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.8,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 1.7,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.3,
+          "exp_yoy": 0.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.2,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.6,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.4
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "AH",
+      "name": "安徽",
+      "region": "中部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 3760.0,
+      "general_rev_yoy": 3.6,
+      "general_exp_ytd": 7920.0,
+      "general_exp_yoy": 2.5,
+      "tax_rev_ytd": 2639.5,
+      "land_sales_ytd": 1420.0,
+      "self_sufficiency_rate": 47.5,
+      "tax_ratio": 70.2,
+      "land_dependency_ratio": 27.4,
+      "special_bond_issued": 1942.1,
+      "special_bond_quota": 2040,
+      "special_bond_progress": 95.2,
+      "refinancing_bond_issued": 1380.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.3,
+          "exp_yoy": 2.7
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.5,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 3.3,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 3.3,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 3.6,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 3.4,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 3.8,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 3.3,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 3.0,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 3.7,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 3.6,
+          "exp_yoy": 2.5
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "HB",
+      "name": "湖北",
+      "region": "中部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 3620.0,
+      "general_rev_yoy": 4.2,
+      "general_exp_ytd": 8480.0,
+      "general_exp_yoy": 2.8,
+      "tax_rev_ytd": 2599.2,
+      "land_sales_ytd": 1350.0,
+      "self_sufficiency_rate": 42.7,
+      "tax_ratio": 71.8,
+      "land_dependency_ratio": 27.2,
+      "special_bond_issued": 1994.9,
+      "special_bond_quota": 2120,
+      "special_bond_progress": 94.1,
+      "refinancing_bond_issued": 1650.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.6,
+          "exp_yoy": 2.9
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 3.9,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 4.2,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 4.9,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 4.3,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 4.0,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 4.0,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 4.2,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 4.3,
+          "exp_yoy": 2.9
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 4.0,
+          "exp_yoy": 3.3
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 4.2,
+          "exp_yoy": 2.8
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "FJ",
+      "name": "福建",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 3380.0,
+      "general_rev_yoy": 1.9,
+      "general_exp_ytd": 5420.0,
+      "general_exp_yoy": 1.5,
+      "tax_rev_ytd": 2447.1,
+      "land_sales_ytd": 1180.0,
+      "self_sufficiency_rate": 62.4,
+      "tax_ratio": 72.4,
+      "land_dependency_ratio": 25.9,
+      "special_bond_issued": 1748.0,
+      "special_bond_quota": 1840,
+      "special_bond_progress": 95.0,
+      "refinancing_bond_issued": 1120.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 0.9,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 1.5,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.4,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.4,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.2,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.3,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 1.8,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.3,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.5
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "HN",
+      "name": "湖南",
+      "region": "中部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 3190.0,
+      "general_rev_yoy": 1.4,
+      "general_exp_ytd": 8560.0,
+      "general_exp_yoy": 0.8,
+      "tax_rev_ytd": 2070.3,
+      "land_sales_ytd": 1060.0,
+      "self_sufficiency_rate": 37.3,
+      "tax_ratio": 64.9,
+      "land_dependency_ratio": 24.9,
+      "special_bond_issued": 1681.4,
+      "special_bond_quota": 1860,
+      "special_bond_progress": 90.4,
+      "refinancing_bond_issued": 2260.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 1.8,
+          "exp_yoy": -0.4
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 1.2,
+          "exp_yoy": 0.4
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 1.5,
+          "exp_yoy": 0.3
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 1.7,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.1,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.2,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 1.8,
+          "exp_yoy": 0.5
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 1.3,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 0.7,
+          "exp_yoy": 0.4
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 1.4,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 1.0,
+          "exp_yoy": 0.5
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.4,
+          "exp_yoy": 0.8
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "SX",
+      "name": "山西",
+      "region": "中部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 3140.0,
+      "general_rev_yoy": -1.8,
+      "general_exp_ytd": 5480.0,
+      "general_exp_yoy": 0.6,
+      "tax_rev_ytd": 2279.6,
+      "land_sales_ytd": 480.0,
+      "self_sufficiency_rate": 57.3,
+      "tax_ratio": 72.6,
+      "land_dependency_ratio": 13.3,
+      "special_bond_issued": 851.5,
+      "special_bond_quota": 960,
+      "special_bond_progress": 88.7,
+      "refinancing_bond_issued": 940.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": -3.4,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": -2.6,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": -2.8,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": -2.2,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": -2.4,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": -2.3,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": -2.6,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": -2.2,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": -2.1,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": -1.4,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": -1.9,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": -1.8,
+          "exp_yoy": 0.6
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "SN",
+      "name": "陕西",
+      "region": "西部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 3120.0,
+      "general_rev_yoy": 2.2,
+      "general_exp_ytd": 6580.0,
+      "general_exp_yoy": 1.7,
+      "tax_rev_ytd": 2302.6,
+      "land_sales_ytd": 790.0,
+      "self_sufficiency_rate": 47.4,
+      "tax_ratio": 73.8,
+      "land_dependency_ratio": 20.2,
+      "special_bond_issued": 1130.9,
+      "special_bond_quota": 1240,
+      "special_bond_progress": 91.2,
+      "refinancing_bond_issued": 1280.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 3.6,
+          "exp_yoy": 2.7
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.3,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.6,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.2,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.8,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.5,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.2,
+          "exp_yoy": 1.7
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "NM",
+      "name": "内蒙古",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 2940.0,
+      "general_rev_yoy": 3.1,
+      "general_exp_ytd": 6240.0,
+      "general_exp_yoy": 2.4,
+      "tax_rev_ytd": 2181.5,
+      "land_sales_ytd": 340.0,
+      "self_sufficiency_rate": 47.1,
+      "tax_ratio": 74.2,
+      "land_dependency_ratio": 10.4,
+      "special_bond_issued": 644.4,
+      "special_bond_quota": 720,
+      "special_bond_progress": 89.5,
+      "refinancing_bond_issued": 1480.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 3.2,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 3.6,
+          "exp_yoy": 2.8
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 3.4,
+          "exp_yoy": 3.3
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 3.1,
+          "exp_yoy": 3.2
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 3.4,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 3.8,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 3.0,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 3.6,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.9,
+          "exp_yoy": 2.7
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.5,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.4,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 3.1,
+          "exp_yoy": 2.4
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "JX",
+      "name": "江西",
+      "region": "中部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 2860.0,
+      "general_rev_yoy": 1.7,
+      "general_exp_ytd": 6720.0,
+      "general_exp_yoy": 1.1,
+      "tax_rev_ytd": 1930.5,
+      "land_sales_ytd": 860.0,
+      "self_sufficiency_rate": 42.6,
+      "tax_ratio": 67.5,
+      "land_dependency_ratio": 23.1,
+      "special_bond_issued": 1500.1,
+      "special_bond_quota": 1620,
+      "special_bond_progress": 92.6,
+      "refinancing_bond_issued": 1320.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 3.0,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 1.7,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 1.5,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.6,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.0,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 1.4,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 1.3,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 0.9,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 0.7,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 0.9,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.7,
+          "exp_yoy": 1.1
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "LN",
+      "name": "辽宁",
+      "region": "东北",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 2680.0,
+      "general_rev_yoy": 2.6,
+      "general_exp_ytd": 6120.0,
+      "general_exp_yoy": 1.8,
+      "tax_rev_ytd": 1833.1,
+      "land_sales_ytd": 410.0,
+      "self_sufficiency_rate": 43.8,
+      "tax_ratio": 68.4,
+      "land_dependency_ratio": 13.3,
+      "special_bond_issued": 785.0,
+      "special_bond_quota": 890,
+      "special_bond_progress": 88.2,
+      "refinancing_bond_issued": 1640.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 3.9,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.3,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.2,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.5,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.6,
+          "exp_yoy": 1.8
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "CQ",
+      "name": "重庆",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 2340.0,
+      "general_rev_yoy": 2.1,
+      "general_exp_ytd": 5260.0,
+      "general_exp_yoy": 1.5,
+      "tax_rev_ytd": 1492.9,
+      "land_sales_ytd": 760.0,
+      "self_sufficiency_rate": 44.5,
+      "tax_ratio": 63.8,
+      "land_dependency_ratio": 24.5,
+      "special_bond_issued": 1071.4,
+      "special_bond_quota": 1180,
+      "special_bond_progress": 90.8,
+      "refinancing_bond_issued": 2120.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 3.7,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 3.2,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 3.5,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 3.5,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.6,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 3.1,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.6,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.6,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.1,
+          "exp_yoy": 1.5
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "XJ",
+      "name": "新疆",
+      "region": "西部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 2180.0,
+      "general_rev_yoy": 6.2,
+      "general_exp_ytd": 5940.0,
+      "general_exp_yoy": 3.8,
+      "tax_rev_ytd": 1502.0,
+      "land_sales_ytd": 460.0,
+      "self_sufficiency_rate": 36.7,
+      "tax_ratio": 68.9,
+      "land_dependency_ratio": 17.4,
+      "special_bond_issued": 1008.7,
+      "special_bond_quota": 1080,
+      "special_bond_progress": 93.4,
+      "refinancing_bond_issued": 1180.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 5.8,
+          "exp_yoy": 3.2
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 5.8,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 5.7,
+          "exp_yoy": 3.5
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 5.9,
+          "exp_yoy": 3.5
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 6.3,
+          "exp_yoy": 4.0
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 6.2,
+          "exp_yoy": 3.5
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 5.8,
+          "exp_yoy": 4.1
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 6.4,
+          "exp_yoy": 3.4
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 6.1,
+          "exp_yoy": 3.5
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 6.4,
+          "exp_yoy": 3.6
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 6.3,
+          "exp_yoy": 3.9
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 6.2,
+          "exp_yoy": 3.8
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "GZ",
+      "name": "贵州",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 1980.0,
+      "general_rev_yoy": 2.3,
+      "general_exp_ytd": 5780.0,
+      "general_exp_yoy": 1.2,
+      "tax_rev_ytd": 1235.5,
+      "land_sales_ytd": 420.0,
+      "self_sufficiency_rate": 34.3,
+      "tax_ratio": 62.4,
+      "land_dependency_ratio": 17.5,
+      "special_bond_issued": 674.7,
+      "special_bond_quota": 780,
+      "special_bond_progress": 86.5,
+      "refinancing_bond_issued": 2460.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.4,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.2,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 3.1,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.3,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.2,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.3,
+          "exp_yoy": 1.2
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "YN",
+      "name": "云南",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 1960.0,
+      "general_rev_yoy": 1.5,
+      "general_exp_ytd": 6150.0,
+      "general_exp_yoy": 0.9,
+      "tax_rev_ytd": 1256.4,
+      "land_sales_ytd": 390.0,
+      "self_sufficiency_rate": 31.9,
+      "tax_ratio": 64.1,
+      "land_dependency_ratio": 16.6,
+      "special_bond_issued": 720.7,
+      "special_bond_quota": 840,
+      "special_bond_progress": 85.8,
+      "refinancing_bond_issued": 1980.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 0.1,
+          "exp_yoy": 0.4
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": -0.1,
+          "exp_yoy": 0.2
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 1.1,
+          "exp_yoy": -0.0
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 0.8,
+          "exp_yoy": -0.1
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.1,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.2,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 1.4,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 1.3,
+          "exp_yoy": 0.9
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 1.4,
+          "exp_yoy": 0.5
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 1.0,
+          "exp_yoy": 0.2
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.5,
+          "exp_yoy": 0.9
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "TJ",
+      "name": "天津",
+      "region": "东部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 1940.0,
+      "general_rev_yoy": 2.8,
+      "general_exp_ytd": 3120.0,
+      "general_exp_yoy": 1.6,
+      "tax_rev_ytd": 1369.6,
+      "land_sales_ytd": 360.0,
+      "self_sufficiency_rate": 62.2,
+      "tax_ratio": 70.6,
+      "land_dependency_ratio": 15.7,
+      "special_bond_issued": 605.9,
+      "special_bond_quota": 680,
+      "special_bond_progress": 89.1,
+      "refinancing_bond_issued": 1860.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 4.5,
+          "exp_yoy": 2.8
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 3.3,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 3.3,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 3.7,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 3.3,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 3.0,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 3.1,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.6
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "GX",
+      "name": "广西",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 1640.0,
+      "general_rev_yoy": 1.2,
+      "general_exp_ytd": 5680.0,
+      "general_exp_yoy": 0.7,
+      "tax_rev_ytd": 1013.5,
+      "land_sales_ytd": 350.0,
+      "self_sufficiency_rate": 28.9,
+      "tax_ratio": 61.8,
+      "land_dependency_ratio": 17.6,
+      "special_bond_issued": 750.8,
+      "special_bond_quota": 860,
+      "special_bond_progress": 87.3,
+      "refinancing_bond_issued": 1740.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 1.1,
+          "exp_yoy": 0.1
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 1.1,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 1.7,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 1.7,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.1,
+          "exp_yoy": 0.2
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.0,
+          "exp_yoy": 0.2
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 1.5,
+          "exp_yoy": -0.0
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 1.2,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 0.7,
+          "exp_yoy": 0.5
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 0.4,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 0.2,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.2,
+          "exp_yoy": 0.7
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "HL",
+      "name": "黑龙江",
+      "region": "东北",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 1320.0,
+      "general_rev_yoy": 1.9,
+      "general_exp_ytd": 5420.0,
+      "general_exp_yoy": 1.4,
+      "tax_rev_ytd": 834.2,
+      "land_sales_ytd": 210.0,
+      "self_sufficiency_rate": 24.4,
+      "tax_ratio": 63.2,
+      "land_dependency_ratio": 13.7,
+      "special_bond_issued": 524.5,
+      "special_bond_quota": 620,
+      "special_bond_progress": 84.6,
+      "refinancing_bond_issued": 1380.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.6,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.0,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.3,
+          "exp_yoy": 0.9
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 1.7,
+          "exp_yoy": 1.5
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 1.8,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 1.9,
+          "exp_yoy": 1.4
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "JL",
+      "name": "吉林",
+      "region": "东北",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 1060.0,
+      "general_rev_yoy": 2.4,
+      "general_exp_ytd": 4120.0,
+      "general_exp_yoy": 1.5,
+      "tax_rev_ytd": 683.7,
+      "land_sales_ytd": 190.0,
+      "self_sufficiency_rate": 25.7,
+      "tax_ratio": 64.5,
+      "land_dependency_ratio": 15.2,
+      "special_bond_issued": 482.2,
+      "special_bond_quota": 560,
+      "special_bond_progress": 86.1,
+      "refinancing_bond_issued": 1420.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 3.4,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 3.5,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 3.3,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 3.2,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 3.2,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.8,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 3.0,
+          "exp_yoy": 1.3
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.9
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.5
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "GS",
+      "name": "甘肃",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 970.0,
+      "general_rev_yoy": 3.2,
+      "general_exp_ytd": 4280.0,
+      "general_exp_yoy": 2.1,
+      "tax_rev_ytd": 638.3,
+      "land_sales_ytd": 220.0,
+      "self_sufficiency_rate": 22.7,
+      "tax_ratio": 65.8,
+      "land_dependency_ratio": 18.5,
+      "special_bond_issued": 474.7,
+      "special_bond_quota": 540,
+      "special_bond_progress": 87.9,
+      "refinancing_bond_issued": 1260.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.2,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.8,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.8
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 2.8,
+          "exp_yoy": 3.2
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.9,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.7,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.4,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.6,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.8,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 3.2,
+          "exp_yoy": 2.1
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "HI",
+      "name": "海南",
+      "region": "东部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 860.0,
+      "general_rev_yoy": 3.5,
+      "general_exp_ytd": 2040.0,
+      "general_exp_yoy": 2.2,
+      "tax_rev_ytd": 655.3,
+      "land_sales_ytd": 340.0,
+      "self_sufficiency_rate": 42.2,
+      "tax_ratio": 76.2,
+      "land_dependency_ratio": 28.3,
+      "special_bond_issued": 443.5,
+      "special_bond_quota": 480,
+      "special_bond_progress": 92.4,
+      "refinancing_bond_issued": 420.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 4.2,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 4.4,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 4.8,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 4.0,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 4.3,
+          "exp_yoy": 2.5
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 4.3,
+          "exp_yoy": 2.8
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 4.6,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 4.6,
+          "exp_yoy": 2.4
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 3.7,
+          "exp_yoy": 2.2
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 4.2,
+          "exp_yoy": 2.0
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 4.2,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 3.5,
+          "exp_yoy": 2.2
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    },
+    {
+      "code": "NX",
+      "name": "宁夏",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 485.0,
+      "general_rev_yoy": 2.0,
+      "general_exp_ytd": 1620.0,
+      "general_exp_yoy": 1.3,
+      "tax_rev_ytd": 320.6,
+      "land_sales_ytd": 110.0,
+      "self_sufficiency_rate": 29.9,
+      "tax_ratio": 66.1,
+      "land_dependency_ratio": 18.5,
+      "special_bond_issued": 205.0,
+      "special_bond_quota": 240,
+      "special_bond_progress": 85.4,
+      "refinancing_bond_issued": 580.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.9,
+          "exp_yoy": 1.1
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.3,
+          "exp_yoy": 0.9
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.5,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.2
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 1.6,
+          "exp_yoy": 0.7
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.7,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.6,
+          "exp_yoy": 1.0
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 1.8,
+          "exp_yoy": 0.6
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.0,
+          "exp_yoy": 0.8
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 2.2,
+          "exp_yoy": 1.4
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.0,
+          "exp_yoy": 1.3
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "QH",
+      "name": "青海",
+      "region": "西部",
+      "is_key_debt_province": true,
+      "general_rev_ytd": 365.0,
+      "general_rev_yoy": 2.5,
+      "general_exp_ytd": 2060.0,
+      "general_exp_yoy": 1.8,
+      "tax_rev_ytd": 248.9,
+      "land_sales_ytd": 75.0,
+      "self_sufficiency_rate": 17.7,
+      "tax_ratio": 68.2,
+      "land_dependency_ratio": 17.0,
+      "special_bond_issued": 176.8,
+      "special_bond_quota": 210,
+      "special_bond_progress": 84.2,
+      "refinancing_bond_issued": 460.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 2.6,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 2.0,
+          "exp_yoy": 2.6
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 2.2,
+          "exp_yoy": 3.0
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 2.9,
+          "exp_yoy": 2.3
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 2.3,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 1.7,
+          "exp_yoy": 1.6
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 2.2,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 2.7,
+          "exp_yoy": 1.8
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 2.3,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 2.4,
+          "exp_yoy": 1.7
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 3.0,
+          "exp_yoy": 2.1
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 2.5,
+          "exp_yoy": 1.8
+        }
+      ],
+      "source": "seed",
+      "note": "true"
+    },
+    {
+      "code": "XZ",
+      "name": "西藏",
+      "region": "西部",
+      "is_key_debt_province": false,
+      "general_rev_ytd": 245.0,
+      "general_rev_yoy": 7.8,
+      "general_exp_ytd": 2580.0,
+      "general_exp_yoy": 5.2,
+      "tax_rev_ytd": 170.3,
+      "land_sales_ytd": 65.0,
+      "self_sufficiency_rate": 9.5,
+      "tax_ratio": 69.5,
+      "land_dependency_ratio": 21.0,
+      "special_bond_issued": 172.9,
+      "special_bond_quota": 190,
+      "special_bond_progress": 91.0,
+      "refinancing_bond_issued": 180.0,
+      "monthly_trend_12m": [
+        {
+          "month": "2025-12",
+          "rev_yoy": 6.0,
+          "exp_yoy": 4.4
+        },
+        {
+          "month": "2026-01",
+          "rev_yoy": 6.7,
+          "exp_yoy": 4.6
+        },
+        {
+          "month": "2026-02",
+          "rev_yoy": 7.2,
+          "exp_yoy": 4.5
+        },
+        {
+          "month": "2026-03",
+          "rev_yoy": 7.4,
+          "exp_yoy": 4.1
+        },
+        {
+          "month": "2026-04",
+          "rev_yoy": 8.3,
+          "exp_yoy": 4.0
+        },
+        {
+          "month": "2026-05",
+          "rev_yoy": 8.1,
+          "exp_yoy": 4.9
+        },
+        {
+          "month": "2026-06",
+          "rev_yoy": 7.7,
+          "exp_yoy": 5.1
+        },
+        {
+          "month": "2026-07",
+          "rev_yoy": 8.3,
+          "exp_yoy": 5.5
+        },
+        {
+          "month": "2026-08",
+          "rev_yoy": 8.0,
+          "exp_yoy": 5.4
+        },
+        {
+          "month": "2026-09",
+          "rev_yoy": 8.4,
+          "exp_yoy": 5.4
+        },
+        {
+          "month": "2026-10",
+          "rev_yoy": 8.4,
+          "exp_yoy": 5.1
+        },
+        {
+          "month": "2026-11",
+          "rev_yoy": 7.8,
+          "exp_yoy": 5.2
+        }
+      ],
+      "source": "seed",
+      "note": "false"
+    }
+  ],
+  "local_debt_wall": {
+    "new_special_bond_progress": 93.1,
+    "new_general_bond_progress": 91.2,
+    "new_special_issued_ytd": 41442.8,
+    "new_special_quota": 44500,
+    "new_general_issued_ytd": 7296.0,
+    "new_general_quota": 8000.0,
+    "debt_swap_issued_ytd": 22387.2,
+    "maturity_next_12m": [
+      {
+        "month": "2026-12",
+        "general_due": 760.0,
+        "special_due": 980.0,
+        "total_due": 1740.0
+      },
+      {
+        "month": "2027-01",
+        "general_due": 680.0,
+        "special_due": 740.0,
+        "total_due": 1420.0
+      },
+      {
+        "month": "2027-02",
+        "general_due": 820.0,
+        "special_due": 1120.0,
+        "total_due": 1940.0
+      },
+      {
+        "month": "2027-03",
+        "general_due": 1850.0,
+        "special_due": 2460.0,
+        "total_due": 4310.0,
+        "peak_note": "传统发行与到期旺季"
+      },
+      {
+        "month": "2027-04",
+        "general_due": 1920.0,
+        "special_due": 2680.0,
+        "total_due": 4600.0,
+        "peak_note": "传统发行与到期旺季"
+      },
+      {
+        "month": "2027-05",
+        "general_due": 2340.0,
+        "special_due": 3420.0,
+        "total_due": 5760.0,
+        "peak_note": "年度偿还高峰期，关注再融资债发行放量"
+      },
+      {
+        "month": "2027-06",
+        "general_due": 2680.0,
+        "special_due": 3980.0,
+        "total_due": 6660.0,
+        "peak_note": "年度偿还高峰期，关注再融资债发行放量"
+      },
+      {
+        "month": "2027-07",
+        "general_due": 2450.0,
+        "special_due": 3760.0,
+        "total_due": 6210.0,
+        "peak_note": "年度偿还高峰期，关注再融资债发行放量"
+      },
+      {
+        "month": "2027-08",
+        "general_due": 2560.0,
+        "special_due": 4120.0,
+        "total_due": 6680.0,
+        "peak_note": "年度偿还高峰期，关注再融资债发行放量"
+      },
+      {
+        "month": "2027-09",
+        "general_due": 1740.0,
+        "special_due": 2890.0,
+        "total_due": 4630.0,
+        "peak_note": "传统发行与到期旺季"
+      },
+      {
+        "month": "2027-10",
+        "general_due": 1420.0,
+        "special_due": 2150.0,
+        "total_due": 3570.0
+      },
+      {
+        "month": "2027-11",
+        "general_due": 1180.0,
+        "special_due": 1640.0,
+        "total_due": 2820.0
+      }
+    ]
+  },
+  "national_history_24m": [
+    {
+      "month": "2024-12",
+      "label": "24/12",
+      "general_rev_yoy": 1.3,
+      "tax_rev_yoy": -2.64,
+      "non_tax_yoy": 15.67,
+      "land_sales_yoy": -16.41,
+      "broad_deficit_ytd": -94145.9,
+      "broad_deficit_ratio": 6.63,
+      "source": "akshare"
+    },
+    {
+      "month": "2025-01",
+      "label": "25/01",
+      "general_rev_yoy": 1.08,
+      "tax_rev_yoy": -1.88,
+      "non_tax_yoy": 14.58,
+      "land_sales_yoy": -16.36,
+      "broad_deficit_ytd": -7702.2,
+      "broad_deficit_ratio": 6.51,
+      "source": "model"
+    },
+    {
+      "month": "2025-02",
+      "label": "25/02",
+      "general_rev_yoy": -1.6,
+      "tax_rev_yoy": -3.9,
+      "non_tax_yoy": 11.0,
+      "land_sales_yoy": -15.7,
+      "broad_deficit_ytd": -6217.0,
+      "broad_deficit_ratio": 2.63,
+      "source": "live"
+    },
+    {
+      "month": "2025-03",
+      "label": "25/03",
+      "general_rev_yoy": -1.1,
+      "tax_rev_yoy": -3.5,
+      "non_tax_yoy": 8.8,
+      "land_sales_yoy": -15.9,
+      "broad_deficit_ytd": -23148.0,
+      "broad_deficit_ratio": 6.52,
+      "source": "live"
+    },
+    {
+      "month": "2025-04",
+      "label": "25/04",
+      "general_rev_yoy": -0.4,
+      "tax_rev_yoy": -2.1,
+      "non_tax_yoy": 7.7,
+      "land_sales_yoy": -11.4,
+      "broad_deficit_ytd": -26515.0,
+      "broad_deficit_ratio": 5.6,
+      "source": "live"
+    },
+    {
+      "month": "2025-05",
+      "label": "25/05",
+      "general_rev_yoy": -0.3,
+      "tax_rev_yoy": -1.6,
+      "non_tax_yoy": 6.2,
+      "land_sales_yoy": -11.9,
+      "broad_deficit_ytd": -32972.0,
+      "broad_deficit_ratio": 5.57,
+      "source": "live"
+    },
+    {
+      "month": "2025-06",
+      "label": "25/06",
+      "general_rev_yoy": -0.3,
+      "tax_rev_yoy": -1.2,
+      "non_tax_yoy": 3.7,
+      "land_sales_yoy": -6.5,
+      "broad_deficit_ytd": -52536.0,
+      "broad_deficit_ratio": 7.4,
+      "source": "live"
+    },
+    {
+      "month": "2025-07",
+      "label": "25/07",
+      "general_rev_yoy": 0.1,
+      "tax_rev_yoy": -0.3,
+      "non_tax_yoy": 2.0,
+      "land_sales_yoy": -4.6,
+      "broad_deficit_ytd": -56061.0,
+      "broad_deficit_ratio": 6.77,
+      "source": "live"
+    },
+    {
+      "month": "2025-08",
+      "label": "25/08",
+      "general_rev_yoy": 0.3,
+      "tax_rev_yoy": 0.7,
+      "non_tax_yoy": 1.5,
+      "land_sales_yoy": -4.7,
+      "broad_deficit_ytd": -67279.0,
+      "broad_deficit_ratio": 7.11,
+      "source": "live"
+    },
+    {
+      "month": "2025-09",
+      "label": "25/09",
+      "general_rev_yoy": 0.5,
+      "tax_rev_yoy": 0.7,
+      "non_tax_yoy": -0.4,
+      "land_sales_yoy": -4.2,
+      "broad_deficit_ytd": -88395.0,
+      "broad_deficit_ratio": 8.3,
+      "source": "live"
+    },
+    {
+      "month": "2025-10",
+      "label": "25/10",
+      "general_rev_yoy": 0.8,
+      "tax_rev_yoy": 1.7,
+      "non_tax_yoy": -3.1,
+      "land_sales_yoy": -7.4,
+      "broad_deficit_ytd": -85754.0,
+      "broad_deficit_ratio": 7.25,
+      "source": "live"
+    },
+    {
+      "month": "2025-11",
+      "label": "25/11",
+      "general_rev_yoy": 0.8,
+      "tax_rev_yoy": 1.8,
+      "non_tax_yoy": -3.7,
+      "land_sales_yoy": -10.7,
+      "broad_deficit_ytd": -99872.0,
+      "broad_deficit_ratio": 7.67,
+      "source": "live"
+    },
+    {
+      "month": "2025-12",
+      "label": "25/12",
+      "general_rev_yoy": -1.7,
+      "tax_rev_yoy": 2.03,
+      "non_tax_yoy": 7.28,
+      "land_sales_yoy": -21.5,
+      "broad_deficit_ytd": -94145.9,
+      "broad_deficit_ratio": 6.63,
+      "source": "akshare"
+    },
+    {
+      "month": "2026-01",
+      "label": "26/01",
+      "general_rev_yoy": 3.33,
+      "tax_rev_yoy": 2.59,
+      "non_tax_yoy": 6.69,
+      "land_sales_yoy": -21.55,
+      "broad_deficit_ytd": -7702.2,
+      "broad_deficit_ratio": 6.51,
+      "source": "model"
+    },
+    {
+      "month": "2026-02",
+      "label": "26/02",
+      "general_rev_yoy": 0.7,
+      "tax_rev_yoy": 0.1,
+      "non_tax_yoy": 3.4,
+      "land_sales_yoy": -25.2,
+      "broad_deficit_ytd": -10363.0,
+      "broad_deficit_ratio": 4.38,
+      "source": "live"
+    },
+    {
+      "month": "2026-03",
+      "label": "26/03",
+      "general_rev_yoy": 2.4,
+      "tax_rev_yoy": 2.2,
+      "non_tax_yoy": 2.9,
+      "land_sales_yoy": -24.4,
+      "broad_deficit_ytd": -25729.0,
+      "broad_deficit_ratio": 7.25,
+      "source": "live"
+    },
+    {
+      "month": "2026-04",
+      "label": "26/04",
+      "general_rev_yoy": 3.5,
+      "tax_rev_yoy": 3.9,
+      "non_tax_yoy": 1.6,
+      "land_sales_yoy": -27.2,
+      "broad_deficit_ytd": -26628.0,
+      "broad_deficit_ratio": 5.63,
+      "source": "live"
+    },
+    {
+      "month": "2026-05",
+      "label": "26/05",
+      "general_rev_yoy": 4.0,
+      "tax_rev_yoy": 4.4,
+      "non_tax_yoy": 2.2,
+      "land_sales_yoy": -28.7,
+      "broad_deficit_ytd": -31628.0,
+      "broad_deficit_ratio": 5.35,
+      "source": "live"
+    },
+    {
+      "month": "2026-06",
+      "label": "26/06",
+      "general_rev_yoy": 4.7,
+      "tax_rev_yoy": 5.3,
+      "non_tax_yoy": 2.3,
+      "land_sales_yoy": -31.5,
+      "broad_deficit_ytd": -45743.0,
+      "broad_deficit_ratio": 6.44,
+      "source": "live"
+    },
+    {
+      "month": "2026-07",
+      "label": "26/07",
+      "general_rev_yoy": 5.8,
+      "tax_rev_yoy": 6.7,
+      "non_tax_yoy": 1.6,
+      "land_sales_yoy": -30.8,
+      "broad_deficit_ytd": -46384.0,
+      "broad_deficit_ratio": 5.6,
+      "source": "live"
+    },
+    {
+      "month": "2026-08",
+      "label": "26/08",
+      "general_rev_yoy": 5.7,
+      "tax_rev_yoy": 6.6,
+      "non_tax_yoy": 1.5,
+      "land_sales_yoy": -28.6,
+      "broad_deficit_ytd": -55347.0,
+      "broad_deficit_ratio": 5.85,
+      "source": "live"
+    },
+    {
+      "month": "2026-09",
+      "label": "26/09",
+      "general_rev_yoy": 5.1,
+      "tax_rev_yoy": 6.1,
+      "non_tax_yoy": 1.2,
+      "land_sales_yoy": -27.9,
+      "broad_deficit_ytd": -75651.0,
+      "broad_deficit_ratio": 7.1,
+      "source": "live"
+    },
+    {
+      "month": "2026-10",
+      "label": "26/10",
+      "general_rev_yoy": 4.9,
+      "tax_rev_yoy": 6.0,
+      "non_tax_yoy": -0.2,
+      "land_sales_yoy": -25.8,
+      "broad_deficit_ytd": -72994.0,
+      "broad_deficit_ratio": 6.17,
+      "source": "live"
+    },
+    {
+      "month": "2026-11",
+      "label": "26/11",
+      "general_rev_yoy": 4.5,
+      "tax_rev_yoy": 5.6,
+      "non_tax_yoy": -0.6,
+      "land_sales_yoy": -22.5,
+      "broad_deficit_ytd": -85953.0,
+      "broad_deficit_ratio": 6.6,
+      "source": "live"
+    }
+  ]
+}

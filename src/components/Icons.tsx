@@ -102,3 +102,32 @@ export const IconArrowDown = ({ size, ...p }: P) => (
     <path d="M12 5v14M6 13l6 6 6-6" />
   </svg>
 );
+export const IconLedger = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
+    <path d="M8 7h8M8 11h8M8 15h5" />
+  </svg>
+);
+export const IconProvince = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M4 6h16M4 12h11M4 18h7" />
+    <circle cx="18" cy="15" r="3" />
+    <path d="M20.2 17.2 22 19" />
+  </svg>
+);
+export const IconDebt = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M3 10h18M5 10V7l7-4 7 4v3M6 10v8M10 10v8M14 10v8M18 10v8M4 18h16" />
+  </svg>
+);
+export const IconStar = ({ size, filled = false, ...p }: P & { filled?: boolean }) => (
+  <svg {...base(size)} {...p} fill={filled ? 'currentColor' : 'none'}>
+    <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z" />
+  </svg>
+);
+export const IconCompare = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7" />
+  </svg>
+);
+

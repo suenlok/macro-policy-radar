@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
 import * as echarts from 'echarts/core';
-import { BarChart, LineChart } from 'echarts/charts';
+import { BarChart, LineChart, RadarChart } from 'echarts/charts';
 import {
   GridComponent,
+  RadarComponent,
   TooltipComponent,
   LegendComponent,
   MarkLineComponent,
@@ -17,7 +18,9 @@ import type { EChartsCoreOption, ECharts } from 'echarts/core';
 echarts.use([
   BarChart,
   LineChart,
+  RadarChart,
   GridComponent,
+  RadarComponent,
   TooltipComponent,
   LegendComponent,
   MarkLineComponent,

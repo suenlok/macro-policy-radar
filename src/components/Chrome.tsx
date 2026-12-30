@@ -1,32 +1,95 @@
 import type { ReactNode } from 'react';
-import { IconMoon, IconPoster, IconRadar, IconRefresh, IconSun, IconTrend, IconWall } from './Icons';
+import {
+  IconDebt,
+  IconLedger,
+  IconMoon,
+  IconPoster,
+  IconProvince,
+  IconRadar,
+  IconRefresh,
+  IconSun,
+  IconTrend,
+  IconWall,
+} from './Icons';
 import { useSettings } from '../hooks/useSettings';
 
+export type EngineKey = 'monetary' | 'fiscal';
 export type TabKey = 'radar' | 'wall' | 'trend' | 'report';
+export type FiscalTabKey = 'overview' | 'provinces' | 'debt' | 'fiscal_report';
 
-export const TABS: { key: TabKey; label: string; icon: (p: { size?: number }) => ReactNode }[] = [
+export const MONETARY_TABS: { key: TabKey; label: string; icon: (p: { size?: number }) => ReactNode }[] = [
   { key: 'radar', label: '今日雷达', icon: IconRadar },
   { key: 'wall', label: '到期压力墙', icon: IconWall },
   { key: 'trend', label: '资金趋势', icon: IconTrend },
   { key: 'report', label: '早报·预警', icon: IconPoster },
 ];
 
-export function TopBar({ title, refreshing, onRefresh, status }: { title: string; refreshing: boolean; onRefresh: () => void; status?: 'live' | 'fallback' }) {
+export const FISCAL_TABS: { key: FiscalTabKey; label: string; icon: (p: { size?: number }) => ReactNode }[] = [
+  { key: 'overview', label: '两本账', icon: IconLedger },
+  { key: 'provinces', label: '31省排行', icon: IconProvince },
+  { key: 'debt', label: '地方债', icon: IconDebt },
+  { key: 'fiscal_report', label: '体检·预警', icon: IconPoster },
+];
+
+export const TABS = MONETARY_TABS;
+
+export function TopBar({
+  engine,
+  onEngineChange,
+  refreshing,
+  onRefresh,
+  status,
+}: {
+  engine: EngineKey;
+  onEngineChange: (e: EngineKey) => void;
+  refreshing: boolean;
+  onRefresh: () => void;
+  status?: 'live' | 'fallback';
+}) {
   const { isDark, update } = useSettings();
   return (
     <header className="relative z-20 shrink-0 bg-bg/90 pt-safe backdrop-blur-md">
-      <div className="flex min-h-[var(--topbar-h)] items-center gap-2 px-4 py-1.5">
+      <div className="flex min-h-[var(--topbar-h)] items-center gap-2 px-3.5 py-1.5">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-navy text-white dark:bg-accent/15 dark:text-accent">
-          <IconRadar size={17} />
+          {engine === 'monetary' ? <IconRadar size={16} /> : <IconLedger size={16} />}
         </div>
+
+        {/* 双核心引擎一键切换：央行货币 ↔ 财政地方债 */}
+        <div className="inline-flex shrink-0 rounded-lg bg-sunken p-0.5 text-xs font-semibold" role="group" aria-label="宏观引擎切换">
+          <button
+            type="button"
+            id="engine-monetary"
+            aria-pressed={engine === 'monetary'}
+            onClick={() => onEngineChange('monetary')}
+            className={`whitespace-nowrap rounded-md px-2.5 py-1 transition-colors ${
+              engine === 'monetary' ? 'bg-navy text-white shadow-card dark:bg-accent dark:text-[#06101c]' : 'text-ink-2'
+            }`}
+          >
+            央行
+          </button>
+          <button
+            type="button"
+            id="engine-fiscal"
+            aria-pressed={engine === 'fiscal'}
+            onClick={() => onEngineChange('fiscal')}
+            className={`whitespace-nowrap rounded-md px-2.5 py-1 transition-colors ${
+              engine === 'fiscal' ? 'bg-navy text-white shadow-card dark:bg-accent dark:text-[#06101c]' : 'text-ink-2'
+            }`}
+          >
+            财政
+          </button>
+        </div>
+
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-[15px] font-semibold leading-snug tracking-tight">{title}</h1>
-          <p className="truncate text-2xs leading-snug text-ink-3">央行流动性早 9:20 雷达</p>
+          <p className="hidden truncate text-2xs font-medium leading-snug text-ink-3 min-[360px]:block">
+            {engine === 'monetary' ? '流动性 9:20' : '两本账 · 31省'}
+          </p>
         </div>
+
         {status && (
           <span className={`shrink-0 ${status === 'live' ? 'chip-down' : 'chip-warn'}`} title={status === 'live' ? '实时数据' : '兜底/模拟数据'}>
             <span className={`h-1.5 w-1.5 rounded-full ${status === 'live' ? 'bg-down' : 'bg-warn'}`} />
-            {status === 'live' ? '实盘' : '兜底'}
+            {status === 'live' ? '实盘' : '基线'}
           </span>
         )}
         <button
@@ -34,12 +97,12 @@ export function TopBar({ title, refreshing, onRefresh, status }: { title: string
           id="btn-theme"
           aria-label={isDark ? '切换到浅色晨报模式' : '切换到深色专业模式'}
           onClick={() => update({ theme: isDark ? 'light' : 'dark' })}
-          className="pressable shrink-0 rounded-full p-2 text-ink-2 hover:bg-sunken"
+          className="pressable shrink-0 rounded-full p-1.5 text-ink-2 hover:bg-sunken"
         >
-          {isDark ? <IconSun size={19} /> : <IconMoon size={19} />}
+          {isDark ? <IconSun size={18} /> : <IconMoon size={18} />}
         </button>
-        <button type="button" id="btn-refresh" aria-label="刷新数据" onClick={onRefresh} className="pressable -mr-2 shrink-0 rounded-full p-2 text-ink-2 hover:bg-sunken">
-          <IconRefresh size={19} className={refreshing ? 'animate-[spin_0.9s_linear_infinite]' : ''} />
+        <button type="button" id="btn-refresh" aria-label="刷新数据" onClick={onRefresh} className="pressable -mr-1.5 shrink-0 rounded-full p-1.5 text-ink-2 hover:bg-sunken">
+          <IconRefresh size={18} className={refreshing ? 'animate-[spin_0.9s_linear_infinite]' : ''} />
         </button>
       </div>
       <div className="h-px bg-line/70" />
@@ -47,11 +110,19 @@ export function TopBar({ title, refreshing, onRefresh, status }: { title: string
   );
 }
 
-export function TabBar({ active, onChange }: { active: TabKey; onChange: (k: TabKey) => void }) {
+export function TabBar<K extends string>({
+  items,
+  active,
+  onChange,
+}: {
+  items: { key: K; label: string; icon: (p: { size?: number }) => ReactNode }[];
+  active: K;
+  onChange: (k: K) => void;
+}) {
   return (
     <nav className="relative z-20 shrink-0 border-t hairline bg-surface/95 pb-safe backdrop-blur-md" aria-label="主导航">
       <div className="grid min-h-[var(--tabbar-h)] grid-cols-4">
-        {TABS.map((t) => {
+        {items.map((t) => {
           const on = t.key === active;
           const Icon = t.icon;
           return (

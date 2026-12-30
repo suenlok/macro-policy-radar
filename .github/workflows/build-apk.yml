@@ -47,6 +47,7 @@ jobs:
       - name: 安装依赖并构建 Web
         env:
           VITE_DATA_URL: ${{ vars.DATA_URL || format('https://{0}.github.io/{1}/data/liquidity_latest.json', github.repository_owner, github.event.repository.name) }}
+          VITE_FISCAL_DATA_URL: ${{ vars.FISCAL_DATA_URL || format('https://{0}.github.io/{1}/data/fiscal_latest.json', github.repository_owner, github.event.repository.name) }}
         run: |
           npm ci
           npm run build

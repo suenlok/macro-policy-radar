@@ -83,6 +83,21 @@
   --c-down: 217 45 32;
 }
 
+/* 财政引擎主题色微调：深藏青 #14284B + 琥珀警示金 #B45309 */
+.engine-fiscal {
+  --c-navy: 20 40 75;
+  --c-warn: 180 83 9;
+}
+.dark .engine-fiscal {
+  --c-navy: 10 19 36;
+  --c-warn: 245 158 11;
+}
+.poster-fiscal,
+.dark .poster-fiscal {
+  --c-navy: 20 40 75;
+  --c-warn: 180 83 9;
+}
+
 @layer base {
   html,
   body,

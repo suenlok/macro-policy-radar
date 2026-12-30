@@ -107,9 +107,10 @@ jobs:
 
       - name: 构建 Web
         env:
-          # 仓库 Settings → Secrets and variables → Actions → Variables 中设置 DATA_URL；
+          # 仓库 Settings → Secrets and variables → Actions → Variables 中设置 DATA_URL / FISCAL_DATA_URL；
           # 未设置时默认指向本仓库的 GitHub Pages
           VITE_DATA_URL: ${{ vars.DATA_URL || format('https://{0}.github.io/{1}/data/liquidity_latest.json', github.repository_owner, github.event.repository.name) }}
+          VITE_FISCAL_DATA_URL: ${{ vars.FISCAL_DATA_URL || format('https://{0}.github.io/{1}/data/fiscal_latest.json', github.repository_owner, github.event.repository.name) }}
         run: |
           npm ci
           npm run build

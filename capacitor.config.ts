@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.pboc.liquidityradar',
-  appName: '流动性雷达',
+  appName: '宏观政策雷达',
   webDir: 'dist',
   android: {
     // 允许 WebView 内部 http 调试；生产数据源均为 https
