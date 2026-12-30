@@ -12,6 +12,36 @@ const keyTag = (tags: string[] = []) =>
 /* ------------------------------------------------------------------ */
 /* 到期压力墙：堆叠柱状图                                               */
 /* ------------------------------------------------------------------ */
+/** 30 天模式下挑选不重叠的 X 轴刻度：每个连续标签段只标 1 个代表日（优先到期额最大日），且任意两个刻度至少隔 3 根柱子 */
+function pickDenseTicks(wall: MaturityDay[], minGap = 4): Set<number> {
+  const picked: number[] = [];
+  const farEnough = (i: number) => picked.every((j) => Math.abs(i - j) >= minGap);
+
+  // 1. 连续同标签段取代表日（如 4 天连续「大税期」只标到期峰值那一天）
+  let i = 0;
+  while (i < wall.length) {
+    const t = keyTag(wall[i].tags);
+    if (!t) {
+      i++;
+      continue;
+    }
+    let best = i;
+    let j = i + 1;
+    while (j < wall.length && keyTag(wall[j].tags) === t) {
+      if (wall[j].total_due > wall[best].total_due) best = j;
+      j++;
+    }
+    if (farEnough(best)) picked.push(best);
+    i = j;
+  }
+
+  // 2. 其余空档按固定步长补齐日期刻度
+  for (let k = 0; k < wall.length; k++) {
+    if (farEnough(k)) picked.push(k);
+  }
+  return new Set(picked);
+}
+
 export function maturityWallOption(wall: MaturityDay[], p: Palette, selected: number | null): EChartsCoreOption {
   const cats = wall.map((w) => w.date);
   const dim = (i: number) => selected !== null && selected !== i;
@@ -21,6 +51,7 @@ export function maturityWallOption(wall: MaturityDay[], p: Palette, selected: nu
       itemStyle: { color, opacity: dim(i) ? 0.28 : 1 },
     }));
   const dense = wall.length > 12;
+  const denseTicks = dense ? pickDenseTicks(wall, 4) : null;
   const bands = wall
     .map((w, i) => ({ w, i }))
     .filter(({ w }) => w.is_tax_period_or_month_end)
@@ -28,15 +59,15 @@ export function maturityWallOption(wall: MaturityDay[], p: Palette, selected: nu
 
   return {
     animationDuration: 500,
-    grid: { left: 6, right: 8, top: 44, bottom: dense ? 34 : 44, containLabel: true },
+    grid: { left: 6, right: 8, top: 48, bottom: dense ? 16 : 14, containLabel: true },
     legend: {
       top: 0,
       left: 0,
       itemWidth: 10,
       itemHeight: 10,
-      itemGap: 14,
+      itemGap: 10,
       icon: 'roundRect',
-      textStyle: { color: p.ink2, fontSize: 11 },
+      textStyle: { color: p.ink2, fontSize: 10 },
     },
     tooltip: {
       ...baseTooltip(p),
@@ -58,21 +89,23 @@ export function maturityWallOption(wall: MaturityDay[], p: Palette, selected: nu
       ...baseAxis(p),
       splitLine: { show: false },
       axisLabel: {
-        interval: dense ? (idx: number) => idx % 3 === 0 || !!keyTag(wall[idx]?.tags) : 0,
+        interval: dense ? (idx: number) => denseTicks!.has(idx) : 0,
+        hideOverlap: true,
         fontFamily: FONT_NUM,
         color: p.ink3,
         fontSize: 10,
-        lineHeight: 14,
+        lineHeight: 15,
+        margin: 8,
         formatter: (v: string, idx: number) => {
           const w = wall[idx];
           const tag = keyTag(w?.tags);
           const top = `${fmt.mdSlash(v)}`;
-          if (dense) return tag ? `{tag|${tag}}\n${top}` : `\n${top}`;
+          if (dense) return tag ? `${top}\n{tag|${tag}}` : `${top}`;
           return tag ? `${top}\n{wd|${w.weekday.replace('周', '')}}\n{tag|${tag}}` : `${top}\n{wd|${w.weekday.replace('周', '')}}`;
         },
         rich: {
-          wd: { color: p.ink3, fontSize: 9 },
-          tag: { color: '#fff', backgroundColor: p.warn, borderRadius: 3, padding: [1, 3], fontSize: 9, fontWeight: 600 },
+          wd: { color: p.ink3, fontSize: 9, lineHeight: 13 },
+          tag: { color: '#fff', backgroundColor: p.warn, borderRadius: 3, padding: [2, 3], fontSize: 9, fontWeight: 600, lineHeight: 12 },
         },
       },
     },
@@ -119,8 +152,8 @@ export function corridorOption(h: HistoryPoint[], p: Palette, rateOn?: number): 
   const hi = Math.ceil((Math.max(...all) + 0.03) * 20) / 20;
   return {
     animationDuration: 600,
-    grid: { left: 4, right: 42, top: 54, bottom: 8, containLabel: true },
-    legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 3, itemGap: 12, textStyle: { color: p.ink2, fontSize: 11 } },
+    grid: { left: 4, right: 44, top: 52, bottom: 8, containLabel: true },
+    legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 3, itemGap: 8, textStyle: { color: p.ink2, fontSize: 10 } },
     tooltip: { ...baseTooltip(p), valueFormatter: (v: number) => `${Number(v).toFixed(4)}%` },
     dataZoom: [{ type: 'inside', minSpan: 20 }],
     xAxis: { type: 'category', data: dates, boundaryGap: false, ...baseAxis(p), splitLine: { show: false } },
@@ -196,16 +229,18 @@ export function corridorOption(h: HistoryPoint[], p: Palette, rateOn?: number): 
 /* ------------------------------------------------------------------ */
 export function layerOption(h: HistoryPoint[], p: Palette, alertBp: number): EChartsCoreOption {
   const dates = h.map((x) => fmt.mdSlash(x.date));
+  const maxBp = Math.max(alertBp * 1.22, ...h.map((x) => x.r007_minus_dr007_bp * 1.15));
+  const bpTop = Math.ceil(maxBp / 10) * 10;
   return {
     animationDuration: 600,
-    grid: { left: 4, right: 4, top: 36, bottom: 8, containLabel: true },
-    legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, itemGap: 12, textStyle: { color: p.ink2, fontSize: 11 } },
+    grid: { left: 4, right: 6, top: 40, bottom: 8, containLabel: true },
+    legend: { top: 0, left: 0, itemWidth: 11, itemHeight: 7, itemGap: 10, textStyle: { color: p.ink2, fontSize: 10 } },
     tooltip: baseTooltip(p),
     dataZoom: [{ type: 'inside', minSpan: 20 }],
     xAxis: { type: 'category', data: dates, ...baseAxis(p), splitLine: { show: false } },
     yAxis: [
       { type: 'value', scale: true, ...baseAxis(p), axisLabel: { ...baseAxis(p).axisLabel, formatter: (v: number) => v.toFixed(2) } },
-      { type: 'value', ...baseAxis(p), splitLine: { show: false }, axisLabel: { ...baseAxis(p).axisLabel, formatter: '{value}bp' } },
+      { type: 'value', min: 0, max: bpTop, interval: bpTop <= 50 ? 10 : undefined, ...baseAxis(p), splitLine: { show: false }, axisLabel: { ...baseAxis(p).axisLabel, formatter: '{value}bp' } },
     ],
     series: [
       {
@@ -223,7 +258,16 @@ export function layerOption(h: HistoryPoint[], p: Palette, alertBp: number): ECh
           silent: true,
           symbol: 'none',
           lineStyle: { color: p.up, type: 'dashed', width: 1 },
-          label: { formatter: `红线 ${alertBp}bp`, color: p.up, fontSize: 10, position: 'insideEndTop' },
+          label: {
+            formatter: `红线 ${alertBp}bp`,
+            color: p.up,
+            fontSize: 10,
+            backgroundColor: p.surface,
+            borderRadius: 3,
+            padding: [1, 4],
+            position: 'insideStartTop',
+            distance: [4, 4],
+          },
           data: [{ yAxis: alertBp }],
         },
       },
@@ -258,8 +302,8 @@ export function netInjectionOption(h: HistoryPoint[], p: Palette): EChartsCoreOp
   const dates = h.map((x) => fmt.mdSlash(x.date));
   return {
     animationDuration: 600,
-    grid: { left: 4, right: 4, top: 36, bottom: 8, containLabel: true },
-    legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, itemGap: 12, textStyle: { color: p.ink2, fontSize: 11 } },
+    grid: { left: 4, right: 6, top: 40, bottom: 8, containLabel: true },
+    legend: { top: 0, left: 0, itemWidth: 11, itemHeight: 7, itemGap: 10, textStyle: { color: p.ink2, fontSize: 10 } },
     tooltip: baseTooltip(p),
     dataZoom: [{ type: 'inside', minSpan: 20 }],
     xAxis: { type: 'category', data: dates, ...baseAxis(p), splitLine: { show: false } },
@@ -340,8 +384,8 @@ export function metricLineOption(dates: string[], lines: LineSpec[], p: Palette,
   const hi = Math.max(...all) + span * 0.12;
   return {
     animationDuration: 500,
-    grid: { left: 4, right: lines.some((l) => l.endLabel) ? 40 : 8, top: lines.length > 1 ? 30 : 12, bottom: 6, containLabel: true },
-    legend: lines.length > 1 ? { top: 0, left: 0, itemWidth: 14, itemHeight: 3, itemGap: 12, textStyle: { color: p.ink2, fontSize: 11 } } : { show: false },
+    grid: { left: 4, right: lines.some((l) => l.endLabel) ? 46 : 8, top: lines.length > 1 ? 34 : 14, bottom: 6, containLabel: true },
+    legend: lines.length > 1 ? { top: 0, left: 0, itemWidth: 12, itemHeight: 3, itemGap: 10, textStyle: { color: p.ink2, fontSize: 10 } } : { show: false },
     tooltip: { ...baseTooltip(p), valueFormatter: (v: number) => `${Number(v).toFixed(digits)}${unit}` },
     dataZoom: [{ type: 'inside', minSpan: 20 }],
     xAxis: { type: 'category', data: dates.map((d) => fmt.mdSlash(d)), boundaryGap: false, ...baseAxis(p), splitLine: { show: false } },
@@ -360,7 +404,12 @@ export function metricLineOption(dates: string[], lines: LineSpec[], p: Palette,
       smooth: 0.2,
       lineStyle: { color: l.color, width: l.width ?? 1.8, type: l.dashed ? [5, 4] : 'solid' },
       itemStyle: { color: l.color },
-      ...(l.endLabel ? { endLabel: { show: true, formatter: (v: any) => Number(v.value).toFixed(digits), color: l.color, fontSize: 10, fontFamily: FONT_NUM } } : {}),
+      ...(l.endLabel
+        ? {
+            labelLayout: { hideOverlap: true },
+            endLabel: { show: true, formatter: (v: any) => Number(v.value).toFixed(digits), color: l.color, fontSize: 10, fontFamily: FONT_NUM },
+          }
+        : {}),
     })),
   };
 }

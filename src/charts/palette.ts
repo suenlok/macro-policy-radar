@@ -48,7 +48,7 @@ export function baseAxis(p: Palette) {
   return {
     axisLine: { lineStyle: { color: p.line } },
     axisTick: { show: false },
-    axisLabel: { color: p.ink3, fontSize: 10, fontFamily: FONT_NUM },
+    axisLabel: { color: p.ink3, fontSize: 10, fontFamily: FONT_NUM, hideOverlap: true },
     splitLine: { lineStyle: { color: p.alpha('line', 0.7), type: [3, 3] as number[] } },
   };
 }

@@ -23,20 +23,21 @@ export function DetailPage({
   useBackHandler(open, onClose);
   if (!open) return null;
   return createPortal(
-    <div className="fixed inset-0 z-40 flex justify-center bg-[#06101c]/30 animate-fade-in" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="flex h-full w-full max-w-[480px] flex-col bg-bg animate-slide-in">
-        <header className="shrink-0 border-b hairline bg-bg/95 pt-safe backdrop-blur-md">
-          <div className="flex h-[var(--topbar-h)] items-center gap-1 px-2">
-            <button type="button" id="detail-back" aria-label="返回" onClick={onClose} className="pressable rounded-full p-2 text-ink-2 hover:bg-sunken">
+    <div className="fixed inset-0 z-40 flex justify-center" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="absolute inset-0 bg-[#06101c]/35 animate-fade-in" aria-hidden />
+      <div className="relative flex h-full w-full max-w-[480px] flex-col bg-bg shadow-lift animate-slide-in" style={{ isolation: 'isolate' }}>
+        <header className="shrink-0 border-b hairline bg-bg pt-safe">
+          <div className="flex min-h-[var(--topbar-h)] items-center gap-1 px-2 py-1.5">
+            <button type="button" id="detail-back" aria-label="返回" onClick={onClose} className="pressable shrink-0 rounded-full p-2 text-ink-2 hover:bg-sunken">
               <IconChevron size={22} style={{ transform: 'rotate(180deg)' }} />
             </button>
             <div className="min-w-0 flex-1 pr-3">
-              <h2 className="truncate text-[15px] font-semibold leading-tight">{title}</h2>
-              {sub && <p className="truncate text-2xs leading-tight text-ink-3">{sub}</p>}
+              <h2 className="truncate text-[15px] font-semibold leading-snug">{title}</h2>
+              {sub && <p className="truncate text-2xs leading-snug text-ink-3">{sub}</p>}
             </div>
           </div>
         </header>
-        <div className="scroll-area flex-1 overflow-y-auto overscroll-contain px-4 pb-safe">
+        <div className="scroll-area flex-1 overflow-y-auto overscroll-contain bg-bg px-4 pb-safe">
           <div className="space-y-3 pb-8 pt-3">{children}</div>
         </div>
       </div>

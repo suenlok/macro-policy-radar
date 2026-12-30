@@ -65,29 +65,35 @@ export function TrendsPage({ data }: { data: LiquiditySnapshot }) {
       <SectionTitle title="历史数据明细" sub={`近 ${hist.length} 个交易日 · 按日期倒序 · 左右滑动查看更多列`} />
       <section className="card overflow-hidden">
         <div className="max-h-[440px] overflow-auto scroll-area">
-          <table className="w-full min-w-[520px] border-collapse text-[11.5px] num">
-            <thead className="sticky top-0 z-10 bg-surface">
+          <table className="w-full min-w-[520px] border-separate border-spacing-0 text-[11.5px] num">
+            <thead>
               <tr className="text-2xs text-ink-3">
                 {['日期', 'DR007', '偏离BP', 'R007', '分层BP', '净投放', 'GC001', '10Y'].map((h, i) => (
-                  <th key={h} className={`whitespace-nowrap border-b hairline px-2.5 py-2 font-medium ${i === 0 ? 'sticky left-0 bg-surface text-left' : 'text-right'}`}>
+                  <th
+                    key={h}
+                    className={`sticky top-0 whitespace-nowrap border-b hairline bg-surface px-2.5 py-2 font-medium ${i === 0 ? 'left-0 z-20 text-left' : 'z-10 text-right'}`}
+                  >
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((r) => (
-                <tr key={r.date} className="border-b hairline last:border-0">
-                  <td className="sticky left-0 whitespace-nowrap bg-surface px-2.5 py-2 font-medium">{fmt.md(r.date)}</td>
-                  <td className="px-2.5 py-2 text-right">{r.dr007.toFixed(4)}</td>
-                  <td className={`px-2.5 py-2 text-right ${toneClass(r.dr007_minus_omo_bp)}`}>{fmt.bp(r.dr007_minus_omo_bp)}</td>
-                  <td className="px-2.5 py-2 text-right">{r.r007.toFixed(4)}</td>
-                  <td className={`px-2.5 py-2 text-right ${r.r007_minus_dr007_bp >= layerAlert ? 'font-semibold text-up' : ''}`}>{r.r007_minus_dr007_bp.toFixed(1)}</td>
-                  <td className={`px-2.5 py-2 text-right ${toneClass(r.net_injection)}`}>{fmt.amt(r.net_injection, true)}</td>
-                  <td className="px-2.5 py-2 text-right">{r.gc001.toFixed(3)}</td>
-                  <td className="px-2.5 py-2 text-right">{r.cgb_10y.toFixed(4)}</td>
-                </tr>
-              ))}
+              {rows.map((r, ri) => {
+                const sep = ri < rows.length - 1 ? 'border-b hairline' : '';
+                return (
+                  <tr key={r.date}>
+                    <td className={`sticky left-0 z-[1] whitespace-nowrap bg-surface px-2.5 py-2 font-medium ${sep}`}>{fmt.md(r.date)}</td>
+                    <td className={`px-2.5 py-2 text-right ${sep}`}>{r.dr007.toFixed(4)}</td>
+                    <td className={`px-2.5 py-2 text-right ${sep} ${toneClass(r.dr007_minus_omo_bp)}`}>{fmt.bp(r.dr007_minus_omo_bp)}</td>
+                    <td className={`px-2.5 py-2 text-right ${sep}`}>{r.r007.toFixed(4)}</td>
+                    <td className={`px-2.5 py-2 text-right ${sep} ${r.r007_minus_dr007_bp >= layerAlert ? 'font-semibold text-up' : ''}`}>{r.r007_minus_dr007_bp.toFixed(1)}</td>
+                    <td className={`px-2.5 py-2 text-right ${sep} ${toneClass(r.net_injection)}`}>{fmt.amt(r.net_injection, true)}</td>
+                    <td className={`px-2.5 py-2 text-right ${sep}`}>{r.gc001.toFixed(3)}</td>
+                    <td className={`px-2.5 py-2 text-right ${sep}`}>{r.cgb_10y.toFixed(4)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

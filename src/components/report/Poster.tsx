@@ -15,10 +15,10 @@ const TONE_DOT: Record<string, string> = {
 
 function Rate({ label, value, sub, subTone = 'text-ink-3' }: { label: string; value: string; sub?: string; subTone?: string }) {
   return (
-    <div className="min-w-0 px-2.5 py-1.5">
-      <div className="truncate text-[9px] tracking-wide text-ink-3">{label}</div>
-      <div className="num mt-0.5 text-[15px] font-semibold leading-none tracking-tight">{value}</div>
-      {sub && <div className={`num mt-1 text-[9px] leading-none ${subTone}`}>{sub}</div>}
+    <div className="min-w-0 px-2 py-1.5">
+      <div className="truncate text-[9px] leading-snug tracking-wide text-ink-3">{label}</div>
+      <div className="num mt-0.5 truncate text-[15px] font-semibold leading-tight tracking-tight">{value}</div>
+      {sub && <div className={`num mt-0.5 truncate text-[9px] leading-snug ${subTone}`}>{sub}</div>}
     </div>
   );
 }
@@ -141,9 +141,9 @@ export const Poster = forwardRef<HTMLDivElement, { data: LiquiditySnapshot }>(fu
                 style={{ left: `clamp(6px, ${Math.min(100, Math.max(0, mm.tightness_percentile))}%, calc(100% - 6px))` }}
               />
             </div>
-            <div className="num mt-1.5 flex justify-between whitespace-nowrap text-[8.5px] text-ink-3">
+            <div className="num mt-1.5 flex items-center justify-between gap-1 whitespace-nowrap text-[8.5px] text-ink-3">
               <span>松 {fmt.bp(Math.min(...spreads))}</span>
-              <span className="text-ink-2">当前 {fmt.bp(mm.dr007_minus_omo_bp)}BP</span>
+              <span className="truncate font-medium text-ink-2">{fmt.bp(mm.dr007_minus_omo_bp)}BP</span>
               <span>{fmt.bp(Math.max(...spreads))} 紧</span>
             </div>
           </div>
@@ -160,29 +160,29 @@ export const Poster = forwardRef<HTMLDivElement, { data: LiquiditySnapshot }>(fu
 
         {/* 未来 5 日到期压力 */}
         <section className="flex-1 rounded-xl border border-line bg-surface px-3.5 py-2">
-          <div className="flex items-baseline justify-between">
-            <span className="flex items-center gap-2 text-[10px] font-medium text-ink-2">
-              未来 5 个交易日到期
+          <div className="flex items-baseline justify-between gap-1">
+            <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[10px] font-medium text-ink-2">
+              未来 5 日到期
               <span className="flex items-center gap-1 text-[8px] font-normal text-ink-3"><i className="inline-block h-1.5 w-2 rounded-sm bg-navy" />逆回购</span>
               <span className="flex items-center gap-1 text-[8px] font-normal text-ink-3"><i className="inline-block h-1.5 w-2 rounded-sm bg-warn" />MLF/买断</span>
             </span>
-            <span className="num text-[10px] text-ink-3">
+            <span className="num shrink-0 whitespace-nowrap text-[10px] text-ink-3">
               合计 <span className="text-[12px] font-semibold text-ink">{fmt.amt(due5)}</span> 亿
             </span>
           </div>
           <div className="mt-1.5 space-y-[5px]">
             {next5.map((d) => (
-              <div key={d.date} className="flex items-center gap-2 text-[10px]">
-                <span className="num w-[30px] shrink-0 text-ink-2">{fmt.mdSlash(d.date)}</span>
-                <span className="w-[22px] shrink-0 text-[9px] text-ink-3">{d.weekday.replace('周', '')}</span>
+              <div key={d.date} className="flex items-center gap-1.5 text-[10px]">
+                <span className="num w-[34px] shrink-0 whitespace-nowrap text-ink-2">{fmt.mdSlash(d.date)}</span>
+                <span className="w-[16px] shrink-0 whitespace-nowrap text-[9px] text-ink-3">{d.weekday.replace('周', '')}</span>
                 <div className="relative h-[9px] flex-1 overflow-hidden rounded-sm bg-sunken">
                   <div className="absolute inset-y-0 left-0 flex" style={{ width: `${(d.total_due / max5) * 100}%` }}>
                     <span className="h-full bg-navy" style={{ flex: d.reverse_repo_due || 0.0001 }} />
                     {d.mlf_due + (d.outright_due ?? 0) > 0 && <span className="h-full bg-warn" style={{ flex: d.mlf_due + (d.outright_due ?? 0) }} />}
                   </div>
                 </div>
-                <span className="num w-[44px] shrink-0 text-right font-medium">{d.total_due ? fmt.amt(d.total_due) : '—'}</span>
-                <span className="w-[42px] shrink-0 truncate text-[8.5px] font-medium text-up">{(d.tags ?? []).slice(0, 2).join('·')}</span>
+                <span className="num w-[46px] shrink-0 whitespace-nowrap text-right font-medium">{d.total_due ? fmt.amt(d.total_due) : '—'}</span>
+                <span className="w-[46px] shrink-0 truncate whitespace-nowrap text-[8.5px] font-medium text-up">{(d.tags ?? []).slice(0, 2).join('·')}</span>
               </div>
             ))}
           </div>
