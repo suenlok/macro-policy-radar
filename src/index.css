@@ -1,0 +1,215 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+ * 设计令牌：浅色「晨报」= 护眼纸质感；深色「专业」= 终端风
+ * 颜色以 RGB 三元组存储，便于 Tailwind 的 <alpha-value> 透明度修饰
+ * ------------------------------------------------------------------ */
+:root {
+  --c-bg: 248 250 252;        /* #F8FAFC 纸面 */
+  --c-surface: 255 255 255;
+  --c-sunken: 241 245 249;
+  --c-line: 226 232 240;
+  --c-ink: 15 41 66;          /* #0F2942 深海蓝 */
+  --c-ink-2: 71 85 105;
+  --c-ink-3: 138 151 171;
+  --c-navy: 15 41 66;
+  --c-accent: 30 94 156;
+  --c-up: 217 45 32;          /* 红：净投放 / 上行 */
+  --c-down: 6 148 101;        /* 绿：净回笼 / 下行 */
+  --c-warn: 202 120 10;
+  --c-shadow: 15 41 66;
+
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --topbar-h: 52px;
+  --tabbar-h: 58px;
+
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: 9 16 28;
+  --c-surface: 15 25 41;
+  --c-sunken: 20 33 53;
+  --c-line: 32 48 72;
+  --c-ink: 230 237 247;
+  --c-ink-2: 160 176 200;
+  --c-ink-3: 98 117 145;
+  --c-navy: 6 12 22;
+  --c-accent: 104 160 220;
+  --c-up: 240 80 68;
+  --c-down: 34 190 120;
+  --c-warn: 236 160 50;
+  --c-shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+/* 国际配色：绿涨红跌 */
+.intl-colors {
+  --c-up: 6 148 101;
+  --c-down: 217 45 32;
+}
+.dark.intl-colors {
+  --c-up: 34 190 120;
+  --c-down: 240 80 68;
+}
+
+/* 早报海报：无论 App 处于何种主题，始终以浅色「晨报」令牌渲染导出 */
+.poster-light,
+.dark .poster-light {
+  --c-bg: 248 250 252;
+  --c-surface: 255 255 255;
+  --c-sunken: 241 245 249;
+  --c-line: 226 232 240;
+  --c-ink: 15 41 66;
+  --c-ink-2: 71 85 105;
+  --c-ink-3: 138 151 171;
+  --c-navy: 15 41 66;
+  --c-accent: 30 94 156;
+  --c-up: 217 45 32;
+  --c-down: 6 148 101;
+  --c-warn: 202 120 10;
+  --c-shadow: 15 41 66;
+  color-scheme: light;
+  color: rgb(var(--c-ink));
+}
+.intl-colors .poster-light {
+  --c-up: 6 148 101;
+  --c-down: 217 45 32;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    overscroll-behavior-y: none;
+    /* 纸质纹理：极轻的噪点，避免大面积纯色平面 */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.16 0 0 0 0 0.26 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .dark body {
+    background-image: none;
+  }
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: 'tnum' 1, 'lnum' 1, 'cv11';
+    letter-spacing: -0.01em;
+  }
+  .card {
+    @apply bg-surface rounded-card shadow-card;
+    border: 1px solid rgb(var(--c-line) / 0.7);
+  }
+  .card-pad {
+    @apply px-4 py-3.5;
+  }
+  .eyebrow {
+    @apply text-2xs font-semibold uppercase text-ink-3;
+    letter-spacing: 0.08em;
+  }
+  .label {
+    @apply text-xs text-ink-2;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-2xs font-semibold num;
+  }
+  .chip-up {
+    @apply chip bg-up/10 text-up;
+  }
+  .chip-down {
+    @apply chip bg-down/10 text-down;
+  }
+  .chip-flat {
+    @apply chip bg-sunken text-ink-2;
+  }
+  .chip-warn {
+    @apply chip bg-warn/10 text-warn;
+  }
+  .hairline {
+    border-color: rgb(var(--c-line) / 0.8);
+  }
+  .pressable {
+    @apply transition-transform duration-150 ease-out active:scale-[0.97];
+  }
+  .seg {
+    @apply inline-flex rounded-lg bg-sunken p-0.5 text-xs font-medium;
+  }
+  .seg > button {
+    @apply rounded-md px-3 py-1.5 text-ink-2 transition-colors duration-150;
+  }
+  .seg > button[aria-pressed='true'] {
+    @apply bg-surface text-ink shadow-card;
+  }
+  .field {
+    @apply w-full rounded-lg bg-sunken px-3 py-2.5 text-sm text-ink outline-none transition-shadow placeholder:text-ink-3;
+    border: 1px solid rgb(var(--c-line));
+  }
+  .field:focus {
+    box-shadow: 0 0 0 3px rgb(var(--c-accent) / 0.18);
+    border-color: rgb(var(--c-accent) / 0.6);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold pressable disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-navy text-white;
+  }
+  .dark .btn-primary {
+    @apply bg-accent text-[#06101c];
+  }
+  .btn-ghost {
+    @apply btn bg-sunken text-ink;
+  }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: var(--safe-top);
+  }
+  .pb-safe {
+    padding-bottom: var(--safe-bottom);
+  }
+  .scroll-area {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .scroll-area::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "_comment": "手工补录 MLF / 买断式逆回购 / 国债买卖等中期操作（人民银行官网栏目分散，自动解析覆盖不全时使用）。tool: mlf | outright_repo | treasury | other；maturity_date 可省略（按期限自动推算并顺延至交易日）。补录后，同类工具的估算台账将自动停用。",
+  "ops": []
+}
