@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { BankingSnapshot } from '../../types/banking';
+import type { LiveQuoteTick } from '../../lib/liveQuotes';
 import { EChart } from '../../components/EChart';
 import { SectionTitle, Segmented } from '../../components/ui';
 import { bankTypeNimNplOption, creditScissorOption, ncdVsMlfOption } from '../../charts/bankingOptions';
@@ -9,7 +10,19 @@ import { useSettings } from '../../hooks/useSettings';
 
 type Sub = 'quality' | 'credit' | 'valuation';
 
-export function BankingTab({ data }: { data: BankingSnapshot }) {
+export function BankingTab({
+  data,
+  liveTick,
+  liveConnected,
+  liveOn = true,
+  onToggleLive,
+}: {
+  data: BankingSnapshot;
+  liveTick?: LiveQuoteTick | null;
+  liveConnected?: boolean;
+  liveOn?: boolean;
+  onToggleLive?: () => void;
+}) {
   const { isDark, settings } = useSettings();
   const [sub, setSub] = useState<Sub>('quality');
   const themeKey = `banking-${isDark}-${settings.colors}`;
@@ -232,12 +245,27 @@ export function BankingTab({ data }: { data: BankingSnapshot }) {
             title="代表性上市银行 A/H 估值与股息"
             sub={`左右滑动查看完整列 · 实时 HKD/CNY ${fv.hkd_cny_rate ? fv.hkd_cny_rate.toFixed(4) : '0.8500'}${fv.hkd_cny_source ? `（${fv.hkd_cny_source}）` : ''}`}
           />
+          {liveTick && (
+            <div className="card flex items-center justify-between gap-2 px-3 py-1.5 text-2xs">
+              <div className="num flex min-w-0 items-center gap-1.5">
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${liveOn && liveConnected ? 'animate-pulse bg-down' : 'bg-ink-3'}`} />
+                <span className="truncate font-medium text-ink">
+                  {liveOn ? `实时跳动 · ${liveTick.timeText} · 每5秒直连` : '实时行情已暂停'}
+                </span>
+              </div>
+              {onToggleLive && (
+                <button type="button" onClick={onToggleLive} className="chip-flat shrink-0 pressable">
+                  {liveOn ? '暂停' : '开启'}
+                </button>
+              )}
+            </div>
+          )}
           <section className="card overflow-hidden">
             <div className="overflow-x-auto scroll-area">
               <table className="num w-full min-w-[440px] border-separate border-spacing-0 text-[11.5px]">
                 <thead>
                   <tr className="text-2xs text-ink-3">
-                    {['银行', 'A股价', 'PB', '股息率', 'H股(HK$/¥)', 'AH溢价'].map((h, i) => (
+                    {['银行', 'A股/涨跌', 'PB', '股息率', 'H股(HK$/¥)', 'AH溢价'].map((h, i) => (
                       <th
                         key={h}
                         className={`sticky top-0 whitespace-nowrap border-b hairline bg-surface px-2.5 py-2 font-medium ${i === 0 ? 'left-0 z-20 text-left' : 'text-right'}`}
@@ -253,13 +281,23 @@ export function BankingTab({ data }: { data: BankingSnapshot }) {
                     const hCny =
                       b.h_price_cny ??
                       (b.h_price_hkd && fv.hkd_cny_rate ? Number((b.h_price_hkd * fv.hkd_cny_rate).toFixed(2)) : null);
+                    const dir = liveTick?.banks[b.code]?.dir;
+                    const flashCls = dir === 'up' ? 'tick-up' : dir === 'down' ? 'tick-down' : '';
                     return (
                       <tr key={b.code}>
                         <td className={`sticky left-0 z-[1] whitespace-nowrap bg-surface px-2.5 py-2 font-semibold ${sep}`}>
                           {b.name}
                           <span className="ml-1 text-[9.5px] font-normal text-ink-3">{b.bank_type.slice(0, 2)}</span>
                         </td>
-                        <td className={`px-2.5 py-2 text-right ${sep}`}>{b.a_price.toFixed(2)}</td>
+                        <td key={`${b.code}-${b.a_price}-${liveTick?.fetchedAt ?? 0}`} className={`px-2.5 py-2 text-right ${flashCls} ${sep}`}>
+                          <div className="leading-tight">
+                            <div className="font-semibold">{b.a_price.toFixed(2)}</div>
+                            <div className={`text-[9.5px] ${toneClass(b.a_change_pct)}`}>
+                              {b.a_change_pct >= 0 ? '+' : ''}
+                              {b.a_change_pct.toFixed(2)}%
+                            </div>
+                          </div>
+                        </td>
                         <td className={`px-2.5 py-2 text-right ${sep}`}>{b.pb.toFixed(2)}</td>
                         <td className={`px-2.5 py-2 text-right font-semibold text-down ${sep}`}>{b.dividend_yield.toFixed(2)}%</td>
                         <td className={`px-2.5 py-2 text-right text-ink-2 ${sep}`}>

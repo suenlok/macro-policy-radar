@@ -220,6 +220,30 @@
   .text-balance {
     text-wrap: balance;
   }
+  .tick-up {
+    animation: tickFlashUp 0.85s ease-out;
+  }
+  .tick-down {
+    animation: tickFlashDown 0.85s ease-out;
+  }
+}
+
+@keyframes tickFlashUp {
+  0% {
+    background-color: rgb(var(--c-up) / 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tickFlashDown {
+  0% {
+    background-color: rgb(var(--c-down) / 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

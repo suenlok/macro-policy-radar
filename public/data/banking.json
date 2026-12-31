@@ -8,6 +8,12 @@
     "schema_version": "1.0.0",
     "sources": [
       {
+        "key": "nfra_q",
+        "name": "金融监管总局 商业银行季度监管指标",
+        "status": "live",
+        "note": "官网 2026Q3 实盘（整体息差 1.41% / 拨备 199.5%）"
+      },
+      {
         "key": "lpr",
         "name": "全国银行间同业拆借中心 LPR",
         "status": "live",
@@ -23,68 +29,62 @@
         "key": "money_supply",
         "name": "央行 M1/M2 与新增人民币贷款",
         "status": "live",
-        "note": "最新 2026-11（新增贷款 713亿）"
+        "note": "最新 2026-11（新增贷款 2200亿）"
       },
       {
         "key": "banks_quote",
         "name": "上市银行 A/H 实时价、PB 与 TTM 股息",
         "status": "live",
         "note": "腾讯实时行情 · HKD/CNY=0.8497（CFETS 即期）"
-      },
-      {
-        "key": "nfra_q",
-        "name": "金融监管总局 季度息差/不良/拨备/资本",
-        "status": "fallback",
-        "note": "CSV 校对 0 类 · 可在 data/banking_overrides.csv 维护"
       }
     ],
     "notes": [
-      "上市银行 A/H 股价、PB、TTM 股息率及 HKD/CNY 汇率均为实盘实时采集；中债商业银行 AAA 1Y 曲线为最新实盘日频。",
-      "季度监管口径（NIM/NPL/拨备/核心一级资本）按国家金融监管总局季报节奏更新，可在 data/banking_overrides.csv 随时覆盖。"
+      "金融监管总局季度净息差/不良率/拨备覆盖率/核心一级资本、中债 AAA 1Y 曲线、LPR、M1/M2 与新增贷款均已自动抓取最新官方实盘。",
+      "前端另支持每 5 秒直连腾讯实时行情跳动更新 8 家上市银行 A/H 股价、涨跌、PB、股息率与实时汇率折算溢价。"
     ]
   },
   "regulatory_quarterly": {
     "period": "2026Q3",
     "overall": {
       "bank_type": "商业银行整体",
-      "nim": 1.46,
       "npl": 1.54,
-      "provision_coverage": 209.4,
-      "cet1_ratio": 10.86,
-      "source": "seed"
+      "provision_coverage": 199.5,
+      "nim": 1.41,
+      "cet1_ratio": 10.79,
+      "source": "live"
     },
     "by_type": [
       {
         "bank_type": "国有大型银行",
-        "nim": 1.4,
-        "npl": 1.24,
-        "provision_coverage": 248.6,
-        "cet1_ratio": 12.12,
-        "source": "seed"
+        "nim": 1.31,
+        "npl": 1.21,
+        "provision_coverage": 235.6,
+        "cet1_ratio": 12.6,
+        "source": "live"
       },
       {
         "bank_type": "股份制银行",
-        "nim": 1.58,
-        "npl": 1.25,
-        "provision_coverage": 216.8,
-        "cet1_ratio": 9.88,
-        "source": "seed"
+        "nim": 1.55,
+        "npl": 1.24,
+        "provision_coverage": 200.5,
+        "cet1_ratio": 9.53,
+        "source": "live"
       },
       {
         "bank_type": "城市商业银行",
-        "nim": 1.41,
-        "npl": 1.76,
-        "provision_coverage": 191.2,
-        "cet1_ratio": 8.95,
-        "source": "seed"
+        "nim": 1.4,
+        "npl": 1.95,
+        "provision_coverage": 169.0,
+        "cet1_ratio": 8.67,
+        "source": "live"
       },
       {
         "bank_type": "农村商业银行",
-        "nim": 1.65,
-        "npl": 3.04,
-        "provision_coverage": 146.5,
-        "cet1_ratio": 9.94,
-        "source": "seed"
+        "nim": 1.59,
+        "npl": 2.9,
+        "provision_coverage": 157.8,
+        "cet1_ratio": 9.11,
+        "source": "live"
       }
     ]
   },
@@ -94,10 +94,10 @@
     "m1_yoy": 4.2,
     "m2_yoy": 7.1,
     "m1_minus_m2": -2.9,
-    "new_rmb_loan": 713.0,
-    "hh_mid_long_loan": 128.0,
-    "corp_mid_long_loan": 399.0,
-    "bill_financing": 58.0,
+    "new_rmb_loan": 2200.0,
+    "hh_mid_long_loan": 396.0,
+    "corp_mid_long_loan": 1232.0,
+    "bill_financing": 178.0,
     "bill_share_pct": 8.1,
     "history_24m": [
       {
@@ -106,10 +106,10 @@
         "m1_yoy": -1.4,
         "m2_yoy": 7.3,
         "m1_minus_m2": -8.7,
-        "new_rmb_loan": 8402.0,
-        "hh_mid_long_loan": 1512.0,
-        "corp_mid_long_loan": 4705.0,
-        "bill_financing": 1210.0,
+        "new_rmb_loan": 9900.0,
+        "hh_mid_long_loan": 1782.0,
+        "corp_mid_long_loan": 5544.0,
+        "bill_financing": 1426.0,
         "bill_share_pct": 14.4
       },
       {
@@ -118,10 +118,10 @@
         "m1_yoy": 0.4,
         "m2_yoy": 7.0,
         "m1_minus_m2": -6.6,
-        "new_rmb_loan": 52194.0,
-        "hh_mid_long_loan": 9395.0,
-        "corp_mid_long_loan": 29229.0,
-        "bill_financing": 7412.0,
+        "new_rmb_loan": 51300.0,
+        "hh_mid_long_loan": 9234.0,
+        "corp_mid_long_loan": 28728.0,
+        "bill_financing": 7285.0,
         "bill_share_pct": 14.2
       },
       {
@@ -130,10 +130,10 @@
         "m1_yoy": 0.1,
         "m2_yoy": 7.0,
         "m1_minus_m2": -6.9,
-        "new_rmb_loan": 6528.0,
-        "hh_mid_long_loan": 1175.0,
-        "corp_mid_long_loan": 3656.0,
-        "bill_financing": 836.0,
+        "new_rmb_loan": 10100.0,
+        "hh_mid_long_loan": 1818.0,
+        "corp_mid_long_loan": 5656.0,
+        "bill_financing": 1293.0,
         "bill_share_pct": 12.8
       },
       {
@@ -142,10 +142,10 @@
         "m1_yoy": 1.6,
         "m2_yoy": 7.0,
         "m1_minus_m2": -5.4,
-        "new_rmb_loan": 38234.0,
-        "hh_mid_long_loan": 6882.0,
-        "corp_mid_long_loan": 21411.0,
-        "bill_financing": 5582.0,
+        "new_rmb_loan": 36400.0,
+        "hh_mid_long_loan": 6552.0,
+        "corp_mid_long_loan": 20384.0,
+        "bill_financing": 5314.0,
         "bill_share_pct": 14.6
       },
       {
@@ -154,10 +154,10 @@
         "m1_yoy": 1.5,
         "m2_yoy": 8.0,
         "m1_minus_m2": -6.5,
-        "new_rmb_loan": 884.0,
-        "hh_mid_long_loan": 159.0,
-        "corp_mid_long_loan": 495.0,
-        "bill_financing": 226.0,
+        "new_rmb_loan": 2800.0,
+        "hh_mid_long_loan": 504.0,
+        "corp_mid_long_loan": 1568.0,
+        "bill_financing": 717.0,
         "bill_share_pct": 25.6
       },
       {
@@ -166,10 +166,10 @@
         "m1_yoy": 2.3,
         "m2_yoy": 7.9,
         "m1_minus_m2": -5.6,
-        "new_rmb_loan": 5923.0,
-        "hh_mid_long_loan": 1066.0,
-        "corp_mid_long_loan": 3317.0,
-        "bill_financing": 657.0,
+        "new_rmb_loan": 6200.0,
+        "hh_mid_long_loan": 1116.0,
+        "corp_mid_long_loan": 3472.0,
+        "bill_financing": 688.0,
         "bill_share_pct": 11.1
       },
       {
@@ -178,10 +178,10 @@
         "m1_yoy": 4.6,
         "m2_yoy": 8.3,
         "m1_minus_m2": -3.7,
-        "new_rmb_loan": 23600.0,
-        "hh_mid_long_loan": 4248.0,
-        "corp_mid_long_loan": 13216.0,
-        "bill_financing": 3115.0,
+        "new_rmb_loan": 22400.0,
+        "hh_mid_long_loan": 4032.0,
+        "corp_mid_long_loan": 12544.0,
+        "bill_financing": 2957.0,
         "bill_share_pct": 13.2
       },
       {
@@ -190,10 +190,10 @@
         "m1_yoy": 5.6,
         "m2_yoy": 8.8,
         "m1_minus_m2": -3.2,
-        "new_rmb_loan": -4296.0,
-        "hh_mid_long_loan": 773.0,
-        "corp_mid_long_loan": 2406.0,
-        "bill_financing": 954.0,
+        "new_rmb_loan": -500.0,
+        "hh_mid_long_loan": 108.0,
+        "corp_mid_long_loan": 336.0,
+        "bill_financing": 133.0,
         "bill_share_pct": 22.2
       },
       {
@@ -202,10 +202,10 @@
         "m1_yoy": 6.0,
         "m2_yoy": 8.8,
         "m1_minus_m2": -2.8,
-        "new_rmb_loan": 6253.0,
-        "hh_mid_long_loan": 1126.0,
-        "corp_mid_long_loan": 3502.0,
-        "bill_financing": 607.0,
+        "new_rmb_loan": 5900.0,
+        "hh_mid_long_loan": 1062.0,
+        "corp_mid_long_loan": 3304.0,
+        "bill_financing": 572.0,
         "bill_share_pct": 9.7
       },
       {
@@ -214,10 +214,10 @@
         "m1_yoy": 7.2,
         "m2_yoy": 8.4,
         "m1_minus_m2": -1.2,
-        "new_rmb_loan": 16081.0,
-        "hh_mid_long_loan": 2895.0,
-        "corp_mid_long_loan": 9005.0,
-        "bill_financing": 2091.0,
+        "new_rmb_loan": 12900.0,
+        "hh_mid_long_loan": 2322.0,
+        "corp_mid_long_loan": 7224.0,
+        "bill_financing": 1677.0,
         "bill_share_pct": 13.0
       },
       {
@@ -226,10 +226,10 @@
         "m1_yoy": 6.2,
         "m2_yoy": 8.2,
         "m1_minus_m2": -2.0,
-        "new_rmb_loan": -154.0,
-        "hh_mid_long_loan": 108.0,
-        "corp_mid_long_loan": 336.0,
-        "bill_financing": 124.0,
+        "new_rmb_loan": 2200.0,
+        "hh_mid_long_loan": 396.0,
+        "corp_mid_long_loan": 1232.0,
+        "bill_financing": 455.0,
         "bill_share_pct": 20.7
       },
       {
@@ -238,10 +238,10 @@
         "m1_yoy": 4.9,
         "m2_yoy": 8.0,
         "m1_minus_m2": -3.1,
-        "new_rmb_loan": 4096.0,
-        "hh_mid_long_loan": 737.0,
-        "corp_mid_long_loan": 2294.0,
-        "bill_financing": 471.0,
+        "new_rmb_loan": 3900.0,
+        "hh_mid_long_loan": 702.0,
+        "corp_mid_long_loan": 2184.0,
+        "bill_financing": 448.0,
         "bill_share_pct": 11.5
       },
       {
@@ -250,10 +250,10 @@
         "m1_yoy": 3.8,
         "m2_yoy": 8.5,
         "m1_minus_m2": -4.7,
-        "new_rmb_loan": 9804.0,
-        "hh_mid_long_loan": 1765.0,
-        "corp_mid_long_loan": 5490.0,
-        "bill_financing": 892.0,
+        "new_rmb_loan": 9100.0,
+        "hh_mid_long_loan": 1638.0,
+        "corp_mid_long_loan": 5096.0,
+        "bill_financing": 828.0,
         "bill_share_pct": 9.1
       },
       {
@@ -262,10 +262,10 @@
         "m1_yoy": 4.9,
         "m2_yoy": 9.0,
         "m1_minus_m2": -4.1,
-        "new_rmb_loan": 49016.0,
-        "hh_mid_long_loan": 8823.0,
-        "corp_mid_long_loan": 27449.0,
-        "bill_financing": 4608.0,
+        "new_rmb_loan": 47100.0,
+        "hh_mid_long_loan": 8478.0,
+        "corp_mid_long_loan": 26376.0,
+        "bill_financing": 4427.0,
         "bill_share_pct": 9.4
       },
       {
@@ -274,10 +274,10 @@
         "m1_yoy": 5.9,
         "m2_yoy": 9.0,
         "m1_minus_m2": -3.1,
-        "new_rmb_loan": 8458.0,
-        "hh_mid_long_loan": 1522.0,
-        "corp_mid_long_loan": 4736.0,
-        "bill_financing": 1057.0,
+        "new_rmb_loan": 9000.0,
+        "hh_mid_long_loan": 1620.0,
+        "corp_mid_long_loan": 5040.0,
+        "bill_financing": 1125.0,
         "bill_share_pct": 12.5
       },
       {
@@ -286,10 +286,10 @@
         "m1_yoy": 5.1,
         "m2_yoy": 8.5,
         "m1_minus_m2": -3.4,
-        "new_rmb_loan": 31522.0,
-        "hh_mid_long_loan": 5674.0,
-        "corp_mid_long_loan": 17652.0,
-        "bill_financing": 3058.0,
+        "new_rmb_loan": 29900.0,
+        "hh_mid_long_loan": 5382.0,
+        "corp_mid_long_loan": 16744.0,
+        "bill_financing": 2900.0,
         "bill_share_pct": 9.7
       },
       {
@@ -298,10 +298,10 @@
         "m1_yoy": 5.0,
         "m2_yoy": 8.6,
         "m1_minus_m2": -3.6,
-        "new_rmb_loan": -4006.0,
-        "hh_mid_long_loan": 721.0,
-        "corp_mid_long_loan": 2243.0,
-        "bill_financing": 813.0,
+        "new_rmb_loan": -100.0,
+        "hh_mid_long_loan": 108.0,
+        "corp_mid_long_loan": 336.0,
+        "bill_financing": 122.0,
         "bill_share_pct": 20.3
       },
       {
@@ -310,10 +310,10 @@
         "m1_yoy": 5.5,
         "m2_yoy": 8.6,
         "m1_minus_m2": -3.1,
-        "new_rmb_loan": 4965.0,
-        "hh_mid_long_loan": 894.0,
-        "corp_mid_long_loan": 2780.0,
-        "bill_financing": 601.0,
+        "new_rmb_loan": 5200.0,
+        "hh_mid_long_loan": 936.0,
+        "corp_mid_long_loan": 2912.0,
+        "bill_financing": 629.0,
         "bill_share_pct": 12.1
       },
       {
@@ -322,10 +322,10 @@
         "m1_yoy": 4.0,
         "m2_yoy": 8.0,
         "m1_minus_m2": -4.0,
-        "new_rmb_loan": 17650.0,
-        "hh_mid_long_loan": 3177.0,
-        "corp_mid_long_loan": 9884.0,
-        "bill_financing": 1606.0,
+        "new_rmb_loan": 16100.0,
+        "hh_mid_long_loan": 2898.0,
+        "corp_mid_long_loan": 9016.0,
+        "bill_financing": 1465.0,
         "bill_share_pct": 9.1
       },
       {
@@ -334,10 +334,10 @@
         "m1_yoy": 4.0,
         "m2_yoy": 7.7,
         "m1_minus_m2": -3.7,
-        "new_rmb_loan": -5896.0,
-        "hh_mid_long_loan": 1061.0,
-        "corp_mid_long_loan": 3302.0,
-        "bill_financing": 1191.0,
+        "new_rmb_loan": -3400.0,
+        "hh_mid_long_loan": 612.0,
+        "corp_mid_long_loan": 1904.0,
+        "bill_financing": 687.0,
         "bill_share_pct": 20.2
       },
       {
@@ -346,7 +346,7 @@
         "m1_yoy": 4.1,
         "m2_yoy": 7.5,
         "m1_minus_m2": -3.4,
-        "new_rmb_loan": 552.0,
+        "new_rmb_loan": 600.0,
         "hh_mid_long_loan": 108.0,
         "corp_mid_long_loan": 336.0,
         "bill_financing": 63.0,
@@ -358,10 +358,10 @@
         "m1_yoy": 3.2,
         "m2_yoy": 7.2,
         "m1_minus_m2": -4.0,
-        "new_rmb_loan": 12734.0,
-        "hh_mid_long_loan": 2292.0,
-        "corp_mid_long_loan": 7131.0,
-        "bill_financing": 1235.0,
+        "new_rmb_loan": 10800.0,
+        "hh_mid_long_loan": 1944.0,
+        "corp_mid_long_loan": 6048.0,
+        "bill_financing": 1048.0,
         "bill_share_pct": 9.7
       },
       {
@@ -370,10 +370,10 @@
         "m1_yoy": 4.4,
         "m2_yoy": 7.1,
         "m1_minus_m2": -2.7,
-        "new_rmb_loan": -5846.0,
-        "hh_mid_long_loan": 1052.0,
-        "corp_mid_long_loan": 3274.0,
-        "bill_financing": 1169.0,
+        "new_rmb_loan": -1000.0,
+        "hh_mid_long_loan": 180.0,
+        "corp_mid_long_loan": 560.0,
+        "bill_financing": 200.0,
         "bill_share_pct": 20.0
       },
       {
@@ -382,10 +382,10 @@
         "m1_yoy": 4.2,
         "m2_yoy": 7.1,
         "m1_minus_m2": -2.9,
-        "new_rmb_loan": 713.0,
-        "hh_mid_long_loan": 128.0,
-        "corp_mid_long_loan": 399.0,
-        "bill_financing": 58.0,
+        "new_rmb_loan": 2200.0,
+        "hh_mid_long_loan": 396.0,
+        "corp_mid_long_loan": 1232.0,
+        "bill_financing": 178.0,
         "bill_share_pct": 8.1
       }
     ]

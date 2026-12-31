@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { SecuritiesSnapshot } from '../../types/securities';
+import type { LiveQuoteTick } from '../../lib/liveQuotes';
 import { EChart } from '../../components/EChart';
 import { SectionTitle, Segmented } from '../../components/ui';
 import { erpCorridorOption, etfFlowOption, financingVsBuybackOption, marginTurnoverOption } from '../../charts/securitiesOptions';
@@ -9,7 +10,19 @@ import { useSettings } from '../../hooks/useSettings';
 
 type Sub = 'erp' | 'funds' | 'financing';
 
-export function SecuritiesTab({ data }: { data: SecuritiesSnapshot }) {
+export function SecuritiesTab({
+  data,
+  liveTick,
+  liveConnected,
+  liveOn = true,
+  onToggleLive,
+}: {
+  data: SecuritiesSnapshot;
+  liveTick?: LiveQuoteTick | null;
+  liveConnected?: boolean;
+  liveOn?: boolean;
+  onToggleLive?: () => void;
+}) {
   const { isDark, settings } = useSettings();
   const [sub, setSub] = useState<Sub>('erp');
   const [etfWin, setEtfWin] = useState<'5d' | '20d'>('5d');
@@ -39,9 +52,39 @@ export function SecuritiesTab({ data }: { data: SecuritiesSnapshot }) {
       </div>
 
       <div className="num flex items-center justify-between gap-2 text-2xs text-ink-3">
-        <span className="truncate">交易日 {ma.trading_date}</span>
-        <span className="shrink-0 whitespace-nowrap">{fmt.bjDateTime(meta.updated_at)} 更新</span>
+        <span className="truncate">完整交易日 {ma.trading_date}</span>
+        <span className="shrink-0 whitespace-nowrap">{fmt.bjDateTime(meta.updated_at)} 快照</span>
       </div>
+
+      {liveTick && (
+        <div className="card flex items-center justify-between gap-2 px-3 py-1.5 text-2xs">
+          <div className="num flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="inline-flex items-center gap-1 font-medium text-ink">
+              <span className={`h-1.5 w-1.5 rounded-full ${liveOn && liveConnected ? 'animate-pulse bg-down' : 'bg-ink-3'}`} />
+              {liveOn ? `实时 ${liveTick.timeText}` : '已暂停'}
+            </span>
+            {liveTick.sseIndex && (
+              <span className="text-ink-2">
+                上证 {liveTick.sseIndex.toFixed(1)}{' '}
+                <span className={toneClass(liveTick.sseChgPct ?? 0)}>
+                  {(liveTick.sseChgPct ?? 0) >= 0 ? '+' : ''}
+                  {(liveTick.sseChgPct ?? 0).toFixed(2)}%
+                </span>
+              </span>
+            )}
+            {liveTick.intradayTurnover && (
+              <span className="text-ink-3">
+                实时成交 {liveTick.intradayTurnover >= 10000 ? `${(liveTick.intradayTurnover / 10000).toFixed(2)}万亿` : `${liveTick.intradayTurnover}亿`}
+              </span>
+            )}
+          </div>
+          {onToggleLive && (
+            <button type="button" onClick={onToggleLive} className="chip-flat shrink-0 pressable">
+              {liveOn ? '暂停' : '开启'}
+            </button>
+          )}
+        </div>
+      )}
 
       {/* —— 子页 1：市场活性与 ERP 估值锚 —— */}
       {sub === 'erp' && (

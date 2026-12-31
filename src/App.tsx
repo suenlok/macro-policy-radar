@@ -7,6 +7,7 @@ import { useLiquidity } from './hooks/useLiquidity';
 import { useFiscal } from './hooks/useFiscal';
 import { useBanking } from './hooks/useBanking';
 import { useSecurities } from './hooks/useSecurities';
+import { mergeBankingWithLive, mergeLiquidityWithLive, mergeSecuritiesWithLive, useLiveQuotes } from './hooks/useLiveQuotes';
 import { usePullToRefresh } from './hooks/usePullToRefresh';
 import { evaluateMacroRules } from './lib/macroAlerts';
 import { MAIN_TABS, TabBar, TopBar, type MainTabKey } from './components/Chrome';
@@ -56,20 +57,25 @@ export default function App() {
   const fis = useFiscal(settings);
   const bnk = useBanking(settings);
   const sec = useSecurities(settings);
+  const live = useLiveQuotes();
+
+  const liqData = useMemo(() => mergeLiquidityWithLive(liq.data, live.tick), [liq.data, live.tick]);
+  const bnkData = useMemo(() => mergeBankingWithLive(bnk.data, live.tick), [bnk.data, live.tick]);
+  const secData = useMemo(() => mergeSecuritiesWithLive(sec.data, live.tick), [sec.data, live.tick]);
 
   const [tab, setTab] = useState<MainTabKey>(initialTab);
   const scrollRef = useRef<HTMLElement>(null);
   const positions = useRef<Partial<Record<MainTabKey, number>>>({});
 
   const refreshAll = async () => {
-    await Promise.all([liq.refresh(), fis.refresh(), bnk.refresh(), sec.refresh()]);
+    await Promise.all([liq.refresh(), fis.refresh(), bnk.refresh(), sec.refresh(), live.refreshLive()]);
   };
 
   const refreshCurrent = async () => {
-    if (tab === 'liquidity') await liq.refresh();
+    if (tab === 'liquidity') await Promise.all([liq.refresh(), live.refreshLive()]);
     else if (tab === 'fiscal') await fis.refresh();
-    else if (tab === 'banking') await bnk.refresh();
-    else if (tab === 'securities') await sec.refresh();
+    else if (tab === 'banking') await Promise.all([bnk.refresh(), live.refreshLive()]);
+    else if (tab === 'securities') await Promise.all([sec.refresh(), live.refreshLive()]);
     else await refreshAll();
   };
 
@@ -110,8 +116,8 @@ export default function App() {
   }, [tab]);
 
   const macroHits = useMemo(
-    () => evaluateMacroRules(settings.macroRules, settings.watchedProvinces, liq.data, fis.data, bnk.data, sec.data),
-    [settings.macroRules, settings.watchedProvinces, liq.data, fis.data, bnk.data, sec.data],
+    () => evaluateMacroRules(settings.macroRules, settings.watchedProvinces, liqData, fis.data, bnkData, secData),
+    [settings.macroRules, settings.watchedProvinces, liqData, fis.data, bnkData, secData],
   );
 
   const warned = useRef('');
@@ -138,14 +144,14 @@ export default function App() {
 
   const curStatus =
     tab === 'liquidity'
-      ? liq.data?.meta.data_source_status
+      ? liqData?.meta.data_source_status
       : tab === 'fiscal'
         ? fis.data?.meta.data_source_status
         : tab === 'banking'
-          ? bnk.data?.meta.data_source_status
+          ? bnkData?.meta.data_source_status
           : tab === 'securities'
-            ? sec.data?.meta.data_source_status
-            : liq.data?.meta.data_source_status ?? fis.data?.meta.data_source_status;
+            ? secData?.meta.data_source_status
+            : liqData?.meta.data_source_status ?? fis.data?.meta.data_source_status;
 
   return (
     <div className="mx-auto flex h-full max-w-[480px] flex-col bg-bg/40">
@@ -178,9 +184,9 @@ export default function App() {
         <div className="px-4 pb-6" style={{ transform: pull ? `translateY(${pull}px)` : undefined, transition: pull === 0 || active ? 'transform .25s' : 'none' }}>
           {tab === 'liquidity' && (
             <>
-              {!liq.data && liq.loading && <LoadingView />}
-              {!liq.data && !liq.loading && <ErrorBox title="流动性数据加载失败" msg={liq.error} onRetry={() => void liq.refresh()} />}
-              {liq.data && <LiquidityTab data={liq.data} origin={liq.origin} fetchedAt={liq.fetchedAt} alerts={liq.alerts} onGoBriefing={() => go('briefing')} />}
+              {!liqData && liq.loading && <LoadingView />}
+              {!liqData && !liq.loading && <ErrorBox title="流动性数据加载失败" msg={liq.error} onRetry={() => void liq.refresh()} />}
+              {liqData && <LiquidityTab data={liqData} origin={liq.origin} fetchedAt={liq.fetchedAt} alerts={liq.alerts} onGoBriefing={() => go('briefing')} />}
             </>
           )}
 
@@ -194,22 +200,38 @@ export default function App() {
 
           {tab === 'banking' && (
             <>
-              {!bnk.data && bnk.loading && <LoadingView />}
-              {!bnk.data && !bnk.loading && <ErrorBox title="银行业数据加载失败" msg={bnk.error} onRetry={() => void bnk.refresh()} />}
-              {bnk.data && <BankingTab data={bnk.data} />}
+              {!bnkData && bnk.loading && <LoadingView />}
+              {!bnkData && !bnk.loading && <ErrorBox title="银行业数据加载失败" msg={bnk.error} onRetry={() => void bnk.refresh()} />}
+              {bnkData && (
+                <BankingTab
+                  data={bnkData}
+                  liveTick={live.tick}
+                  liveConnected={live.connected}
+                  liveOn={live.liveOn}
+                  onToggleLive={() => live.setLiveOn((v) => !v)}
+                />
+              )}
             </>
           )}
 
           {tab === 'securities' && (
             <>
-              {!sec.data && sec.loading && <LoadingView />}
-              {!sec.data && !sec.loading && <ErrorBox title="证券业数据加载失败" msg={sec.error} onRetry={() => void sec.refresh()} />}
-              {sec.data && <SecuritiesTab data={sec.data} />}
+              {!secData && sec.loading && <LoadingView />}
+              {!secData && !sec.loading && <ErrorBox title="证券业数据加载失败" msg={sec.error} onRetry={() => void sec.refresh()} />}
+              {secData && (
+                <SecuritiesTab
+                  data={secData}
+                  liveTick={live.tick}
+                  liveConnected={live.connected}
+                  liveOn={live.liveOn}
+                  onToggleLive={() => live.setLiveOn((v) => !v)}
+                />
+              )}
             </>
           )}
 
           {tab === 'briefing' && (
-            <BriefingTab liq={liq.data} fis={fis.data} bnk={bnk.data} sec={sec.data} onNavigate={go} onRefreshAll={refreshAll} />
+            <BriefingTab liq={liqData} fis={fis.data} bnk={bnkData} sec={secData} onNavigate={go} onRefreshAll={refreshAll} />
           )}
         </div>
       </main>

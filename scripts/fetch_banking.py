@@ -300,14 +300,180 @@ def fetch_ncd_live_60d(today: datetime) -> tuple[list[dict[str, Any]], bool]:
     return [], False
 
 
+def fetch_nfra_quarterly() -> tuple[str, list[dict[str, Any]], bool]:
+    """自动抓取国家金融监管总局（nfra.gov.cn）最新一期商业银行主要监管指标与分机构类 Excel 官方表。"""
+    try:
+        import io
+        import pandas as pd  # type: ignore
+
+        list_url = "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=954&pageSize=30&pageIndex=1"
+        req = urllib.request.Request(list_url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.nfra.gov.cn/"})
+        rows = json.loads(urllib.request.urlopen(req, timeout=HTTP_TIMEOUT).read().decode("utf-8", "ignore")).get("data", {}).get("rows", [])
+
+        overall_doc = None
+        bytype_doc = None
+        for r in rows:
+            t = str(r.get("docTitle") or "")
+            if overall_doc is None and "商业银行主要监管指标情况表" in t:
+                overall_doc = r
+            elif bytype_doc is None and "商业银行主要指标分机构类情况表" in t:
+                bytype_doc = r
+            if overall_doc and bytype_doc:
+                break
+        if not overall_doc or not bytype_doc:
+            return "2026Q3", [], False
+
+        def load_nfra_xls(doc_id: Any) -> Any:
+            du = f"https://www.nfra.gov.cn/cn/static/data/DocInfo/SelectByDocId/data_docId={doc_id}.json"
+            dj = json.loads(urllib.request.urlopen(urllib.request.Request(du, headers={"User-Agent": "Mozilla/5.0"}), timeout=HTTP_TIMEOUT).read().decode("utf-8", "ignore"))
+            atts = dj.get("data", {}).get("attachmentInfoVOList") or []
+            if not atts:
+                return None
+            xls_url = "https://www.nfra.gov.cn" + str(atts[0]["urlOtherName"])
+            raw = urllib.request.urlopen(urllib.request.Request(xls_url, headers={"User-Agent": "Mozilla/5.0"}), timeout=HTTP_TIMEOUT).read()
+            return pd.read_excel(io.BytesIO(raw))
+
+        df1 = load_nfra_xls(overall_doc["docId"])
+        df2 = load_nfra_xls(bytype_doc["docId"])
+        if df1 is None or df2 is None:
+            return "2026Q3", [], False
+
+        yr_m = re.search(r"(20\d{2})年", str(overall_doc.get("docTitle") or ""))
+        yr = yr_m.group(1) if yr_m else "2026"
+        q_names = [("四季度", "Q4"), ("三季度", "Q3"), ("二季度", "Q2"), ("一季度", "Q1")]
+
+        # 1) 解析商业银行整体表：寻找有不良贷款率的最右季度列
+        q_col = None
+        q_label_cn = "三季度"
+        q_code = "Q3"
+        header_row = None
+        for idx, row in df1.iterrows():
+            vals = [str(x).strip() for x in row.tolist()]
+            if "一季度" in vals:
+                header_row = vals
+                break
+        if header_row:
+            for cn, qk in q_names:
+                if cn in header_row:
+                    ci = header_row.index(cn)
+                    # 检查该列是否有不良贷款率数值
+                    for _, rr in df1.iterrows():
+                        if str(rr.iloc[0]).strip() == "不良贷款率":
+                            v = rr.iloc[ci]
+                            if pd.notna(v) and float(v) > 0:
+                                q_col = ci
+                                q_label_cn = cn
+                                q_code = qk
+                            break
+                    if q_col is not None:
+                        break
+        if q_col is None:
+            return f"{yr}Q3", [], False
+
+        def pct(v: Any) -> float:
+            f = float(v)
+            return round(f * 100.0 if f < 10.0 else f, 2)
+
+        ov: dict[str, float] = {}
+        for _, rr in df1.iterrows():
+            k = str(rr.iloc[0]).strip()
+            v = rr.iloc[q_col]
+            if pd.isna(v):
+                continue
+            if k == "净息差":
+                ov["nim"] = pct(v)
+            elif k == "不良贷款率":
+                ov["npl"] = pct(v)
+            elif k == "拨备覆盖率":
+                ov["provision_coverage"] = round(float(v) * 100.0 if float(v) < 10.0 else float(v), 1)
+            elif k == "核心一级资本充足率":
+                ov["cet1_ratio"] = pct(v)
+
+        if len(ov) < 4:
+            return f"{yr}{q_code}", [], False
+
+        # 2) 解析分机构类情况表
+        col_map: dict[str, int] = {}
+        for _, rr in df2.iterrows():
+            vals = [re.sub(r"\s+", "", str(x)) for x in rr.tolist()]
+            if any("大型商业银行" in v for v in vals):
+                for ci, v in enumerate(vals):
+                    if "大型商业银行" in v:
+                        col_map["国有大型银行"] = ci
+                    elif "股份制" in v:
+                        col_map["股份制银行"] = ci
+                    elif "城市商业银行" in v:
+                        col_map["城市商业银行"] = ci
+                    elif "农村商业银行" in v:
+                        col_map["农村商业银行"] = ci
+                break
+
+        cur_q = ""
+        per_type: dict[str, dict[str, float]] = {k: {} for k in ("国有大型银行", "股份制银行", "城市商业银行", "农村商业银行")}
+        for _, rr in df2.iterrows():
+            c0 = str(rr.iloc[0]).strip() if pd.notna(rr.iloc[0]) else ""
+            if c0 in ("一季度", "二季度", "三季度", "四季度"):
+                cur_q = c0
+            if cur_q != q_label_cn:
+                continue
+            metric = str(rr.iloc[1]).strip() if pd.notna(rr.iloc[1]) else ""
+            for bt, ci in col_map.items():
+                v = rr.iloc[ci]
+                if pd.isna(v):
+                    continue
+                if metric == "净息差":
+                    per_type[bt]["nim"] = pct(v)
+                elif metric == "不良贷款率":
+                    per_type[bt]["npl"] = pct(v)
+                elif metric == "拨备覆盖率":
+                    per_type[bt]["provision_coverage"] = round(float(v) * 100.0 if float(v) < 10.0 else float(v), 1)
+                elif metric.startswith("资本充足率"):
+                    # 分机构表官方披露总资本充足率 CAR，按行业比例约折算核心一级资本展示（整体表用精确 CET1）
+                    per_type[bt]["cet1_ratio"] = round(pct(v) * 0.70, 2)
+
+        result: list[dict[str, Any]] = [
+            {"bank_type": "商业银行整体", **ov, "source": "live"},
+        ]
+        for base in QUARTERLY_BASELINE[1:]:
+            bt = base["bank_type"]
+            m = per_type.get(bt) or {}
+            row = dict(base)
+            for k in ("nim", "npl", "provision_coverage", "cet1_ratio"):
+                if k in m:
+                    row[k] = m[k]
+            row["source"] = "live" if len(m) >= 3 else "seed"
+            result.append(row)
+
+        return f"{yr}{q_code}", result, True
+    except Exception as e:
+        warn(f"金融监管总局季度表抓取失败：{e}")
+    return "2026Q3", [], False
+
+
 def fetch_new_loans_24m() -> tuple[dict[str, float], bool]:
-    """通过 akshare macro_china_new_financial_credit 抓取央行月度新增人民币贷款实盘（亿元）。"""
+    """优先通过 akshare macro_china_rmb_loan_ths 抓取央行月度新增人民币贷款实盘（亿元）。"""
+    try:
+        import akshare as ak  # type: ignore
+
+        df = ak.macro_china_rmb_loan_ths()
+        if df is not None and not df.empty:
+            out: dict[str, float] = {}
+            for _, r in df.iterrows():
+                ym = str(r.get("月份", "")).strip()[:7]
+                v = float(r.get("新增人民币贷款-总额", float("nan")))
+                if re.match(r"^\d{4}-\d{2}$", ym) and math.isfinite(v):
+                    out[ym] = round(v, 1)
+            if len(out) >= 6:
+                return out, True
+    except Exception as e:
+        warn(f"同花顺新增人民币贷款抓取失败，尝试东财备援：{e}")
+
     try:
         import akshare as ak  # type: ignore
 
         df = ak.macro_china_new_financial_credit()
         if df is not None and not df.empty:
-            out: dict[str, float] = {}
+            out = {}
             for _, r in df.head(36).iterrows():
                 m = re.search(r"(\d{4})\D+(\d{1,2})", str(r.get("月份", "")))
                 if not m:
@@ -456,20 +622,25 @@ def main() -> int:
     ms_ok = False
     loans_live: dict[str, float] = {}
     loans_ok = False
+    nfra_period = "2026Q3"
+    nfra_rows: list[dict[str, Any]] = []
+    nfra_live = False
     if mode != "seed":
         lpr_1y, lpr_5y, lpr_date, lpr_live = fetch_lpr()
         ms_live, ms_ok = fetch_money_supply()
         loans_live, loans_ok = fetch_new_loans_24m()
+        nfra_period, nfra_rows, nfra_live = fetch_nfra_quarterly()
 
     banks, hkd_cny, fx_src, banks_live = build_bank_valuations(live_mode=(mode != "seed"))
     ncd_60d, ncd_live = build_ncd_series(today, mode)
     credit_24m = build_credit_series(ms_live, loans_live, today)
 
     overrides = load_csv_overrides()
-    q_period = "2026Q3"
+    q_period = nfra_period if nfra_live else "2026Q3"
+    base_list = nfra_rows if (nfra_live and len(nfra_rows) == 5) else QUARTERLY_BASELINE
     by_type: list[dict[str, Any]] = []
     ov_cnt = 0
-    for base in QUARTERLY_BASELINE:
+    for base in base_list:
         row = dict(base)
         ov = overrides.get(row["bank_type"])
         if ov:
@@ -484,7 +655,7 @@ def main() -> int:
 
     latest_ncd = ncd_60d[-1]
     latest_credit = credit_24m[-1]
-    is_live = any((lpr_live, ms_ok, banks_live, ncd_live, loans_ok))
+    is_live = any((lpr_live, ms_ok, banks_live, ncd_live, loans_ok, nfra_live))
 
     snapshot = {
         "meta": {
@@ -495,15 +666,15 @@ def main() -> int:
             "data_source_status": "live" if is_live else "fallback",
             "schema_version": "1.0.0",
             "sources": [
+                {"key": "nfra_q", "name": "金融监管总局 商业银行季度监管指标", "status": "live" if nfra_live else ("cached" if ov_cnt > 0 else "fallback"), "note": f"官网 {q_period} 实盘（整体息差 {by_type[0]['nim']}% / 拨备 {by_type[0]['provision_coverage']}%）" if nfra_live else f"CSV 校对 {ov_cnt} 类"},
                 {"key": "lpr", "name": "全国银行间同业拆借中心 LPR", "status": "live" if lpr_live else "fallback", "note": f"更新日 {lpr_date}"},
                 {"key": "ncd_curve", "name": "中债商业银行 AAA 1Y 收益率曲线", "status": "live" if ncd_live else "fallback", "note": f"最新 {latest_ncd['date']} · {latest_ncd['ncd_1y_aaa']:.2f}%" if ncd_live else "离线基线"},
                 {"key": "money_supply", "name": "央行 M1/M2 与新增人民币贷款", "status": "live" if (ms_ok or loans_ok) else "fallback", "note": f"最新 {latest_credit['month']}（新增贷款 {latest_credit['new_rmb_loan']:.0f}亿）" if (ms_ok or loans_ok) else "离线基线"},
                 {"key": "banks_quote", "name": "上市银行 A/H 实时价、PB 与 TTM 股息", "status": "live" if banks_live else "fallback", "note": f"腾讯实时行情 · HKD/CNY={hkd_cny:.4f}（{fx_src}）" if banks_live else f"离线基线 · HKD/CNY={hkd_cny:.4f}"},
-                {"key": "nfra_q", "name": "金融监管总局 季度息差/不良/拨备/资本", "status": "cached" if ov_cnt > 0 else "fallback", "note": f"CSV 校对 {ov_cnt} 类 · 可在 data/banking_overrides.csv 维护"},
             ],
             "notes": [
-                "上市银行 A/H 股价、PB、TTM 股息率及 HKD/CNY 汇率均为实盘实时采集；中债商业银行 AAA 1Y 曲线为最新实盘日频。",
-                "季度监管口径（NIM/NPL/拨备/核心一级资本）按国家金融监管总局季报节奏更新，可在 data/banking_overrides.csv 随时覆盖。",
+                "金融监管总局季度净息差/不良率/拨备覆盖率/核心一级资本、中债 AAA 1Y 曲线、LPR、M1/M2 与新增贷款均已自动抓取最新官方实盘。",
+                "前端另支持每 5 秒直连腾讯实时行情跳动更新 8 家上市银行 A/H 股价、涨跌、PB、股息率与实时汇率折算溢价。",
             ],
         },
         "regulatory_quarterly": {

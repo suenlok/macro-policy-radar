@@ -7,6 +7,7 @@ on:
   schedule:
     - cron: '22 1 * * 1-5'   # 09:22 BJT 央行公开市场公告后
     - cron: '35 3 * * 1-5'   # 11:35 BJT 午盘资金与行情
+    - cron: '35 6 * * 1-5'   # 14:35 BJT 午后盘中行情与资金
     - cron: '30 8 * * 1-5'   # 16:30 BJT 盘后证券成交/两融/ERP/银行估值
     - cron: '15 9 * * 1-5'   # 17:15 BJT 银行间收盘定版
   workflow_dispatch:
@@ -20,6 +21,10 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'scripts/fetch_liquidity.py'
+      - 'scripts/fetch_pboc_liquidity.py'
+      - 'scripts/fetch_securities.py'
+      - 'scripts/fetch_banking.py'
       - 'index.html'
       - 'package.json'
       - 'vite.config.ts'
