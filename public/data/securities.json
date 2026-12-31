@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-31T22:49:40+08:00",
+    "updated_at": "2027-01-01T00:41:55+08:00",
     "trading_date": "2026-12-30",
     "data_source_status": "live",
     "schema_version": "1.0.0",
@@ -27,7 +27,7 @@
         "key": "etf_ipo",
         "name": "宽基 ETF 实时规模与近 12 月 IPO 实盘",
         "status": "live",
-        "note": "近12月IPO 149家/2407亿（巨潮实盘）；ETF 规模实时"
+        "note": "近12月IPO 141家/2317亿（巨潮实盘）；ETF 规模实时"
       }
     ],
     "notes": [
@@ -37,10 +37,10 @@
   },
   "market_activity": {
     "trading_date": "2026-12-30",
-    "a_share_turnover": 13094.0,
-    "turnover_rate": 1.68,
+    "a_share_turnover": 12392.0,
+    "turnover_rate": 1.26,
     "margin_balance": 21809.2,
-    "margin_buy_ratio": 9.03,
+    "margin_buy_ratio": 9.54,
     "hs_ah_premium": 133.06,
     "history_60d": [
       {
@@ -458,10 +458,10 @@
       },
       {
         "date": "2026-12-30",
-        "turnover": 13094.0,
+        "turnover": 12392.0,
         "margin_balance": 21809.2,
         "margin_buy": 1182.5,
-        "margin_buy_ratio": 9.03
+        "margin_buy_ratio": 9.54
       }
     ]
   },
@@ -474,93 +474,88 @@
     "dividend_pe": 9.43,
     "dividend_yield": 4.1,
     "dividend_erp": 9.04,
-    "dividend_erp_percentile_5y": 48.3,
-    "erp_mean_5y": 6.26,
+    "dividend_erp_percentile_5y": 46.7,
+    "erp_mean_5y": 6.28,
     "history_5y": [
-      {
-        "month": "2022-01",
-        "csi300_erp": 5.34,
-        "dividend_erp": 8.66
-      },
       {
         "month": "2022-02",
         "csi300_erp": 5.18,
-        "dividend_erp": 8.49
+        "dividend_erp": 8.5
       },
       {
         "month": "2022-03",
         "csi300_erp": 5.74,
-        "dividend_erp": 9.03
+        "dividend_erp": 9.05
       },
       {
         "month": "2022-04",
         "csi300_erp": 6.08,
-        "dividend_erp": 9.33
+        "dividend_erp": 9.37
       },
       {
         "month": "2022-05",
         "csi300_erp": 6.09,
-        "dividend_erp": 9.29
+        "dividend_erp": 9.34
       },
       {
         "month": "2022-06",
         "csi300_erp": 5.3,
-        "dividend_erp": 8.43
+        "dividend_erp": 8.5
       },
       {
         "month": "2022-07",
         "csi300_erp": 5.99,
-        "dividend_erp": 9.05
+        "dividend_erp": 9.12
       },
       {
         "month": "2022-08",
         "csi300_erp": 6.45,
-        "dividend_erp": 9.43
+        "dividend_erp": 9.51
       },
       {
         "month": "2022-09",
         "csi300_erp": 6.79,
-        "dividend_erp": 9.68
+        "dividend_erp": 9.77
       },
       {
         "month": "2022-10",
         "csi300_erp": 7.76,
-        "dividend_erp": 10.57
+        "dividend_erp": 10.65
       },
       {
         "month": "2022-11",
         "csi300_erp": 6.58,
-        "dividend_erp": 9.3
+        "dividend_erp": 9.39
       },
       {
         "month": "2022-12",
         "csi300_erp": 6.61,
-        "dividend_erp": 9.26
+        "dividend_erp": 9.33
       },
       {
         "month": "2023-01",
         "csi300_erp": 5.98,
-        "dividend_erp": 8.56
+        "dividend_erp": 8.63
       },
       {
         "month": "2023-02",
         "csi300_erp": 6.05,
-        "dividend_erp": 8.57
+        "dividend_erp": 8.63
       },
       {
         "month": "2023-03",
         "csi300_erp": 6.02,
-        "dividend_erp": 8.49
+        "dividend_erp": 8.54
       },
       {
         "month": "2023-04",
         "csi300_erp": 5.94,
-        "dividend_erp": 8.38
+        "dividend_erp": 8.41
       },
       {
         "month": "2023-05",
         "csi300_erp": 6.46,
-        "dividend_erp": 8.88
+        "dividend_erp": 8.9
       },
       {
         "month": "2023-06",
@@ -570,162 +565,162 @@
       {
         "month": "2023-07",
         "csi300_erp": 6.14,
-        "dividend_erp": 8.58
+        "dividend_erp": 8.56
       },
       {
         "month": "2023-08",
         "csi300_erp": 6.54,
-        "dividend_erp": 9.01
+        "dividend_erp": 8.98
       },
       {
         "month": "2023-09",
         "csi300_erp": 6.52,
-        "dividend_erp": 9.03
+        "dividend_erp": 8.99
       },
       {
         "month": "2023-10",
         "csi300_erp": 6.7,
-        "dividend_erp": 9.27
+        "dividend_erp": 9.21
       },
       {
         "month": "2023-11",
         "csi300_erp": 6.87,
-        "dividend_erp": 9.51
+        "dividend_erp": 9.44
       },
       {
         "month": "2023-12",
         "csi300_erp": 7.08,
-        "dividend_erp": 9.8
+        "dividend_erp": 9.72
       },
       {
         "month": "2024-01",
         "csi300_erp": 7.41,
-        "dividend_erp": 10.21
+        "dividend_erp": 10.13
       },
       {
         "month": "2024-02",
         "csi300_erp": 6.83,
-        "dividend_erp": 9.72
+        "dividend_erp": 9.63
       },
       {
         "month": "2024-03",
         "csi300_erp": 6.63,
-        "dividend_erp": 9.6
+        "dividend_erp": 9.52
       },
       {
         "month": "2024-04",
         "csi300_erp": 6.3,
-        "dividend_erp": 9.35
+        "dividend_erp": 9.27
       },
       {
         "month": "2024-05",
         "csi300_erp": 6.35,
-        "dividend_erp": 9.48
+        "dividend_erp": 9.4
       },
       {
         "month": "2024-06",
         "csi300_erp": 6.51,
-        "dividend_erp": 9.7
+        "dividend_erp": 9.64
       },
       {
         "month": "2024-07",
         "csi300_erp": 6.68,
-        "dividend_erp": 9.93
+        "dividend_erp": 9.87
       },
       {
         "month": "2024-08",
         "csi300_erp": 7.04,
-        "dividend_erp": 10.33
+        "dividend_erp": 10.29
       },
       {
         "month": "2024-09",
         "csi300_erp": 5.75,
-        "dividend_erp": 9.06
+        "dividend_erp": 9.04
       },
       {
         "month": "2024-10",
         "csi300_erp": 6.44,
-        "dividend_erp": 9.76
+        "dividend_erp": 9.75
       },
       {
         "month": "2024-11",
         "csi300_erp": 6.49,
-        "dividend_erp": 9.8
+        "dividend_erp": 9.81
       },
       {
         "month": "2024-12",
         "csi300_erp": 6.53,
-        "dividend_erp": 9.82
+        "dividend_erp": 9.84
       },
       {
         "month": "2025-01",
         "csi300_erp": 6.89,
-        "dividend_erp": 10.14
+        "dividend_erp": 10.18
       },
       {
         "month": "2025-02",
         "csi300_erp": 6.75,
-        "dividend_erp": 9.95
+        "dividend_erp": 10.0
       },
       {
         "month": "2025-03",
         "csi300_erp": 6.68,
-        "dividend_erp": 9.82
+        "dividend_erp": 9.88
       },
       {
         "month": "2025-04",
         "csi300_erp": 7.08,
-        "dividend_erp": 10.14
+        "dividend_erp": 10.22
       },
       {
         "month": "2025-05",
         "csi300_erp": 6.85,
-        "dividend_erp": 9.83
+        "dividend_erp": 9.91
       },
       {
         "month": "2025-06",
         "csi300_erp": 6.46,
-        "dividend_erp": 9.36
+        "dividend_erp": 9.44
       },
       {
         "month": "2025-07",
         "csi300_erp": 6.33,
-        "dividend_erp": 9.14
+        "dividend_erp": 9.23
       },
       {
         "month": "2025-08",
         "csi300_erp": 5.72,
-        "dividend_erp": 8.45
+        "dividend_erp": 8.53
       },
       {
         "month": "2025-09",
         "csi300_erp": 5.65,
-        "dividend_erp": 8.3
+        "dividend_erp": 8.38
       },
       {
         "month": "2025-10",
         "csi300_erp": 5.79,
-        "dividend_erp": 8.37
+        "dividend_erp": 8.44
       },
       {
         "month": "2025-11",
         "csi300_erp": 5.83,
-        "dividend_erp": 8.35
+        "dividend_erp": 8.41
       },
       {
         "month": "2025-12",
         "csi300_erp": 5.65,
-        "dividend_erp": 8.12
+        "dividend_erp": 8.17
       },
       {
         "month": "2026-01",
         "csi300_erp": 5.67,
-        "dividend_erp": 8.11
+        "dividend_erp": 8.14
       },
       {
         "month": "2026-02",
         "csi300_erp": 5.73,
-        "dividend_erp": 8.15
+        "dividend_erp": 8.17
       },
       {
         "month": "2026-03",
@@ -735,45 +730,50 @@
       {
         "month": "2026-04",
         "csi300_erp": 5.47,
-        "dividend_erp": 7.91
+        "dividend_erp": 7.89
       },
       {
         "month": "2026-05",
         "csi300_erp": 5.54,
-        "dividend_erp": 8.01
+        "dividend_erp": 7.98
       },
       {
         "month": "2026-06",
         "csi300_erp": 5.53,
-        "dividend_erp": 8.04
+        "dividend_erp": 8.0
       },
       {
         "month": "2026-07",
         "csi300_erp": 5.6,
-        "dividend_erp": 8.17
+        "dividend_erp": 8.11
       },
       {
         "month": "2026-08",
         "csi300_erp": 5.98,
-        "dividend_erp": 8.62
+        "dividend_erp": 8.55
       },
       {
         "month": "2026-09",
         "csi300_erp": 6.33,
-        "dividend_erp": 9.04
+        "dividend_erp": 8.97
       },
       {
         "month": "2026-10",
         "csi300_erp": 6.57,
-        "dividend_erp": 9.37
+        "dividend_erp": 9.28
       },
       {
         "month": "2026-11",
         "csi300_erp": 6.16,
-        "dividend_erp": 9.04
+        "dividend_erp": 8.96
       },
       {
         "month": "2026-12",
+        "csi300_erp": 6.17,
+        "dividend_erp": 9.05
+      },
+      {
+        "month": "2027-01",
         "csi300_erp": 6.17,
         "dividend_erp": 9.04
       }
@@ -831,8 +831,8 @@
     ]
   },
   "direct_financing": {
-    "ytd_ipo_count": 149,
-    "ytd_ipo_amount": 2407.3,
+    "ytd_ipo_count": 141,
+    "ytd_ipo_amount": 2316.8,
     "ytd_refinancing_amount": 2169.6,
     "ytd_buyback_cancel": 1900.7,
     "ytd_insider_net": -447.3,
@@ -840,97 +840,97 @@
     "broker_pb_percentile_5y": 17.4,
     "monthly_12m": [
       {
-        "month": "2026-01",
-        "ipo_count": 9,
-        "ipo_amount": 90.5,
+        "month": "2026-02",
+        "ipo_count": 8,
+        "ipo_amount": 60.8,
         "refinancing_amount": 249.9,
         "buyback_cancel_amount": 201.6,
         "insider_net_amount": -28.5
       },
       {
-        "month": "2026-02",
-        "ipo_count": 8,
-        "ipo_amount": 60.8,
+        "month": "2026-03",
+        "ipo_count": 13,
+        "ipo_amount": 107.5,
         "refinancing_amount": 271.0,
         "buyback_cancel_amount": 208.3,
         "insider_net_amount": -17.9
       },
       {
-        "month": "2026-03",
-        "ipo_count": 13,
-        "ipo_amount": 107.5,
+        "month": "2026-04",
+        "ipo_count": 19,
+        "ipo_amount": 211.7,
         "refinancing_amount": 207.1,
         "buyback_cancel_amount": 176.1,
         "insider_net_amount": -16.0
       },
       {
-        "month": "2026-04",
-        "ipo_count": 19,
-        "ipo_amount": 211.7,
+        "month": "2026-05",
+        "ipo_count": 13,
+        "ipo_amount": 111.1,
         "refinancing_amount": 175.3,
         "buyback_cancel_amount": 175.2,
         "insider_net_amount": -5.4
       },
       {
-        "month": "2026-05",
-        "ipo_count": 13,
-        "ipo_amount": 111.1,
+        "month": "2026-06",
+        "ipo_count": 9,
+        "ipo_amount": 124.1,
         "refinancing_amount": 163.4,
         "buyback_cancel_amount": 193.6,
         "insider_net_amount": -21.9
       },
       {
-        "month": "2026-06",
-        "ipo_count": 9,
-        "ipo_amount": 124.1,
+        "month": "2026-07",
+        "ipo_count": 14,
+        "ipo_amount": 976.1,
         "refinancing_amount": 144.2,
         "buyback_cancel_amount": 171.9,
         "insider_net_amount": -25.9
       },
       {
-        "month": "2026-07",
-        "ipo_count": 14,
-        "ipo_amount": 976.1,
+        "month": "2026-08",
+        "ipo_count": 17,
+        "ipo_amount": 220.8,
         "refinancing_amount": 126.3,
         "buyback_cancel_amount": 149.2,
         "insider_net_amount": -45.5
       },
       {
-        "month": "2026-08",
-        "ipo_count": 17,
-        "ipo_amount": 220.8,
+        "month": "2026-09",
+        "ipo_count": 21,
+        "ipo_amount": 260.5,
         "refinancing_amount": 140.6,
         "buyback_cancel_amount": 147.3,
         "insider_net_amount": -73.0
       },
       {
-        "month": "2026-09",
-        "ipo_count": 21,
-        "ipo_amount": 260.5,
+        "month": "2026-10",
+        "ipo_count": 9,
+        "ipo_amount": 109.8,
         "refinancing_amount": 152.6,
         "buyback_cancel_amount": 126.3,
         "insider_net_amount": -65.9
       },
       {
-        "month": "2026-10",
-        "ipo_count": 9,
-        "ipo_amount": 109.8,
+        "month": "2026-11",
+        "ipo_count": 5,
+        "ipo_amount": 30.0,
         "refinancing_amount": 157.0,
         "buyback_cancel_amount": 129.3,
         "insider_net_amount": -62.1
       },
       {
-        "month": "2026-11",
-        "ipo_count": 5,
-        "ipo_amount": 30.0,
+        "month": "2026-12",
+        "ipo_count": 12,
+        "ipo_amount": 104.4,
         "refinancing_amount": 185.2,
         "buyback_cancel_amount": 122.9,
         "insider_net_amount": -51.9
       },
       {
-        "month": "2026-12",
-        "ipo_count": 12,
-        "ipo_amount": 104.4,
+        "month": "2027-01",
+        "ipo_count": 1,
+        "ipo_amount": 0.0,
         "refinancing_amount": 197.0,
         "buyback_cancel_amount": 99.0,
         "insider_net_amount": -33.3
