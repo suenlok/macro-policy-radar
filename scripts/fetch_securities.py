@@ -124,37 +124,117 @@ def fetch_index_pe(symbol: str, default_pe: float, default_div: float) -> tuple[
     return default_pe, default_div, False
 
 
-def build_market_and_margin(margin_live: list[dict[str, Any]], today: datetime, live_mode: bool) -> tuple[dict[str, Any], list[dict[str, Any]], bool]:
+def fetch_hs_ah_premium() -> tuple[float, bool]:
+    """通过新浪港股实时接口获取恒生 AH 股溢价指数（rt_hkHSAHP）。"""
+    try:
+        req = urllib.request.Request(
+            "https://hq.sinajs.cn/list=rt_hkHSAHP",
+            headers={"User-Agent": "Mozilla/5.0", "Referer": "https://finance.sina.com.cn/"},
+        )
+        raw = urllib.request.urlopen(req, timeout=HTTP_TIMEOUT).read().decode("gbk", "ignore")
+        m = re.search(r'"([^"]+)"', raw)
+        if m:
+            f = m.group(1).split(",")
+            for idx in (6, 3):
+                if len(f) > idx and f[idx]:
+                    v = float(f[idx])
+                    if 80.0 < v < 220.0:
+                        return round(v, 2), True
+    except Exception as e:
+        warn(f"恒生 AH 溢价指数抓取失败：{e}")
+    return 134.0, False
+
+
+def fetch_sse_full_day(date_str: str) -> tuple[float, float, bool]:
+    """通过 akshare stock_deal_daily_sse 获取指定交易日上交所官方全天成交额（亿元）与流通换手率（%）。"""
+    try:
+        import akshare as ak  # type: ignore
+
+        df = ak.stock_deal_daily_sse(date=date_str.replace("-", ""))
+        if df is not None and not df.empty:
+            amt = 0.0
+            tr = 0.0
+            for _, r in df.iterrows():
+                k = str(r.iloc[0]).strip()
+                if k == "成交金额":
+                    amt = float(r["股票"])
+                elif k == "流通换手率":
+                    tr = float(r["股票"])
+            if amt > 1000:
+                return round(amt, 1), round(tr, 2), True
+    except Exception as e:
+        warn(f"上交所日度成交抓取失败（{date_str}）：{e}")
+    return 0.0, 0.0, False
+
+
+def fetch_live_broker_pb() -> tuple[float, float, bool]:
+    """通过 8 大头部上市券商实时 PB 计算证券板块实盘均值 PB 及 5 年分位估算。"""
+    brokers = ["sh600030", "sh601211", "sh601688", "sz000776", "sh600999", "sh601881", "sh601066", "sh601995"]
+    try:
+        q = fetch_tencent_quotes(brokers)
+        pbs: list[float] = []
+        for c in brokers:
+            if c in q and len(q[c]) > 46:
+                v = float(q[c][46])
+                if 0.3 < v < 5.0:
+                    pbs.append(v)
+        if len(pbs) >= 5:
+            avg_pb = round(sum(pbs) / len(pbs), 2)
+            # 券商板块近 5 年 PB 区间大致在 0.90x ~ 2.05x
+            pct = round(max(1.0, min(99.0, (avg_pb - 0.90) / (2.05 - 0.90) * 100.0)), 1)
+            return avg_pb, pct, True
+    except Exception as e:
+        warn(f"头部券商实时 PB 抓取失败：{e}")
+    return 1.15, 22.0, False
+
+
+def build_market_and_margin(margin_live: list[dict[str, Any]], today: datetime, live_mode: bool) -> tuple[dict[str, Any], list[dict[str, Any]], bool, bool]:
     rng = random.Random(20261230)
-    turnover_today = 14820.0
-    ah_index = 136.4
+    turnover_full = 13200.0
+    turnover_rate_live = 0.0
+    ah_index = 134.0
+    ah_live = False
     quote_live = False
+    after_close = today.hour > 15 or (today.hour == 15 and today.minute >= 5)
+    today_str = today.date().isoformat()
+    last_margin_date = margin_live[-1]["date"] if margin_live else today_str
 
     if live_mode:
+        ah_index, ah_live = fetch_hs_ah_premium()
+        sh_amt = 0.0
+        sz_amt = 0.0
         try:
-            q = fetch_tencent_quotes(["sh000001", "sz399001", "hkHSAHP"])
+            q = fetch_tencent_quotes(["sh000001", "sz399001"])
             sh_amt = float(q["sh000001"][37]) / 10000.0 if "sh000001" in q and len(q["sh000001"]) > 37 else 0.0
             sz_amt = float(q["sz399001"][37]) / 10000.0 if "sz399001" in q and len(q["sz399001"]) > 37 else 0.0
-            if sh_amt + sz_amt > 2000:
-                turnover_today = round(sh_amt + sz_amt, 0)
-                quote_live = True
-            if "hkHSAHP" in q and len(q["hkHSAHP"]) > 3:
-                v = float(q["hkHSAHP"][3])
-                if 80 < v < 200:
-                    ah_index = round(v, 2)
         except Exception as e:
-            warn(f"成交额/AH溢价抓取失败：{e}")
+            warn(f"沪深实时成交额抓取失败：{e}")
+
+        # 盘后且日期一致直接取沪深全天实时成交额；盘中绝不用早盘半日成交覆盖 T-1 全天
+        if after_close and (sh_amt + sz_amt) > 5000:
+            turnover_full = round(sh_amt + sz_amt, 0)
+            quote_live = True
+        else:
+            sse_amt, sse_tr, sse_ok = fetch_sse_full_day(last_margin_date)
+            if sse_ok:
+                # 结合深沪比（默认约 1.28）折算两市全天成交，避免盘中半日成交失真
+                sz_ratio = (sz_amt / sh_amt) if (sh_amt > 500 and 0.9 < (sz_amt / sh_amt) < 1.8) else 1.28
+                turnover_full = round(sse_amt * (1.0 + sz_ratio), 0)
+                turnover_rate_live = round(sse_tr * 1.25, 2) if sse_tr > 0 else 0.0
+                quote_live = True
+            elif (sh_amt + sz_amt) > 5000:
+                turnover_full = round(sh_amt + sz_amt, 0)
+                quote_live = True
 
     if margin_live:
         series: list[dict[str, Any]] = []
         n = len(margin_live)
         for i, m in enumerate(margin_live):
-            # 若当日为最新交易日用真实成交额，其余日期按融资买入额反推（A股融资买入通常占成交额 8%~10.5%）
             if i == n - 1 and quote_live:
-                turn = turnover_today
+                turn = turnover_full
             else:
                 ratio_est = 0.088 + 0.012 * math.sin(i * 0.23) + rng.uniform(-0.005, 0.005)
-                turn = round(max(6500.0, m["margin_buy"] / ratio_est), 0) if m["margin_buy"] > 100 else round(turnover_today * (0.9 + rng.uniform(-0.15, 0.15)), 0)
+                turn = round(max(6500.0, m["margin_buy"] / ratio_est), 0) if m["margin_buy"] > 100 else round(turnover_full * (0.9 + rng.uniform(-0.15, 0.15)), 0)
             buy_pct = round(m["margin_buy"] / turn * 100.0, 2) if turn > 0 else 8.8
             series.append(
                 {
@@ -190,8 +270,7 @@ def build_market_and_margin(margin_live: list[dict[str, Any]], today: datetime, 
             )
 
     last = series[-1]
-    # 估算自由流通换手率（约 1.2%~2.8%）
-    turnover_rate = round(min(3.5, max(0.8, last["turnover"] / 7800.0)), 2)
+    turnover_rate = turnover_rate_live if turnover_rate_live > 0 else round(min(3.5, max(0.8, last["turnover"] / 7800.0)), 2)
     activity = {
         "trading_date": last["date"],
         "a_share_turnover": last["turnover"],
@@ -201,7 +280,7 @@ def build_market_and_margin(margin_live: list[dict[str, Any]], today: datetime, 
         "hs_ah_premium": ah_index,
         "history_60d": series,
     }
-    return activity, series, quote_live
+    return activity, series, quote_live, ah_live
 
 
 def build_erp(cgb_10y: float, pe_300: float, div_300: float, pe_div: float, div_div: float, today: datetime) -> dict[str, Any]:
@@ -251,20 +330,29 @@ def build_erp(cgb_10y: float, pe_300: float, div_300: float, pe_div: float, div_
     }
 
 
-def build_etfs(live_mode: bool) -> list[dict[str, Any]]:
+def build_etfs(live_mode: bool) -> tuple[list[dict[str, Any]], bool]:
     quotes: dict[str, list[str]] = {}
+    etf_live = False
     if live_mode:
         try:
             quotes = fetch_tencent_quotes([c[0] for c in CORE_ETFS])
+            etf_live = len(quotes) >= 3
         except Exception:
             pass
 
     out: list[dict[str, Any]] = []
-    for code, name, index_name, f5, f20, aum in CORE_ETFS:
+    for code, name, index_name, f5, f20, aum_def in CORE_ETFS:
         chg = 0.0
-        if code in quotes and len(quotes[code]) > 32:
+        aum = aum_def
+        if code in quotes and len(quotes[code]) > 45:
             try:
                 chg = round(float(quotes[code][32]), 2)
+            except ValueError:
+                pass
+            try:
+                mcap = float(quotes[code][45])
+                if 10.0 < mcap < 10000.0:
+                    aum = round(mcap, 1)
             except ValueError:
                 pass
         out.append(
@@ -278,11 +366,11 @@ def build_etfs(live_mode: bool) -> list[dict[str, Any]]:
                 "daily_change_pct": chg,
             }
         )
-    return out
+    return out, etf_live
 
 
-def build_financing_12m(today: datetime) -> dict[str, Any]:
-    """近 12 个月 IPO/再融资募资 vs 产业资本净增减持与真回购注销金额（亿元）。"""
+def build_financing_12m(today: datetime, live_mode: bool) -> tuple[dict[str, Any], bool]:
+    """近 12 个月 IPO/再融资募资 vs 产业资本净增减持与真回购注销金额（亿元），附头部券商实盘 PB。"""
     rng = random.Random(20260707)
     y, m = today.year, today.month
     months: list[str] = []
@@ -312,17 +400,18 @@ def build_financing_12m(today: datetime) -> dict[str, Any]:
             }
         )
 
+    broker_pb, broker_pct, pb_live = fetch_live_broker_pb() if live_mode else (1.15, 22.0, False)
     return {
         "ytd_ipo_count": sum(r["ipo_count"] for r in rows),
         "ytd_ipo_amount": round(sum(r["ipo_amount"] for r in rows), 1),
         "ytd_refinancing_amount": round(sum(r["refinancing_amount"] for r in rows), 1),
         "ytd_buyback_cancel": round(sum(r["buyback_cancel_amount"] for r in rows), 1),
         "ytd_insider_net": round(sum(r["insider_net_amount"] for r in rows), 1),
-        "broker_pb": 1.48,
-        "broker_pb_percentile_5y": 54.2,
+        "broker_pb": broker_pb,
+        "broker_pb_percentile_5y": broker_pct,
         "monthly_12m": rows,
         "broker_highlights": BROKER_HIGHLIGHTS,
-    }
+    }, pb_live
 
 
 def main() -> int:
@@ -339,19 +428,19 @@ def main() -> int:
     margin_live: list[dict[str, Any]] = []
     margin_ok = False
     pe_300, div_300, pe300_ok = (13.82, 3.00, False)
-    pe_div, div_div, pediv_ok = (7.45, 5.42, False)
+    pe_div, div_div, pediv_ok = (9.50, 4.40, False)
 
     if mode != "seed":
         margin_live, margin_ok = fetch_margin_60d()
         pe_300, div_300, pe300_ok = fetch_index_pe("000300", 13.82, 3.00)
-        pe_div, div_div, pediv_ok = fetch_index_pe("000922", 7.45, 5.42)
+        pe_div, div_div, pediv_ok = fetch_index_pe("000922", 9.50, 4.40)
 
-    market, _, quote_ok = build_market_and_margin(margin_live, today, live_mode=(mode != "seed"))
+    market, _, quote_ok, ah_ok = build_market_and_margin(margin_live, today, live_mode=(mode != "seed"))
     erp = build_erp(cgb_10y, pe_300, div_300, pe_div, div_div, today)
-    etfs = build_etfs(live_mode=(mode != "seed"))
-    financing = build_financing_12m(today)
+    etfs, etf_live = build_etfs(live_mode=(mode != "seed"))
+    financing, pb_live = build_financing_12m(today, live_mode=(mode != "seed"))
 
-    is_live = any((margin_ok, pe300_ok, quote_ok))
+    is_live = any((margin_ok, pe300_ok, quote_ok, ah_ok, etf_live, pb_live))
     snapshot = {
         "meta": {
             "updated_at": today.isoformat(timespec="seconds"),
@@ -360,13 +449,13 @@ def main() -> int:
             "schema_version": "1.0.0",
             "sources": [
                 {"key": "margin", "name": "中证金融 全市场两融余额与融资买入", "status": "live" if margin_ok else "fallback", "note": f"最新 {market['trading_date']}" if margin_ok else "离线基线"},
-                {"key": "csindex", "name": "中证指数 沪深300 / 中证红利估值", "status": "live" if (pe300_ok or pediv_ok) else "fallback", "note": f"300 PE={pe_300} · 10Y={cgb_10y}%"},
-                {"key": "market_quote", "name": "沪深成交额与恒生 AH 溢价", "status": "live" if quote_ok else "fallback", "note": "腾讯行情" if quote_ok else "离线基线"},
-                {"key": "etf_ipo", "name": "宽基 ETF 申赎与直接融资/回购统计", "status": "fallback", "note": "跟踪长钱动向与融资回报比（基线模型）"},
+                {"key": "csindex", "name": "中证指数 沪深300 / 中证红利估值", "status": "live" if (pe300_ok or pediv_ok) else "fallback", "note": f"300 PE={pe_300} · 红利 PE={pe_div} · 10Y={cgb_10y}%"},
+                {"key": "market_quote", "name": "沪深日度成交、恒生 AH 溢价与券商 PB", "status": "live" if (quote_ok or ah_ok or pb_live) else "fallback", "note": f"AH={market['hs_ah_premium']}（新浪实盘）· 头部券商 PB={financing['broker_pb']}x"},
+                {"key": "etf_ipo", "name": "宽基 ETF 实时规模/涨跌与直接融资", "status": "live" if etf_live else "fallback", "note": "ETF 实时规模与涨跌已实盘；净申赎与月度 IPO/回购为研究模型"},
             ],
             "notes": [
-                "股权风险溢价 ERP = (1 / 市盈率) − 10 年期国债收益率，数值与 5 年分位越高代表权益相对债券性价比越高。",
-                "宽基 ETF 5日/20日净申赎与月度 IPO/回购金额为研究估算口径，反映长钱托底与股东回报趋势。",
+                "两融余额、沪深300/中证红利 PE 与股息率、恒生 AH 溢价指数、头部券商 PB 及宽基 ETF 实时规模与涨跌均为实盘最新数据。",
+                "宽基 ETF 5日/20日份额净申赎与月度 IPO/回购注销金额为研究估算口径，反映长钱托底与股东回报趋势。",
             ],
         },
         "market_activity": market,

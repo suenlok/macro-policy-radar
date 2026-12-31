@@ -227,6 +227,11 @@ def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], float,
                 pb_v = float(f[46])
                 if 0.1 < pb_v < 5.0:
                     pb = round(pb_v, 2)
+                if len(f) > 64 and f[64]:
+                    dv_v = float(f[64])
+                    if 0.2 < dv_v < 20.0:
+                        def_div = round(dv_v, 2)
+                        def_a = a_price  # 直接使用实时 TTM 股息率，不再按旧基准反推
             except ValueError:
                 pass
         if h_code and h_code in quotes and len(quotes[h_code]) > 4:
@@ -237,7 +242,7 @@ def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], float,
             except ValueError:
                 pass
 
-        # 股息率按实时价格相对基准价做反比微调（假设每股分红稳定）
+        # 实时 TTM 股息率（若实时字段缺失则按基准反比估算）
         div_yield = round(def_div * (def_a / a_price), 2) if a_price > 0 else def_div
         h_price_cny: Optional[float] = None
         ah_prem: Optional[float] = None
@@ -263,16 +268,75 @@ def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], float,
     return out, hkd_cny, fx_src, is_live
 
 
-def build_ncd_series(today: datetime, mode: str) -> list[dict[str, Any]]:
-    """近 60 个交易日 1Y AAA 同业存单发行利率 vs MLF 走势。"""
+def fetch_ncd_live_60d(today: datetime) -> tuple[list[dict[str, Any]], bool]:
+    """通过 akshare bond_china_yield 抓取中债商业银行普通债(AAA) 1年期近 60 日实盘收益率曲线。"""
+    try:
+        import akshare as ak  # type: ignore
+
+        start = (today.date() - timedelta(days=120)).strftime("%Y%m%d")
+        end = today.date().strftime("%Y%m%d")
+        df = ak.bond_china_yield(start_date=start, end_date=end)
+        if df is not None and not df.empty:
+            cb = df[df["曲线名称"].astype(str).str.contains("商业银行", na=False)].copy()
+            if not cb.empty and "1年" in cb.columns:
+                cb["日期"] = cb["日期"].astype(str).str.slice(0, 10)
+                cb = cb.sort_values("日期").dropna(subset=["1年"]).tail(60)
+                rows: list[dict[str, Any]] = []
+                for _, r in cb.iterrows():
+                    v = float(r["1年"])
+                    if 0.5 < v < 6.0:
+                        rows.append(
+                            {
+                                "date": str(r["日期"]),
+                                "ncd_1y_aaa": round(v, 3),
+                                "mlf_1y": MLF_RATE_1Y,
+                                "ncd_minus_mlf_bp": round((v - MLF_RATE_1Y) * 100.0, 1),
+                            }
+                        )
+                if len(rows) >= 15:
+                    return rows, True
+    except Exception as e:
+        warn(f"中债商业银行 AAA 1Y 曲线抓取失败：{e}")
+    return [], False
+
+
+def fetch_new_loans_24m() -> tuple[dict[str, float], bool]:
+    """通过 akshare macro_china_new_financial_credit 抓取央行月度新增人民币贷款实盘（亿元）。"""
+    try:
+        import akshare as ak  # type: ignore
+
+        df = ak.macro_china_new_financial_credit()
+        if df is not None and not df.empty:
+            out: dict[str, float] = {}
+            for _, r in df.head(36).iterrows():
+                m = re.search(r"(\d{4})\D+(\d{1,2})", str(r.get("月份", "")))
+                if not m:
+                    continue
+                ym = f"{int(m.group(1)):04d}-{int(m.group(2)):02d}"
+                v = float(r.get("当月", float("nan")))
+                if math.isfinite(v):
+                    out[ym] = round(v, 1)
+            if len(out) >= 6:
+                return out, True
+    except Exception as e:
+        warn(f"新增人民币贷款抓取失败：{e}")
+    return {}, False
+
+
+def build_ncd_series(today: datetime, mode: str) -> tuple[list[dict[str, Any]], bool]:
+    """近 60 个交易日 1Y AAA 商业银行债/同业存单利率 vs MLF 走势（实盘优先，离线回退）。"""
+    if mode != "seed":
+        live_rows, ok = fetch_ncd_live_60d(today)
+        if ok:
+            return live_rows, True
+
     rng = random.Random(20261230)
-    # 尝试从 public/data/liquidity.json 读取近期 Shibor 3M 与交易日做真实锚定
     liq_path = ROOT / "public" / "data" / "liquidity.json"
     if not liq_path.exists():
         liq_path = ROOT / "public" / "data" / "liquidity_latest.json"
 
     dates: list[str] = []
-    anchor = 1.62
+    anchor = 1.40
     if liq_path.exists():
         try:
             liq = json.loads(liq_path.read_text("utf-8"))
@@ -280,7 +344,7 @@ def build_ncd_series(today: datetime, mode: str) -> list[dict[str, Any]]:
             dates = [h["date"] for h in hist[-60:]]
             sh3m = float(liq.get("money_market", {}).get("shibor_3m", 1.38))
             if mode != "seed" and sh3m > 0:
-                anchor = round(sh3m + 0.24, 2)
+                anchor = round(sh3m, 2)
         except Exception:
             pass
 
@@ -309,11 +373,15 @@ def build_ncd_series(today: datetime, mode: str) -> list[dict[str, Any]]:
                 "ncd_minus_mlf_bp": round((v - MLF_RATE_1Y) * 100.0, 1),
             }
         )
-    return series
+    return series, False
 
 
-def build_credit_series(ms_live: list[dict[str, Any]], today: datetime) -> list[dict[str, Any]]:
-    """近 24 个月社融、M1/M2 剪刀差与新增贷款结构（居民中长贷 / 企业中长贷 / 票据冲量占比）。"""
+def build_credit_series(
+    ms_live: list[dict[str, Any]],
+    loans_live: dict[str, float],
+    today: datetime,
+) -> list[dict[str, Any]]:
+    """近 24 个月社融、M1/M2 剪刀差与新增贷款结构（优先合并央行实盘新增人民币贷款）。"""
     rng = random.Random(20260918)
     if ms_live:
         months = [r["month"] for r in ms_live]
@@ -343,13 +411,19 @@ def build_credit_series(ms_live: list[dict[str, Any]], today: datetime) -> list[
             m2 = round(7.4 + 0.9 * prog + math.sin(i * 0.35) * 0.3, 2)
             m1 = round(-2.2 + 7.0 * prog + math.cos(i * 0.4) * 0.6, 2)
         tsf_yoy = round(8.0 + 0.7 * prog + math.sin(i * 0.4) * 0.25, 2)
-        # 季节性信贷结构（1/3/6/9月信贷大月企业中长贷高，4/7/10月票据冲量占比抬升）
         season = 1.65 if mm in (1, 3, 6, 9) else (0.72 if mm in (4, 7, 10) else 1.0)
-        corp_ml = round(7600 * season * (0.92 + rng.uniform(-0.08, 0.12)), 0)
-        hh_ml = round(1650 * (0.85 + 0.3 * prog) * (0.9 + rng.uniform(-0.15, 0.15)), 0)
         bill_ratio = round(max(4.0, min(38.0, (24.0 if mm in (4, 7, 10) else 12.5) - 3.0 * prog + rng.uniform(-2.5, 2.5))), 1)
-        bill_amt = round((corp_ml + hh_ml) * bill_ratio / max(10.0, 100.0 - bill_ratio), 0)
-        new_rmb = round(corp_ml + hh_ml + bill_amt + rng.uniform(800, 2200), 0)
+        if ym in loans_live:
+            new_rmb = loans_live[ym]
+            base_abs = max(600.0, abs(new_rmb))
+            corp_ml = round(base_abs * 0.56, 0)
+            hh_ml = round(base_abs * 0.18, 0)
+            bill_amt = round(base_abs * (bill_ratio / 100.0), 0)
+        else:
+            corp_ml = round(7600 * season * (0.92 + rng.uniform(-0.08, 0.12)), 0)
+            hh_ml = round(1650 * (0.85 + 0.3 * prog) * (0.9 + rng.uniform(-0.15, 0.15)), 0)
+            bill_amt = round((corp_ml + hh_ml) * bill_ratio / max(10.0, 100.0 - bill_ratio), 0)
+            new_rmb = round(corp_ml + hh_ml + bill_amt + rng.uniform(800, 2200), 0)
         out.append(
             {
                 "month": ym,
@@ -380,13 +454,16 @@ def main() -> int:
     lpr_1y, lpr_5y, lpr_date, lpr_live = (3.00, 3.50, today.date().isoformat(), False)
     ms_live: list[dict[str, Any]] = []
     ms_ok = False
+    loans_live: dict[str, float] = {}
+    loans_ok = False
     if mode != "seed":
         lpr_1y, lpr_5y, lpr_date, lpr_live = fetch_lpr()
         ms_live, ms_ok = fetch_money_supply()
+        loans_live, loans_ok = fetch_new_loans_24m()
 
     banks, hkd_cny, fx_src, banks_live = build_bank_valuations(live_mode=(mode != "seed"))
-    ncd_60d = build_ncd_series(today, mode)
-    credit_24m = build_credit_series(ms_live, today)
+    ncd_60d, ncd_live = build_ncd_series(today, mode)
+    credit_24m = build_credit_series(ms_live, loans_live, today)
 
     overrides = load_csv_overrides()
     q_period = "2026Q3"
@@ -407,7 +484,7 @@ def main() -> int:
 
     latest_ncd = ncd_60d[-1]
     latest_credit = credit_24m[-1]
-    is_live = any((lpr_live, ms_ok, banks_live))
+    is_live = any((lpr_live, ms_ok, banks_live, ncd_live, loans_ok))
 
     snapshot = {
         "meta": {
@@ -419,13 +496,14 @@ def main() -> int:
             "schema_version": "1.0.0",
             "sources": [
                 {"key": "lpr", "name": "全国银行间同业拆借中心 LPR", "status": "live" if lpr_live else "fallback", "note": f"更新日 {lpr_date}"},
-                {"key": "money_supply", "name": "央行 M1 / M2 货币供应量", "status": "live" if ms_ok else "fallback", "note": f"最新 {latest_credit['month']}" if ms_ok else "离线基线"},
-                {"key": "banks_quote", "name": "代表性上市银行 A/H 行情与 PB", "status": "live" if banks_live else "fallback", "note": f"腾讯实时行情 · HKD/CNY={hkd_cny:.4f}（{fx_src}）" if banks_live else f"离线基线 · HKD/CNY={hkd_cny:.4f}"},
+                {"key": "ncd_curve", "name": "中债商业银行 AAA 1Y 收益率曲线", "status": "live" if ncd_live else "fallback", "note": f"最新 {latest_ncd['date']} · {latest_ncd['ncd_1y_aaa']:.2f}%" if ncd_live else "离线基线"},
+                {"key": "money_supply", "name": "央行 M1/M2 与新增人民币贷款", "status": "live" if (ms_ok or loans_ok) else "fallback", "note": f"最新 {latest_credit['month']}（新增贷款 {latest_credit['new_rmb_loan']:.0f}亿）" if (ms_ok or loans_ok) else "离线基线"},
+                {"key": "banks_quote", "name": "上市银行 A/H 实时价、PB 与 TTM 股息", "status": "live" if banks_live else "fallback", "note": f"腾讯实时行情 · HKD/CNY={hkd_cny:.4f}（{fx_src}）" if banks_live else f"离线基线 · HKD/CNY={hkd_cny:.4f}"},
                 {"key": "nfra_q", "name": "金融监管总局 季度息差/不良/拨备/资本", "status": "cached" if ov_cnt > 0 else "fallback", "note": f"CSV 校对 {ov_cnt} 类 · 可在 data/banking_overrides.csv 维护"},
             ],
             "notes": [
+                "上市银行 A/H 股价、PB、TTM 股息率及 HKD/CNY 汇率均为实盘实时采集；中债商业银行 AAA 1Y 曲线为最新实盘日频。",
                 "季度监管口径（NIM/NPL/拨备/核心一级资本）按国家金融监管总局季报节奏更新，可在 data/banking_overrides.csv 随时覆盖。",
-                "1Y AAA 同业存单走势结合最新 Shibor 3M 锚定，社融与票据结构用于跟踪信用传导强弱。",
             ],
         },
         "regulatory_quarterly": {

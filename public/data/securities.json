@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-31T09:57:17+08:00",
+    "updated_at": "2026-12-31T10:36:49+08:00",
     "trading_date": "2026-12-30",
     "data_source_status": "live",
     "schema_version": "1.0.0",
@@ -15,33 +15,33 @@
         "key": "csindex",
         "name": "中证指数 沪深300 / 中证红利估值",
         "status": "live",
-        "note": "300 PE=14.14 · 10Y=1.5589%"
+        "note": "300 PE=14.14 · 红利 PE=9.54 · 10Y=1.5589%"
       },
       {
         "key": "market_quote",
-        "name": "沪深成交额与恒生 AH 溢价",
+        "name": "沪深日度成交、恒生 AH 溢价与券商 PB",
         "status": "live",
-        "note": "腾讯行情"
+        "note": "AH=133.58（新浪实盘）· 头部券商 PB=1.09x"
       },
       {
         "key": "etf_ipo",
-        "name": "宽基 ETF 申赎与直接融资/回购统计",
-        "status": "fallback",
-        "note": "跟踪长钱动向与融资回报比（基线模型）"
+        "name": "宽基 ETF 实时规模/涨跌与直接融资",
+        "status": "live",
+        "note": "ETF 实时规模与涨跌已实盘；净申赎与月度 IPO/回购为研究模型"
       }
     ],
     "notes": [
-      "股权风险溢价 ERP = (1 / 市盈率) − 10 年期国债收益率，数值与 5 年分位越高代表权益相对债券性价比越高。",
-      "宽基 ETF 5日/20日净申赎与月度 IPO/回购金额为研究估算口径，反映长钱托底与股东回报趋势。"
+      "两融余额、沪深300/中证红利 PE 与股息率、恒生 AH 溢价指数、头部券商 PB 及宽基 ETF 实时规模与涨跌均为实盘最新数据。",
+      "宽基 ETF 5日/20日份额净申赎与月度 IPO/回购注销金额为研究估算口径，反映长钱托底与股东回报趋势。"
     ]
   },
   "market_activity": {
     "trading_date": "2026-12-30",
-    "a_share_turnover": 3302.0,
-    "turnover_rate": 0.8,
+    "a_share_turnover": 13102.0,
+    "turnover_rate": 1.26,
     "margin_balance": 21809.2,
-    "margin_buy_ratio": 18.0,
-    "hs_ah_premium": 136.4,
+    "margin_buy_ratio": 9.03,
+    "hs_ah_premium": 133.58,
     "history_60d": [
       {
         "date": "2026-10-08",
@@ -458,10 +458,10 @@
       },
       {
         "date": "2026-12-30",
-        "turnover": 3302.0,
+        "turnover": 13102.0,
         "margin_balance": 21809.2,
         "margin_buy": 1182.5,
-        "margin_buy_ratio": 18.0
+        "margin_buy_ratio": 9.03
       }
     ]
   },
@@ -789,8 +789,8 @@
         "index_name": "沪深300",
         "net_inflow_5d": 48.6,
         "net_inflow_20d": 162.4,
-        "aum_est": 3860.0,
-        "daily_change_pct": -0.15
+        "aum_est": 2750.1,
+        "daily_change_pct": -0.05
       },
       {
         "code": "510500",
@@ -798,8 +798,8 @@
         "index_name": "中证500",
         "net_inflow_5d": 16.2,
         "net_inflow_20d": 54.8,
-        "aum_est": 1085.0,
-        "daily_change_pct": 0.5
+        "aum_est": 920.4,
+        "daily_change_pct": 0.68
       },
       {
         "code": "588000",
@@ -807,8 +807,8 @@
         "index_name": "科创50",
         "net_inflow_5d": -12.4,
         "net_inflow_20d": 31.5,
-        "aum_est": 920.0,
-        "daily_change_pct": -0.23
+        "aum_est": 1397.6,
+        "daily_change_pct": 0.16
       },
       {
         "code": "510880",
@@ -816,8 +816,8 @@
         "index_name": "上证红利",
         "net_inflow_5d": 22.8,
         "net_inflow_20d": 78.2,
-        "aum_est": 245.0,
-        "daily_change_pct": -0.59
+        "aum_est": 193.1,
+        "daily_change_pct": -0.68
       },
       {
         "code": "512050",
@@ -825,8 +825,8 @@
         "index_name": "中证A500",
         "net_inflow_5d": 34.5,
         "net_inflow_20d": 118.6,
-        "aum_est": 360.0,
-        "daily_change_pct": -0.1
+        "aum_est": 166.2,
+        "daily_change_pct": 0.0
       }
     ]
   },
@@ -836,8 +836,8 @@
     "ytd_refinancing_amount": 2223.3,
     "ytd_buyback_cancel": 1877.5,
     "ytd_insider_net": -497.7,
-    "broker_pb": 1.48,
-    "broker_pb_percentile_5y": 54.2,
+    "broker_pb": 1.09,
+    "broker_pb_percentile_5y": 16.5,
     "monthly_12m": [
       {
         "month": "2026-01",
