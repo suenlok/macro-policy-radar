@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-31T10:23:51+08:00",
+    "updated_at": "2026-12-31T10:29:48+08:00",
     "trading_date": "2026-12-31",
     "quarterly_period": "2026Q3",
     "monthly_period": "2026-11",
@@ -759,23 +759,25 @@
         "code": "601398",
         "name": "工商银行",
         "bank_type": "国有大行",
-        "a_price": 8.86,
-        "a_change_pct": -1.99,
-        "h_price_hkd": 8.07,
+        "a_price": 8.88,
+        "a_change_pct": -1.77,
+        "h_price_hkd": 8.06,
+        "h_price_cny": 6.85,
         "pb": 0.79,
-        "dividend_yield": 3.6,
-        "ah_premium": 18.7
+        "dividend_yield": 3.59,
+        "ah_premium": 29.7
       },
       {
         "code": "601939",
         "name": "建设银行",
         "bank_type": "国有大行",
-        "a_price": 11.65,
-        "a_change_pct": -1.6,
+        "a_price": 11.66,
+        "a_change_pct": -1.52,
         "h_price_hkd": 10.64,
+        "h_price_cny": 9.04,
         "pb": 0.84,
-        "dividend_yield": 3.43,
-        "ah_premium": 18.4
+        "dividend_yield": 3.42,
+        "ah_premium": 29.0
       },
       {
         "code": "601288",
@@ -783,10 +785,11 @@
         "bank_type": "国有大行",
         "a_price": 7.69,
         "a_change_pct": -2.53,
-        "h_price_hkd": 7.12,
+        "h_price_hkd": 7.04,
+        "h_price_cny": 5.98,
         "pb": 0.93,
         "dividend_yield": 3.1,
-        "ah_premium": 16.8
+        "ah_premium": 28.6
       },
       {
         "code": "601988",
@@ -794,40 +797,44 @@
         "bank_type": "国有大行",
         "a_price": 6.9,
         "a_change_pct": -2.13,
-        "h_price_hkd": 6.1,
+        "h_price_hkd": 6.08,
+        "h_price_cny": 5.17,
         "pb": 0.81,
         "dividend_yield": 3.51,
-        "ah_premium": 22.3
+        "ah_premium": 33.6
       },
       {
         "code": "600036",
         "name": "招商银行",
         "bank_type": "股份行",
-        "a_price": 44.74,
-        "a_change_pct": -1.21,
-        "h_price_hkd": 55.1,
-        "pb": 0.95,
-        "dividend_yield": 4.47,
-        "ah_premium": -12.2
+        "a_price": 44.82,
+        "a_change_pct": -1.04,
+        "h_price_hkd": 54.9,
+        "h_price_cny": 46.65,
+        "pb": 0.96,
+        "dividend_yield": 4.46,
+        "ah_premium": -3.9
       },
       {
         "code": "601166",
         "name": "兴业银行",
         "bank_type": "股份行",
-        "a_price": 20.27,
-        "a_change_pct": -1.7,
+        "a_price": 20.26,
+        "a_change_pct": -1.75,
         "h_price_hkd": null,
+        "h_price_cny": null,
         "pb": 0.5,
-        "dividend_yield": 5.14,
+        "dividend_yield": 5.15,
         "ah_premium": null
       },
       {
         "code": "002142",
         "name": "宁波银行",
         "bank_type": "城商行",
-        "a_price": 36.06,
-        "a_change_pct": -1.21,
+        "a_price": 35.97,
+        "a_change_pct": -1.45,
         "h_price_hkd": null,
+        "h_price_cny": null,
         "pb": 0.97,
         "dividend_yield": 2.15,
         "ah_premium": null
@@ -836,9 +843,10 @@
         "code": "601838",
         "name": "成都银行",
         "bank_type": "城商行",
-        "a_price": 21.49,
-        "a_change_pct": -1.74,
+        "a_price": 21.5,
+        "a_change_pct": -1.69,
         "h_price_hkd": null,
+        "h_price_cny": null,
         "pb": 0.98,
         "dividend_yield": 4.13,
         "ah_premium": null
