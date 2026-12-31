@@ -1,4 +1,4 @@
-package com.pboc.liquidityradar;
+package com.macrofin.radar;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

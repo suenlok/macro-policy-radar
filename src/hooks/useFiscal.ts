@@ -35,7 +35,9 @@ export function useFiscal(settings: Settings): FiscalState {
     setRefreshing(true);
     const job = (async () => {
       try {
-        const res = await loadFiscalSnapshot(settingsRef.current.fiscalDataUrl);
+        const s = settingsRef.current;
+        const url = s.fiscalDataUrl.trim() || (s.dataBaseUrl.trim() ? `${s.dataBaseUrl.trim().replace(/\/+$/, '')}/fiscal.json` : '');
+        const res = await loadFiscalSnapshot(url);
         setData(res.data);
         setOrigin(res.origin);
         setFetchedAt(res.fetchedAt);
@@ -56,7 +58,7 @@ export function useFiscal(settings: Settings): FiscalState {
 
   useEffect(() => {
     void refresh();
-  }, [refresh, settings.fiscalDataUrl]);
+  }, [refresh, settings.fiscalDataUrl, settings.dataBaseUrl]);
 
   useEffect(() => {
     if (data) void dispatchFiscalAlerts(data, settings).then(setAlerts);

@@ -1,20 +1,22 @@
 {
-  "name": "pboc-liquidity-radar",
+  "name": "macrofin-radar",
   "private": true,
   "version": "1.0.0",
-  "description": "央行流动性早 9:20 雷达 — PBOC Liquidity Radar",
+  "description": "宏策雷达（MacroFin Radar）— 中国货币、财政、银行与证券四维监控终端",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc -b --noEmit",
-    "data:seed": "python3 scripts/fetch_pboc_liquidity.py --mode seed",
-    "data:fetch": "python3 scripts/fetch_pboc_liquidity.py --mode auto",
+    "data:liquidity": "python3 scripts/fetch_liquidity.py --mode auto",
+    "data:fiscal": "python3 scripts/fetch_fiscal.py --mode auto",
+    "data:banking": "python3 scripts/fetch_banking.py --mode auto",
+    "data:securities": "python3 scripts/fetch_securities.py --mode auto",
+    "data:all": "npm run data:liquidity && npm run data:fiscal && npm run data:banking && npm run data:securities",
+    "data:seed": "python3 scripts/fetch_liquidity.py --mode seed && python3 scripts/fetch_fiscal.py --mode seed && python3 scripts/fetch_banking.py --mode seed && python3 scripts/fetch_securities.py --mode seed",
     "cap:sync": "npm run build && npx cap sync android",
-    "android:apk": "npm run cap:sync && cd android && ./gradlew assembleDebug",
-    "fiscal:seed": "python3 scripts/fetch_fiscal_data.py --mode seed",
-    "fiscal:fetch": "python3 scripts/fetch_fiscal_data.py --mode auto"
+    "android:apk": "npm run cap:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",

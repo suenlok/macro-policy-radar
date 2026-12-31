@@ -37,7 +37,9 @@ export function useLiquidity(settings: Settings): LiquidityState {
     setRefreshing(true);
     const job = (async () => {
       try {
-        const res = await loadSnapshot(settingsRef.current.dataUrl);
+        const s = settingsRef.current;
+        const url = s.dataUrl.trim() || (s.dataBaseUrl.trim() ? `${s.dataBaseUrl.trim().replace(/\/+$/, '')}/liquidity.json` : '');
+        const res = await loadSnapshot(url);
         setData(res.data);
         setOrigin(res.origin);
         setFetchedAt(res.fetchedAt);
@@ -59,7 +61,7 @@ export function useLiquidity(settings: Settings): LiquidityState {
   // 首次加载 & 数据源变更
   useEffect(() => {
     void refresh();
-  }, [refresh, settings.dataUrl]);
+  }, [refresh, settings.dataUrl, settings.dataBaseUrl]);
 
   // 阈值变更后重新评估
   useEffect(() => {

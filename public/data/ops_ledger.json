@@ -1132,6 +1132,17 @@
    "maturity_date": "2026-12-31",
    "source": "pboc",
    "ref": "/zhengcehuobisi/125207/125213/125431/125475/2026123008500821779/index.html"
+  },
+  {
+   "tool": "reverse_repo",
+   "term": "隔夜",
+   "term_days": 1,
+   "amount": 9935.0,
+   "rate": 1.25,
+   "op_date": "2026-12-31",
+   "maturity_date": "2027-01-04",
+   "source": "pboc",
+   "ref": "/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html"
   }
  ],
  "parsed_refs": [
@@ -1206,8 +1217,9 @@
   "/zhengcehuobisi/125207/125213/125431/125475/2026122508495332864/index.html",
   "/zhengcehuobisi/125207/125213/125431/125475/2026122808504323131/index.html",
   "/zhengcehuobisi/125207/125213/125431/125475/2026122909001716759/index.html",
-  "/zhengcehuobisi/125207/125213/125431/125475/2026123008500821779/index.html"
+  "/zhengcehuobisi/125207/125213/125431/125475/2026123008500821779/index.html",
+  "/zhengcehuobisi/125207/125213/125431/125475/2026123108481993380/index.html"
  ],
- "updated_at": "2026-12-30T21:06:42+08:00",
+ "updated_at": "2026-12-31T09:56:57+08:00",
  "mode": "live"
 }

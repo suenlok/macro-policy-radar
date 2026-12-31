@@ -2,7 +2,7 @@ import type { LiquiditySnapshot, LoadOrigin } from '../types/liquidity';
 import { DEFAULT_DATA_URL } from './storage';
 
 const CACHE_KEY = 'radar.snapshot.v1';
-const BUNDLED_URL = './data/liquidity_latest.json';
+const BUNDLED_URL = './data/liquidity.json';
 
 export interface LoadResult {
   data: LiquiditySnapshot;

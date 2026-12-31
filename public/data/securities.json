@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "updated_at": "2026-12-31T09:57:17+08:00",
+    "trading_date": "2026-12-30",
+    "data_source_status": "live",
+    "schema_version": "1.0.0",
+    "sources": [
+      {
+        "key": "margin",
+        "name": "中证金融 全市场两融余额与融资买入",
+        "status": "live",
+        "note": "最新 2026-12-30"
+      },
+      {
+        "key": "csindex",
+        "name": "中证指数 沪深300 / 中证红利估值",
+        "status": "live",
+        "note": "300 PE=14.14 · 10Y=1.5589%"
+      },
+      {
+        "key": "market_quote",
+        "name": "沪深成交额与恒生 AH 溢价",
+        "status": "live",
+        "note": "腾讯行情"
+      },
+      {
+        "key": "etf_ipo",
+        "name": "宽基 ETF 申赎与直接融资/回购统计",
+        "status": "fallback",
+        "note": "跟踪长钱动向与融资回报比（基线模型）"
+      }
+    ],
+    "notes": [
+      "股权风险溢价 ERP = (1 / 市盈率) − 10 年期国债收益率，数值与 5 年分位越高代表权益相对债券性价比越高。",
+      "宽基 ETF 5日/20日净申赎与月度 IPO/回购金额为研究估算口径，反映长钱托底与股东回报趋势。"
+    ]
+  },
+  "market_activity": {
+    "trading_date": "2026-12-30",
+    "a_share_turnover": 3302.0,
+    "turnover_rate": 0.8,
+    "margin_balance": 21809.2,
+    "margin_buy_ratio": 18.0,
+    "hs_ah_premium": 136.4,
+    "history_60d": [
+      {
+        "date": "2026-10-08",
+        "turnover": 15401.0,
+        "margin_balance": 25741.6,
+        "margin_buy": 1391.3,
+        "margin_buy_ratio": 9.03
+      },
+      {
+        "date": "2026-10-09",
+        "turnover": 16457.0,
+        "margin_balance": 25596.6,
+        "margin_buy": 1504.2,
+        "margin_buy_ratio": 9.14
+      },
+      {
+        "date": "2026-10-12",
+        "turnover": 12961.0,
+        "margin_balance": 25550.2,
+        "margin_buy": 1217.2,
+        "margin_buy_ratio": 9.39
+      },
+      {
+        "date": "2026-10-13",
+        "turnover": 13924.0,
+        "margin_balance": 25458.5,
+        "margin_buy": 1358.7,
+        "margin_buy_ratio": 9.76
+      },
+      {
+        "date": "2026-10-14",
+        "turnover": 11915.0,
+        "margin_balance": 25350.8,
+        "margin_buy": 1132.4,
+        "margin_buy_ratio": 9.5
+      },
+      {
+        "date": "2026-10-15",
+        "turnover": 13000.0,
+        "margin_balance": 25031.9,
+        "margin_buy": 1242.8,
+        "margin_buy_ratio": 9.56
+      },
+      {
+        "date": "2026-10-16",
+        "turnover": 11882.0,
+        "margin_balance": 24888.6,
+        "margin_buy": 1218.6,
+        "margin_buy_ratio": 10.26
+      },
+      {
+        "date": "2026-10-19",
+        "turnover": 11876.0,
+        "margin_balance": 24825.4,
+        "margin_buy": 1182.4,
+        "margin_buy_ratio": 9.96
+      },
+      {
+        "date": "2026-10-20",
+        "turnover": 11771.0,
+        "margin_balance": 24803.4,
+        "margin_buy": 1210.2,
+        "margin_buy_ratio": 10.28
+      },
+      {
+        "date": "2026-10-21",
+        "turnover": 11856.0,
+        "margin_balance": 24791.3,
+        "margin_buy": 1173.4,
+        "margin_buy_ratio": 9.9
+      },
+      {
+        "date": "2026-10-22",
+        "turnover": 12573.0,
+        "margin_balance": 24556.9,
+        "margin_buy": 1184.5,
+        "margin_buy_ratio": 9.42
+      },
+      {
+        "date": "2026-10-23",
+        "turnover": 15930.0,
+        "margin_balance": 24317.5,
+        "margin_buy": 1557.4,
+        "margin_buy_ratio": 9.78
+      },
+      {
+        "date": "2026-10-26",
+        "turnover": 13233.0,
+        "margin_balance": 24261.8,
+        "margin_buy": 1267.4,
+        "margin_buy_ratio": 9.58
+      },
+      {
+        "date": "2026-10-27",
+        "turnover": 12541.0,
+        "margin_balance": 24097.5,
+        "margin_buy": 1138.8,
+        "margin_buy_ratio": 9.08
+      },
+      {
+        "date": "2026-10-28",
+        "turnover": 16278.0,
+        "margin_balance": 24120.4,
+        "margin_buy": 1393.1,
+        "margin_buy_ratio": 8.56
+      },
+      {
+        "date": "2026-10-29",
+        "turnover": 13275.0,
+        "margin_balance": 23849.4,
+        "margin_buy": 1186.0,
+        "margin_buy_ratio": 8.93
+      },
+      {
+        "date": "2026-10-30",
+        "turnover": 15990.0,
+        "margin_balance": 23431.3,
+        "margin_buy": 1270.9,
+        "margin_buy_ratio": 7.95
+      },
+      {
+        "date": "2026-11-02",
+        "turnover": 15867.0,
+        "margin_balance": 23308.4,
+        "margin_buy": 1332.8,
+        "margin_buy_ratio": 8.4
+      },
+      {
+        "date": "2026-11-03",
+        "turnover": 14731.0,
+        "margin_balance": 22988.6,
+        "margin_buy": 1221.4,
+        "margin_buy_ratio": 8.29
+      },
+      {
+        "date": "2026-11-04",
+        "turnover": 21536.0,
+        "margin_balance": 23004.5,
+        "margin_buy": 1685.0,
+        "margin_buy_ratio": 7.82
+      },
+      {
+        "date": "2026-11-05",
+        "turnover": 24048.0,
+        "margin_balance": 23073.3,
+        "margin_buy": 1870.8,
+        "margin_buy_ratio": 7.78
+      },
+      {
+        "date": "2026-11-06",
+        "turnover": 16409.0,
+        "margin_balance": 22833.6,
+        "margin_buy": 1287.5,
+        "margin_buy_ratio": 7.85
+      },
+      {
+        "date": "2026-11-09",
+        "turnover": 14932.0,
+        "margin_balance": 22892.0,
+        "margin_buy": 1208.6,
+        "margin_buy_ratio": 8.09
+      },
+      {
+        "date": "2026-11-10",
+        "turnover": 17074.0,
+        "margin_balance": 22945.6,
+        "margin_buy": 1318.6,
+        "margin_buy_ratio": 7.72
+      },
+      {
+        "date": "2026-11-11",
+        "turnover": 19327.0,
+        "margin_balance": 23023.0,
+        "margin_buy": 1513.2,
+        "margin_buy_ratio": 7.83
+      },
+      {
+        "date": "2026-11-12",
+        "turnover": 20294.0,
+        "margin_balance": 23028.6,
+        "margin_buy": 1733.8,
+        "margin_buy_ratio": 8.54
+      },
+      {
+        "date": "2026-11-13",
+        "turnover": 17097.0,
+        "margin_balance": 22865.3,
+        "margin_buy": 1362.5,
+        "margin_buy_ratio": 7.97
+      },
+      {
+        "date": "2026-11-16",
+        "turnover": 13580.0,
+        "margin_balance": 22650.1,
+        "margin_buy": 1129.3,
+        "margin_buy_ratio": 8.32
+      },
+      {
+        "date": "2026-11-17",
+        "turnover": 12631.0,
+        "margin_balance": 22466.0,
+        "margin_buy": 1123.5,
+        "margin_buy_ratio": 8.89
+      },
+      {
+        "date": "2026-11-18",
+        "turnover": 11186.0,
+        "margin_balance": 22378.3,
+        "margin_buy": 1082.8,
+        "margin_buy_ratio": 9.68
+      },
+      {
+        "date": "2026-11-19",
+        "turnover": 11026.0,
+        "margin_balance": 22222.8,
+        "margin_buy": 1003.2,
+        "margin_buy_ratio": 9.1
+      },
+      {
+        "date": "2026-11-20",
+        "turnover": 10540.0,
+        "margin_balance": 21797.9,
+        "margin_buy": 999.4,
+        "margin_buy_ratio": 9.48
+      },
+      {
+        "date": "2026-11-23",
+        "turnover": 12682.0,
+        "margin_balance": 21711.3,
+        "margin_buy": 1232.0,
+        "margin_buy_ratio": 9.71
+      },
+      {
+        "date": "2026-11-24",
+        "turnover": 14791.0,
+        "margin_balance": 21717.7,
+        "margin_buy": 1411.1,
+        "margin_buy_ratio": 9.54
+      },
+      {
+        "date": "2026-11-25",
+        "turnover": 9920.0,
+        "margin_balance": 21504.1,
+        "margin_buy": 1038.1,
+        "margin_buy_ratio": 10.46
+      },
+      {
+        "date": "2026-11-26",
+        "turnover": 10497.0,
+        "margin_balance": 21346.4,
+        "margin_buy": 1000.0,
+        "margin_buy_ratio": 9.53
+      },
+      {
+        "date": "2026-11-27",
+        "turnover": 19108.0,
+        "margin_balance": 21437.2,
+        "margin_buy": 1839.0,
+        "margin_buy_ratio": 9.62
+      },
+      {
+        "date": "2026-11-30",
+        "turnover": 28565.0,
+        "margin_balance": 22020.9,
+        "margin_buy": 2768.4,
+        "margin_buy_ratio": 9.69
+      },
+      {
+        "date": "2026-12-01",
+        "turnover": 20757.0,
+        "margin_balance": 22175.7,
+        "margin_buy": 2065.1,
+        "margin_buy_ratio": 9.95
+      },
+      {
+        "date": "2026-12-02",
+        "turnover": 21534.0,
+        "margin_balance": 22328.7,
+        "margin_buy": 2002.2,
+        "margin_buy_ratio": 9.3
+      },
+      {
+        "date": "2026-12-03",
+        "turnover": 19847.0,
+        "margin_balance": 22381.0,
+        "margin_buy": 1750.7,
+        "margin_buy_ratio": 8.82
+      },
+      {
+        "date": "2026-12-04",
+        "turnover": 23683.0,
+        "margin_balance": 22230.3,
+        "margin_buy": 1966.9,
+        "margin_buy_ratio": 8.31
+      },
+      {
+        "date": "2026-12-07",
+        "turnover": 17098.0,
+        "margin_balance": 22182.4,
+        "margin_buy": 1413.6,
+        "margin_buy_ratio": 8.27
+      },
+      {
+        "date": "2026-12-08",
+        "turnover": 18717.0,
+        "margin_balance": 22260.2,
+        "margin_buy": 1563.0,
+        "margin_buy_ratio": 8.35
+      },
+      {
+        "date": "2026-12-09",
+        "turnover": 16598.0,
+        "margin_balance": 22278.6,
+        "margin_buy": 1357.4,
+        "margin_buy_ratio": 8.18
+      },
+      {
+        "date": "2026-12-10",
+        "turnover": 21676.0,
+        "margin_balance": 22361.7,
+        "margin_buy": 1790.3,
+        "margin_buy_ratio": 8.26
+      },
+      {
+        "date": "2026-12-11",
+        "turnover": 19106.0,
+        "margin_balance": 22267.6,
+        "margin_buy": 1432.3,
+        "margin_buy_ratio": 7.5
+      },
+      {
+        "date": "2026-12-14",
+        "turnover": 16825.0,
+        "margin_balance": 22313.0,
+        "margin_buy": 1358.9,
+        "margin_buy_ratio": 8.08
+      },
+      {
+        "date": "2026-12-15",
+        "turnover": 17577.0,
+        "margin_balance": 22310.6,
+        "margin_buy": 1271.2,
+        "margin_buy_ratio": 7.23
+      },
+      {
+        "date": "2026-12-16",
+        "turnover": 17191.0,
+        "margin_balance": 22300.8,
+        "margin_buy": 1387.6,
+        "margin_buy_ratio": 8.07
+      },
+      {
+        "date": "2026-12-17",
+        "turnover": 18876.0,
+        "margin_balance": 22328.9,
+        "margin_buy": 1403.4,
+        "margin_buy_ratio": 7.43
+      },
+      {
+        "date": "2026-12-18",
+        "turnover": 17013.0,
+        "margin_balance": 22260.3,
+        "margin_buy": 1332.5,
+        "margin_buy_ratio": 7.83
+      },
+      {
+        "date": "2026-12-21",
+        "turnover": 16278.0,
+        "margin_balance": 22315.5,
+        "margin_buy": 1399.1,
+        "margin_buy_ratio": 8.6
+      },
+      {
+        "date": "2026-12-22",
+        "turnover": 16277.0,
+        "margin_balance": 22231.3,
+        "margin_buy": 1388.6,
+        "margin_buy_ratio": 8.53
+      },
+      {
+        "date": "2026-12-23",
+        "turnover": 14143.0,
+        "margin_balance": 22142.7,
+        "margin_buy": 1234.9,
+        "margin_buy_ratio": 8.73
+      },
+      {
+        "date": "2026-12-24",
+        "turnover": 12338.0,
+        "margin_balance": 22137.4,
+        "margin_buy": 1152.9,
+        "margin_buy_ratio": 9.34
+      },
+      {
+        "date": "2026-12-25",
+        "turnover": 12359.0,
+        "margin_balance": 21938.3,
+        "margin_buy": 1112.0,
+        "margin_buy_ratio": 9.0
+      },
+      {
+        "date": "2026-12-28",
+        "turnover": 10477.0,
+        "margin_balance": 21894.0,
+        "margin_buy": 1023.4,
+        "margin_buy_ratio": 9.77
+      },
+      {
+        "date": "2026-12-29",
+        "turnover": 11771.0,
+        "margin_balance": 21888.3,
+        "margin_buy": 1133.0,
+        "margin_buy_ratio": 9.63
+      },
+      {
+        "date": "2026-12-30",
+        "turnover": 3302.0,
+        "margin_balance": 21809.2,
+        "margin_buy": 1182.5,
+        "margin_buy_ratio": 18.0
+      }
+    ]
+  },
+  "erp_valuation": {
+    "cgb_10y": 1.5589,
+    "csi300_pe": 14.14,
+    "csi300_dividend_yield": 2.91,
+    "csi300_erp": 5.51,
+    "csi300_erp_percentile_5y": 90.0,
+    "dividend_pe": 9.54,
+    "dividend_yield": 4.37,
+    "dividend_erp": 8.92,
+    "dividend_erp_percentile_5y": 25.0,
+    "erp_mean_5y": 4.68,
+    "history_5y": [
+      {
+        "month": "2022-01",
+        "csi300_erp": 3.51,
+        "dividend_erp": 9.48
+      },
+      {
+        "month": "2022-02",
+        "csi300_erp": 3.85,
+        "dividend_erp": 9.7
+      },
+      {
+        "month": "2022-03",
+        "csi300_erp": 4.07,
+        "dividend_erp": 10.24
+      },
+      {
+        "month": "2022-04",
+        "csi300_erp": 4.16,
+        "dividend_erp": 9.83
+      },
+      {
+        "month": "2022-05",
+        "csi300_erp": 4.08,
+        "dividend_erp": 10.15
+      },
+      {
+        "month": "2022-06",
+        "csi300_erp": 4.16,
+        "dividend_erp": 10.02
+      },
+      {
+        "month": "2022-07",
+        "csi300_erp": 4.65,
+        "dividend_erp": 10.15
+      },
+      {
+        "month": "2022-08",
+        "csi300_erp": 4.43,
+        "dividend_erp": 10.0
+      },
+      {
+        "month": "2022-09",
+        "csi300_erp": 4.61,
+        "dividend_erp": 9.95
+      },
+      {
+        "month": "2022-10",
+        "csi300_erp": 4.54,
+        "dividend_erp": 9.5
+      },
+      {
+        "month": "2022-11",
+        "csi300_erp": 4.58,
+        "dividend_erp": 9.75
+      },
+      {
+        "month": "2022-12",
+        "csi300_erp": 4.25,
+        "dividend_erp": 8.85
+      },
+      {
+        "month": "2023-01",
+        "csi300_erp": 4.56,
+        "dividend_erp": 9.19
+      },
+      {
+        "month": "2023-02",
+        "csi300_erp": 4.23,
+        "dividend_erp": 8.92
+      },
+      {
+        "month": "2023-03",
+        "csi300_erp": 3.94,
+        "dividend_erp": 8.44
+      },
+      {
+        "month": "2023-04",
+        "csi300_erp": 4.17,
+        "dividend_erp": 8.82
+      },
+      {
+        "month": "2023-05",
+        "csi300_erp": 4.06,
+        "dividend_erp": 8.46
+      },
+      {
+        "month": "2023-06",
+        "csi300_erp": 3.88,
+        "dividend_erp": 8.46
+      },
+      {
+        "month": "2023-07",
+        "csi300_erp": 3.86,
+        "dividend_erp": 8.03
+      },
+      {
+        "month": "2023-08",
+        "csi300_erp": 3.69,
+        "dividend_erp": 8.23
+      },
+      {
+        "month": "2023-09",
+        "csi300_erp": 3.56,
+        "dividend_erp": 8.12
+      },
+      {
+        "month": "2023-10",
+        "csi300_erp": 3.73,
+        "dividend_erp": 8.58
+      },
+      {
+        "month": "2023-11",
+        "csi300_erp": 3.74,
+        "dividend_erp": 8.44
+      },
+      {
+        "month": "2023-12",
+        "csi300_erp": 3.93,
+        "dividend_erp": 8.89
+      },
+      {
+        "month": "2024-01",
+        "csi300_erp": 3.98,
+        "dividend_erp": 8.85
+      },
+      {
+        "month": "2024-02",
+        "csi300_erp": 4.09,
+        "dividend_erp": 9.47
+      },
+      {
+        "month": "2024-03",
+        "csi300_erp": 4.33,
+        "dividend_erp": 9.7
+      },
+      {
+        "month": "2024-04",
+        "csi300_erp": 4.28,
+        "dividend_erp": 10.05
+      },
+      {
+        "month": "2024-05",
+        "csi300_erp": 4.31,
+        "dividend_erp": 10.18
+      },
+      {
+        "month": "2024-06",
+        "csi300_erp": 4.55,
+        "dividend_erp": 10.18
+      },
+      {
+        "month": "2024-07",
+        "csi300_erp": 4.95,
+        "dividend_erp": 10.59
+      },
+      {
+        "month": "2024-08",
+        "csi300_erp": 5.25,
+        "dividend_erp": 10.93
+      },
+      {
+        "month": "2024-09",
+        "csi300_erp": 5.28,
+        "dividend_erp": 11.4
+      },
+      {
+        "month": "2024-10",
+        "csi300_erp": 5.31,
+        "dividend_erp": 11.27
+      },
+      {
+        "month": "2024-11",
+        "csi300_erp": 5.62,
+        "dividend_erp": 11.44
+      },
+      {
+        "month": "2024-12",
+        "csi300_erp": 5.42,
+        "dividend_erp": 11.56
+      },
+      {
+        "month": "2025-01",
+        "csi300_erp": 5.54,
+        "dividend_erp": 11.65
+      },
+      {
+        "month": "2025-02",
+        "csi300_erp": 5.74,
+        "dividend_erp": 11.27
+      },
+      {
+        "month": "2025-03",
+        "csi300_erp": 5.68,
+        "dividend_erp": 11.49
+      },
+      {
+        "month": "2025-04",
+        "csi300_erp": 5.37,
+        "dividend_erp": 11.12
+      },
+      {
+        "month": "2025-05",
+        "csi300_erp": 5.54,
+        "dividend_erp": 10.77
+      },
+      {
+        "month": "2025-06",
+        "csi300_erp": 5.44,
+        "dividend_erp": 10.46
+      },
+      {
+        "month": "2025-07",
+        "csi300_erp": 5.4,
+        "dividend_erp": 10.41
+      },
+      {
+        "month": "2025-08",
+        "csi300_erp": 5.26,
+        "dividend_erp": 10.33
+      },
+      {
+        "month": "2025-09",
+        "csi300_erp": 5.05,
+        "dividend_erp": 9.61
+      },
+      {
+        "month": "2025-10",
+        "csi300_erp": 5.03,
+        "dividend_erp": 9.8
+      },
+      {
+        "month": "2025-11",
+        "csi300_erp": 4.64,
+        "dividend_erp": 9.47
+      },
+      {
+        "month": "2025-12",
+        "csi300_erp": 4.65,
+        "dividend_erp": 8.86
+      },
+      {
+        "month": "2026-01",
+        "csi300_erp": 4.89,
+        "dividend_erp": 9.51
+      },
+      {
+        "month": "2026-02",
+        "csi300_erp": 4.74,
+        "dividend_erp": 9.41
+      },
+      {
+        "month": "2026-03",
+        "csi300_erp": 4.67,
+        "dividend_erp": 9.1
+      },
+      {
+        "month": "2026-04",
+        "csi300_erp": 4.96,
+        "dividend_erp": 9.25
+      },
+      {
+        "month": "2026-05",
+        "csi300_erp": 4.87,
+        "dividend_erp": 9.23
+      },
+      {
+        "month": "2026-06",
+        "csi300_erp": 5.04,
+        "dividend_erp": 9.59
+      },
+      {
+        "month": "2026-07",
+        "csi300_erp": 5.3,
+        "dividend_erp": 10.26
+      },
+      {
+        "month": "2026-08",
+        "csi300_erp": 5.22,
+        "dividend_erp": 9.9
+      },
+      {
+        "month": "2026-09",
+        "csi300_erp": 5.46,
+        "dividend_erp": 10.12
+      },
+      {
+        "month": "2026-10",
+        "csi300_erp": 5.4,
+        "dividend_erp": 10.6
+      },
+      {
+        "month": "2026-11",
+        "csi300_erp": 5.97,
+        "dividend_erp": 11.23
+      },
+      {
+        "month": "2026-12",
+        "csi300_erp": 5.51,
+        "dividend_erp": 8.92
+      }
+    ]
+  },
+  "etf_flows": {
+    "total_inflow_5d": 109.7,
+    "total_inflow_20d": 445.5,
+    "items": [
+      {
+        "code": "510300",
+        "name": "华泰柏瑞沪深300ETF",
+        "index_name": "沪深300",
+        "net_inflow_5d": 48.6,
+        "net_inflow_20d": 162.4,
+        "aum_est": 3860.0,
+        "daily_change_pct": -0.15
+      },
+      {
+        "code": "510500",
+        "name": "南方中证500ETF",
+        "index_name": "中证500",
+        "net_inflow_5d": 16.2,
+        "net_inflow_20d": 54.8,
+        "aum_est": 1085.0,
+        "daily_change_pct": 0.5
+      },
+      {
+        "code": "588000",
+        "name": "华夏科创50ETF",
+        "index_name": "科创50",
+        "net_inflow_5d": -12.4,
+        "net_inflow_20d": 31.5,
+        "aum_est": 920.0,
+        "daily_change_pct": -0.23
+      },
+      {
+        "code": "510880",
+        "name": "华泰柏瑞红利ETF",
+        "index_name": "上证红利",
+        "net_inflow_5d": 22.8,
+        "net_inflow_20d": 78.2,
+        "aum_est": 245.0,
+        "daily_change_pct": -0.59
+      },
+      {
+        "code": "512050",
+        "name": "中证A500ETF",
+        "index_name": "中证A500",
+        "net_inflow_5d": 34.5,
+        "net_inflow_20d": 118.6,
+        "aum_est": 360.0,
+        "daily_change_pct": -0.1
+      }
+    ]
+  },
+  "direct_financing": {
+    "ytd_ipo_count": 103,
+    "ytd_ipo_amount": 885.1,
+    "ytd_refinancing_amount": 2223.3,
+    "ytd_buyback_cancel": 1877.5,
+    "ytd_insider_net": -497.7,
+    "broker_pb": 1.48,
+    "broker_pb_percentile_5y": 54.2,
+    "monthly_12m": [
+      {
+        "month": "2026-01",
+        "ipo_count": 8,
+        "ipo_amount": 77.9,
+        "refinancing_amount": 283.8,
+        "buyback_cancel_amount": 197.3,
+        "insider_net_amount": -29.8
+      },
+      {
+        "month": "2026-02",
+        "ipo_count": 11,
+        "ipo_amount": 75.5,
+        "refinancing_amount": 220.3,
+        "buyback_cancel_amount": 189.3,
+        "insider_net_amount": -37.7
+      },
+      {
+        "month": "2026-03",
+        "ipo_count": 11,
+        "ipo_amount": 101.3,
+        "refinancing_amount": 218.6,
+        "buyback_cancel_amount": 202.1,
+        "insider_net_amount": -14.8
+      },
+      {
+        "month": "2026-04",
+        "ipo_count": 12,
+        "ipo_amount": 94.7,
+        "refinancing_amount": 230.0,
+        "buyback_cancel_amount": 190.0,
+        "insider_net_amount": -21.3
+      },
+      {
+        "month": "2026-05",
+        "ipo_count": 13,
+        "ipo_amount": 117.1,
+        "refinancing_amount": 178.4,
+        "buyback_cancel_amount": 174.7,
+        "insider_net_amount": -13.0
+      },
+      {
+        "month": "2026-06",
+        "ipo_count": 11,
+        "ipo_amount": 93.8,
+        "refinancing_amount": 156.2,
+        "buyback_cancel_amount": 187.0,
+        "insider_net_amount": -36.6
+      },
+      {
+        "month": "2026-07",
+        "ipo_count": 10,
+        "ipo_amount": 93.1,
+        "refinancing_amount": 124.2,
+        "buyback_cancel_amount": 155.3,
+        "insider_net_amount": -57.4
+      },
+      {
+        "month": "2026-08",
+        "ipo_count": 7,
+        "ipo_amount": 65.2,
+        "refinancing_amount": 109.9,
+        "buyback_cancel_amount": 144.1,
+        "insider_net_amount": -75.8
+      },
+      {
+        "month": "2026-09",
+        "ipo_count": 7,
+        "ipo_amount": 50.3,
+        "refinancing_amount": 148.2,
+        "buyback_cancel_amount": 141.5,
+        "insider_net_amount": -78.5
+      },
+      {
+        "month": "2026-10",
+        "ipo_count": 4,
+        "ipo_amount": 36.6,
+        "refinancing_amount": 123.5,
+        "buyback_cancel_amount": 98.3,
+        "insider_net_amount": -65.0
+      },
+      {
+        "month": "2026-11",
+        "ipo_count": 3,
+        "ipo_amount": 23.2,
+        "refinancing_amount": 201.4,
+        "buyback_cancel_amount": 102.9,
+        "insider_net_amount": -44.8
+      },
+      {
+        "month": "2026-12",
+        "ipo_count": 6,
+        "ipo_amount": 56.4,
+        "refinancing_amount": 228.8,
+        "buyback_cancel_amount": 95.0,
+        "insider_net_amount": -23.0
+      }
+    ],
+    "broker_highlights": [
+      {
+        "date": "2026-12",
+        "title": "头部券商并购整合进入整合兑现期",
+        "tag": "并购重组",
+        "summary": "「国泰海通」等航母级券商协同效应显现，行业 CR10 净资本集中度继续抬升。"
+      },
+      {
+        "date": "2026-11",
+        "title": "证券公司互换便利（SFISF）与自营高股息配置扩容",
+        "tag": "政策工具",
+        "summary": "头部券商借助央行互换便利增配红利与沪深 300 成分股，OCI 账户占比提升。"
+      },
+      {
+        "date": "2026-10",
+        "title": "公募费改三阶段落地，财富管理向买方投顾转型",
+        "tag": "业务转型",
+        "summary": "ETF 托管与做市业务成为头部券商机构服务新增长极，弥补传统佣金率下行。"
+      },
+      {
+        "date": "2026-09",
+        "title": "主板与科创板并购重组审核提速，投行业务结构切换",
+        "tag": "直接融资",
+        "summary": "IPO 保持节奏把控，产业并购重组财务顾问与债券承销支撑投行收入韧性。"
+      }
+    ]
+  }
+}

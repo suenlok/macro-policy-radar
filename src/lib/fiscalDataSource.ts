@@ -2,7 +2,7 @@ import type { FiscalLoadOrigin, FiscalSnapshot } from '../types/fiscal';
 import { DEFAULT_FISCAL_DATA_URL } from './storage';
 
 const CACHE_KEY = 'radar.fiscal.snapshot.v1';
-const BUNDLED_URL = './data/fiscal_latest.json';
+const BUNDLED_URL = './data/fiscal.json';
 
 export interface FiscalLoadResult {
   data: FiscalSnapshot;

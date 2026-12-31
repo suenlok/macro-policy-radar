@@ -1,17 +1,17 @@
 {
  "meta": {
-  "updated_at": "2026-12-30T21:06:55+08:00",
-  "trading_date": "2026-12-30",
+  "updated_at": "2026-12-31T09:57:08+08:00",
+  "trading_date": "2026-12-31",
   "data_source_status": "live",
   "schema_version": "1.2.0",
   "generator": "fetch_pboc_liquidity.py",
-  "run_slot": "17:15 收盘",
+  "run_slot": "09:35 校验",
   "sources": [
    {
     "key": "omo",
     "name": "人民银行 公开市场业务交易公告",
     "status": "live",
-    "note": "本次新解析 0 篇公告"
+    "note": "本次新解析 1 篇公告"
    },
    {
     "key": "dr",
@@ -45,84 +45,70 @@
    }
   ],
   "notes": [
-   "MLF / 买断式逆回购到期暂按估算台账（items.source = seed）展示，可在 data/manual_ops.json 补录官方数据以替换。"
+   "MLF / 买断式逆回购到期暂按估算台账（items.source = seed）展示，可在 data/manual_ops.json 补录官方数据以替换。",
+   "以下字段部分日期使用代理值：r007、shibor_1w、shibor_3m、shibor_on"
   ]
  },
  "daily_omo": {
   "injection_7d": 0.0,
   "injection_14d": 0.0,
   "rate_7d": 1.4,
-  "maturity_today": 1030.0,
-  "net_injection": 1085.0,
+  "maturity_today": 2115.0,
+  "net_injection": 7820.0,
   "mlf_and_other": "本月 MLF 投放 3500 亿 / 到期 6200 亿，净 -2700 亿（估算）；本月买断式逆回购累计 16500 亿（估算）",
-  "injection_on": 2115.0,
+  "injection_on": 9935.0,
   "rate_on": 1.25,
-  "total_injection": 2115.0,
+  "total_injection": 9935.0,
   "operations": [
    {
     "tool": "reverse_repo",
     "term": "隔夜",
     "term_days": 1,
-    "amount": 2115.0,
+    "amount": 9935.0,
     "rate": 1.25,
-    "op_date": "2026-12-30",
-    "maturity_date": "2026-12-31"
+    "op_date": "2026-12-31",
+    "maturity_date": "2027-01-04"
    }
   ]
  },
  "money_market": {
-  "dr007": 1.3838,
-  "r007": 1.4304,
-  "dr007_minus_omo_bp": -1.6,
-  "r007_minus_dr007_bp": 4.7,
-  "shibor_on": 1.253,
-  "shibor_1w": 1.3776,
-  "shibor_3m": 1.3799,
-  "gc001_close": 1.58,
+  "dr007": 1.45,
+  "r007": 1.5,
+  "dr007_minus_omo_bp": 5.0,
+  "r007_minus_dr007_bp": 5.0,
+  "shibor_on": 1.3384,
+  "shibor_1w": 1.45,
+  "shibor_3m": 1.4,
+  "gc001_close": 1.495,
   "cgb_10y": 1.5589,
   "cgb_30y": 1.92,
-  "tightness_percentile": 85.8,
-  "dr001": 1.2442,
-  "dr001_minus_on_bp": -0.6,
+  "tightness_percentile": 99.2,
+  "dr001": 1.3384,
+  "dr001_minus_on_bp": 8.8,
   "regime_label": "跨年趋紧",
   "regime_level": "neutral_tight"
  },
  "maturity_wall_30d": [
   {
-   "date": "2026-12-31",
-   "weekday": "周四",
-   "reverse_repo_due": 2115.0,
+   "date": "2027-01-04",
+   "weekday": "周一",
+   "reverse_repo_due": 9935.0,
    "mlf_due": 0.0,
    "outright_due": 0.0,
-   "total_due": 2115.0,
-   "is_tax_period_or_month_end": true,
-   "tags": [
-    "年末",
-    "节前"
-   ],
+   "total_due": 9935.0,
+   "is_tax_period_or_month_end": false,
+   "tags": [],
    "is_trading_day": true,
    "items": [
     {
      "tool": "reverse_repo",
      "term": "隔夜",
-     "amount": 2115.0,
+     "amount": 9935.0,
      "rate": 1.25,
-     "op_date": "2026-12-30",
+     "op_date": "2026-12-31",
      "source": "pboc"
     }
    ]
-  },
-  {
-   "date": "2027-01-04",
-   "weekday": "周一",
-   "reverse_repo_due": 0.0,
-   "mlf_due": 0.0,
-   "outright_due": 0.0,
-   "total_due": 0.0,
-   "is_tax_period_or_month_end": false,
-   "tags": [],
-   "is_trading_day": true,
-   "items": []
   },
   {
    "date": "2027-01-05",
@@ -399,23 +385,6 @@
  ],
  "history_60d": [
   {
-   "date": "2026-10-08",
-   "dr001": 1.3691,
-   "dr007": 1.3822,
-   "r007": 1.41,
-   "omo_rate_7d": 1.4,
-   "dr007_minus_omo_bp": -1.8,
-   "r007_minus_dr007_bp": 2.8,
-   "injection": 6060.0,
-   "maturity": 11145.0,
-   "net_injection": -5085.0,
-   "shibor_on": 1.3756,
-   "gc001": 1.27,
-   "cgb_10y": 1.6899,
-   "cgb_30y": 2.106,
-   "tightness_percentile": 50.0
-  },
-  {
    "date": "2026-10-09",
    "dr001": 1.3067,
    "dr007": 1.3295,
@@ -430,7 +399,7 @@
    "gc001": 1.295,
    "cgb_10y": 1.6864,
    "cgb_30y": 2.0915,
-   "tightness_percentile": 25.0
+   "tightness_percentile": 50.0
   },
   {
    "date": "2026-10-12",
@@ -447,7 +416,7 @@
    "gc001": 1.465,
    "cgb_10y": 1.6722,
    "cgb_30y": 2.067,
-   "tightness_percentile": 50.0
+   "tightness_percentile": 75.0
   },
   {
    "date": "2026-10-13",
@@ -464,7 +433,7 @@
    "gc001": 1.4,
    "cgb_10y": 1.6654,
    "cgb_30y": 2.069,
-   "tightness_percentile": 62.5
+   "tightness_percentile": 83.3
   },
   {
    "date": "2026-10-14",
@@ -481,7 +450,7 @@
    "gc001": 1.395,
    "cgb_10y": 1.6516,
    "cgb_30y": 2.06,
-   "tightness_percentile": 70.0
+   "tightness_percentile": 87.5
   },
   {
    "date": "2026-10-15",
@@ -498,7 +467,7 @@
    "gc001": 1.37,
    "cgb_10y": 1.6601,
    "cgb_30y": 2.07,
-   "tightness_percentile": 25.0
+   "tightness_percentile": 30.0
   },
   {
    "date": "2026-10-16",
@@ -515,7 +484,7 @@
    "gc001": 0.97,
    "cgb_10y": 1.648,
    "cgb_30y": 2.06,
-   "tightness_percentile": 7.1
+   "tightness_percentile": 8.3
   },
   {
    "date": "2026-10-19",
@@ -532,7 +501,7 @@
    "gc001": 0.99,
    "cgb_10y": 1.6497,
    "cgb_30y": 2.061,
-   "tightness_percentile": 6.2
+   "tightness_percentile": 7.1
   },
   {
    "date": "2026-10-20",
@@ -549,7 +518,7 @@
    "gc001": 1.38,
    "cgb_10y": 1.6354,
    "cgb_30y": 2.051,
-   "tightness_percentile": 5.6
+   "tightness_percentile": 6.2
   },
   {
    "date": "2026-10-21",
@@ -566,7 +535,7 @@
    "gc001": 1.385,
    "cgb_10y": 1.6412,
    "cgb_30y": 2.063,
-   "tightness_percentile": 25.0
+   "tightness_percentile": 27.8
   },
   {
    "date": "2026-10-22",
@@ -583,7 +552,7 @@
    "gc001": 0.89,
    "cgb_10y": 1.6414,
    "cgb_30y": 2.064,
-   "tightness_percentile": 4.5
+   "tightness_percentile": 5.0
   },
   {
    "date": "2026-10-23",
@@ -600,7 +569,7 @@
    "gc001": 1.015,
    "cgb_10y": 1.64,
    "cgb_30y": 2.0675,
-   "tightness_percentile": 29.2
+   "tightness_percentile": 31.8
   },
   {
    "date": "2026-10-26",
@@ -617,7 +586,7 @@
    "gc001": 1.015,
    "cgb_10y": 1.6376,
    "cgb_30y": 2.0622,
-   "tightness_percentile": 88.5
+   "tightness_percentile": 95.8
   },
   {
    "date": "2026-10-27",
@@ -634,7 +603,7 @@
    "gc001": 1.09,
    "cgb_10y": 1.6258,
    "cgb_30y": 2.0406,
-   "tightness_percentile": 82.1
+   "tightness_percentile": 88.5
   },
   {
    "date": "2026-10-28",
@@ -651,7 +620,7 @@
    "gc001": 1.495,
    "cgb_10y": 1.6345,
    "cgb_30y": 2.0489,
-   "tightness_percentile": 56.7
+   "tightness_percentile": 60.7
   },
   {
    "date": "2026-10-29",
@@ -668,7 +637,7 @@
    "gc001": 1.47,
    "cgb_10y": 1.6233,
    "cgb_30y": 2.0467,
-   "tightness_percentile": 59.4
+   "tightness_percentile": 63.3
   },
   {
    "date": "2026-10-30",
@@ -685,7 +654,7 @@
    "gc001": 1.105,
    "cgb_10y": 1.65,
    "cgb_30y": 2.0826,
-   "tightness_percentile": 97.1
+   "tightness_percentile": 96.9
   },
   {
    "date": "2026-11-02",
@@ -702,7 +671,7 @@
    "gc001": 1.12,
    "cgb_10y": 1.6343,
    "cgb_30y": 2.066,
-   "tightness_percentile": 80.6
+   "tightness_percentile": 85.3
   },
   {
    "date": "2026-11-03",
@@ -719,7 +688,7 @@
    "gc001": 1.095,
    "cgb_10y": 1.621,
    "cgb_30y": 2.0508,
-   "tightness_percentile": 65.8
+   "tightness_percentile": 69.4
   },
   {
    "date": "2026-11-04",
@@ -736,7 +705,7 @@
    "gc001": 1.455,
    "cgb_10y": 1.6077,
    "cgb_30y": 2.0415,
-   "tightness_percentile": 22.5
+   "tightness_percentile": 23.7
   },
   {
    "date": "2026-11-05",
@@ -753,7 +722,7 @@
    "gc001": 1.385,
    "cgb_10y": 1.6038,
    "cgb_30y": 2.0425,
-   "tightness_percentile": 4.8
+   "tightness_percentile": 5.0
   },
   {
    "date": "2026-11-06",
@@ -770,7 +739,7 @@
    "gc001": 1.185,
    "cgb_10y": 1.5868,
    "cgb_30y": 2.0275,
-   "tightness_percentile": 65.9
+   "tightness_percentile": 69.0
   },
   {
    "date": "2026-11-09",
@@ -787,7 +756,7 @@
    "gc001": 1.17,
    "cgb_10y": 1.5874,
    "cgb_30y": 2.028,
-   "tightness_percentile": 80.4
+   "tightness_percentile": 84.1
   },
   {
    "date": "2026-11-10",
@@ -804,7 +773,7 @@
    "gc001": 1.165,
    "cgb_10y": 1.5965,
    "cgb_30y": 2.0363,
-   "tightness_percentile": 72.9
+   "tightness_percentile": 76.1
   },
   {
    "date": "2026-11-11",
@@ -821,7 +790,7 @@
    "gc001": 1.51,
    "cgb_10y": 1.6039,
    "cgb_30y": 2.052,
-   "tightness_percentile": 98.0
+   "tightness_percentile": 97.9
   },
   {
    "date": "2026-11-12",
@@ -838,7 +807,7 @@
    "gc001": 1.455,
    "cgb_10y": 1.6032,
    "cgb_30y": 2.054,
-   "tightness_percentile": 98.1
+   "tightness_percentile": 98.0
   },
   {
    "date": "2026-11-13",
@@ -855,7 +824,7 @@
    "gc001": 1.265,
    "cgb_10y": 1.6123,
    "cgb_30y": 2.0595,
-   "tightness_percentile": 79.6
+   "tightness_percentile": 82.7
   },
   {
    "date": "2026-11-16",
@@ -872,7 +841,7 @@
    "gc001": 1.245,
    "cgb_10y": 1.6285,
    "cgb_30y": 2.082,
-   "tightness_percentile": 96.4
+   "tightness_percentile": 96.3
   },
   {
    "date": "2026-11-17",
@@ -889,7 +858,7 @@
    "gc001": 1.175,
    "cgb_10y": 1.6055,
    "cgb_30y": 2.057,
-   "tightness_percentile": 98.3
+   "tightness_percentile": 98.2
   },
   {
    "date": "2026-11-18",
@@ -906,7 +875,7 @@
    "gc001": 1.16,
    "cgb_10y": 1.5892,
    "cgb_30y": 2.0538,
-   "tightness_percentile": 81.7
+   "tightness_percentile": 81.0
   },
   {
    "date": "2026-11-19",
@@ -923,7 +892,7 @@
    "gc001": 1.145,
    "cgb_10y": 1.5755,
    "cgb_30y": 2.04,
-   "tightness_percentile": 66.1
+   "tightness_percentile": 68.3
   },
   {
    "date": "2026-11-20",
@@ -940,7 +909,7 @@
    "gc001": 1.395,
    "cgb_10y": 1.5803,
    "cgb_30y": 2.0415,
-   "tightness_percentile": 70.3
+   "tightness_percentile": 72.6
   },
   {
    "date": "2026-11-23",
@@ -957,7 +926,7 @@
    "gc001": 1.35,
    "cgb_10y": 1.5861,
    "cgb_30y": 2.0499,
-   "tightness_percentile": 71.2
+   "tightness_percentile": 73.4
   },
   {
    "date": "2026-11-24",
@@ -974,7 +943,7 @@
    "gc001": 1.31,
    "cgb_10y": 1.5853,
    "cgb_30y": 2.045,
-   "tightness_percentile": 95.6
+   "tightness_percentile": 95.5
   },
   {
    "date": "2026-11-25",
@@ -991,7 +960,7 @@
    "gc001": 1.45,
    "cgb_10y": 1.5914,
    "cgb_30y": 2.061,
-   "tightness_percentile": 72.9
+   "tightness_percentile": 75.0
   },
   {
    "date": "2026-11-26",
@@ -1008,7 +977,7 @@
    "gc001": 1.385,
    "cgb_10y": 1.5912,
    "cgb_30y": 2.0662,
-   "tightness_percentile": 65.3
+   "tightness_percentile": 67.1
   },
   {
    "date": "2026-11-27",
@@ -1025,7 +994,7 @@
    "gc001": 1.47,
    "cgb_10y": 1.5972,
    "cgb_30y": 2.0732,
-   "tightness_percentile": 77.0
+   "tightness_percentile": 79.2
   },
   {
    "date": "2026-11-30",
@@ -1042,7 +1011,7 @@
    "gc001": 1.285,
    "cgb_10y": 1.584,
    "cgb_30y": 2.0706,
-   "tightness_percentile": 98.7
+   "tightness_percentile": 98.6
   },
   {
    "date": "2026-12-01",
@@ -1059,7 +1028,7 @@
    "gc001": 1.045,
    "cgb_10y": 1.5626,
    "cgb_30y": 2.0471,
-   "tightness_percentile": 75.6
+   "tightness_percentile": 77.6
   },
   {
    "date": "2026-12-02",
@@ -1076,7 +1045,7 @@
    "gc001": 1.31,
    "cgb_10y": 1.5509,
    "cgb_30y": 2.0383,
-   "tightness_percentile": 1.2
+   "tightness_percentile": 1.3
   },
   {
    "date": "2026-12-03",
@@ -1127,7 +1096,7 @@
    "gc001": 1.015,
    "cgb_10y": 1.5484,
    "cgb_30y": 2.0185,
-   "tightness_percentile": 3.5
+   "tightness_percentile": 3.6
   },
   {
    "date": "2026-12-08",
@@ -1144,7 +1113,7 @@
    "gc001": 0.95,
    "cgb_10y": 1.5461,
    "cgb_30y": 2.0214,
-   "tightness_percentile": 1.1
+   "tightness_percentile": 1.2
   },
   {
    "date": "2026-12-09",
@@ -1178,7 +1147,7 @@
    "gc001": 1.305,
    "cgb_10y": 1.5245,
    "cgb_30y": 1.9953,
-   "tightness_percentile": 7.6
+   "tightness_percentile": 7.8
   },
   {
    "date": "2026-12-11",
@@ -1195,7 +1164,7 @@
    "gc001": 1.075,
    "cgb_10y": 1.5173,
    "cgb_30y": 1.9763,
-   "tightness_percentile": 3.2
+   "tightness_percentile": 3.3
   },
   {
    "date": "2026-12-14",
@@ -1212,7 +1181,7 @@
    "gc001": 1.03,
    "cgb_10y": 1.5077,
    "cgb_30y": 1.9538,
-   "tightness_percentile": 15.6
+   "tightness_percentile": 16.0
   },
   {
    "date": "2026-12-15",
@@ -1229,7 +1198,7 @@
    "gc001": 0.965,
    "cgb_10y": 1.501,
    "cgb_30y": 1.938,
-   "tightness_percentile": 9.2
+   "tightness_percentile": 9.4
   },
   {
    "date": "2026-12-16",
@@ -1246,7 +1215,7 @@
    "gc001": 1.04,
    "cgb_10y": 1.5018,
    "cgb_30y": 1.9643,
-   "tightness_percentile": 13.0
+   "tightness_percentile": 13.3
   },
   {
    "date": "2026-12-17",
@@ -1263,7 +1232,7 @@
    "gc001": 1.18,
    "cgb_10y": 1.4908,
    "cgb_30y": 1.95,
-   "tightness_percentile": 20.6
+   "tightness_percentile": 21.0
   },
   {
    "date": "2026-12-18",
@@ -1280,7 +1249,7 @@
    "gc001": 1.425,
    "cgb_10y": 1.5054,
    "cgb_30y": 1.9665,
-   "tightness_percentile": 39.4
+   "tightness_percentile": 40.2
   },
   {
    "date": "2026-12-21",
@@ -1297,7 +1266,7 @@
    "gc001": 1.325,
    "cgb_10y": 1.515,
    "cgb_30y": 1.9701,
-   "tightness_percentile": 44.3
+   "tightness_percentile": 45.2
   },
   {
    "date": "2026-12-22",
@@ -1314,7 +1283,7 @@
    "gc001": 1.13,
    "cgb_10y": 1.5207,
    "cgb_30y": 1.9475,
-   "tightness_percentile": 17.6
+   "tightness_percentile": 17.9
   },
   {
    "date": "2026-12-23",
@@ -1365,7 +1334,7 @@
    "gc001": 1.3,
    "cgb_10y": 1.5497,
    "cgb_30y": 1.9613,
-   "tightness_percentile": 25.4
+   "tightness_percentile": 25.9
   },
   {
    "date": "2026-12-28",
@@ -1382,7 +1351,7 @@
    "gc001": 1.31,
    "cgb_10y": 1.5456,
    "cgb_30y": 1.9337,
-   "tightness_percentile": 45.7
+   "tightness_percentile": 46.5
   },
   {
    "date": "2026-12-29",
@@ -1399,7 +1368,7 @@
    "gc001": 1.59,
    "cgb_10y": 1.5313,
    "cgb_30y": 1.91,
-   "tightness_percentile": 65.3
+   "tightness_percentile": 66.4
   },
   {
    "date": "2026-12-30",
@@ -1416,7 +1385,24 @@
    "gc001": 1.58,
    "cgb_10y": 1.5589,
    "cgb_30y": 1.92,
-   "tightness_percentile": 85.8
+   "tightness_percentile": 85.6
+  },
+  {
+   "date": "2026-12-31",
+   "dr001": 1.3384,
+   "dr007": 1.45,
+   "r007": 1.5,
+   "omo_rate_7d": 1.4,
+   "dr007_minus_omo_bp": 5.0,
+   "r007_minus_dr007_bp": 5.0,
+   "injection": 9935.0,
+   "maturity": 2115.0,
+   "net_injection": 7820.0,
+   "shibor_on": 1.3384,
+   "gc001": 1.495,
+   "cgb_10y": 1.5589,
+   "cgb_30y": 1.92,
+   "tightness_percentile": 99.2
   }
  ]
 }
