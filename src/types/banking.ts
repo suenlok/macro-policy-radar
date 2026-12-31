@@ -50,6 +50,7 @@ export interface ListedBankValuation {
   a_price: number;
   a_change_pct: number;
   h_price_hkd: number | null;
+  h_price_cny?: number | null;
   pb: number;
   dividend_yield: number;
   ah_premium: number | null;
@@ -89,6 +90,8 @@ export interface BankingSnapshot {
     ncd_minus_mlf_bp: number;
     lpr_1y: number;
     lpr_5y: number;
+    hkd_cny_rate?: number;
+    hkd_cny_source?: string;
     ncd_history_60d: NcdPoint[];
     listed_banks: ListedBankValuation[];
     reform_events: BankReformEvent[];

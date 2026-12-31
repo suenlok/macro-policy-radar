@@ -228,13 +228,16 @@ export function BankingTab({ data }: { data: BankingSnapshot }) {
             <EChart option={ncdOpt} height={220} themeKey={`${themeKey}-ncd`} ariaLabel="1年期AAA同业存单走势图" />
           </section>
 
-          <SectionTitle title="代表性上市银行 A/H 估值与股息" sub="左右滑动查看完整列 · 溢价按港币 0.925 折算" />
+          <SectionTitle
+            title="代表性上市银行 A/H 估值与股息"
+            sub={`左右滑动查看完整列 · 实时 HKD/CNY ${fv.hkd_cny_rate ? fv.hkd_cny_rate.toFixed(4) : '0.8500'}${fv.hkd_cny_source ? `（${fv.hkd_cny_source}）` : ''}`}
+          />
           <section className="card overflow-hidden">
             <div className="overflow-x-auto scroll-area">
               <table className="num w-full min-w-[440px] border-separate border-spacing-0 text-[11.5px]">
                 <thead>
                   <tr className="text-2xs text-ink-3">
-                    {['银行', 'A股价', 'PB', '股息率', 'H股(HK$)', 'AH溢价'].map((h, i) => (
+                    {['银行', 'A股价', 'PB', '股息率', 'H股(HK$/¥)', 'AH溢价'].map((h, i) => (
                       <th
                         key={h}
                         className={`sticky top-0 whitespace-nowrap border-b hairline bg-surface px-2.5 py-2 font-medium ${i === 0 ? 'left-0 z-20 text-left' : 'text-right'}`}
@@ -247,6 +250,9 @@ export function BankingTab({ data }: { data: BankingSnapshot }) {
                 <tbody>
                   {fv.listed_banks.map((b, ri) => {
                     const sep = ri < fv.listed_banks.length - 1 ? 'border-b hairline' : '';
+                    const hCny =
+                      b.h_price_cny ??
+                      (b.h_price_hkd && fv.hkd_cny_rate ? Number((b.h_price_hkd * fv.hkd_cny_rate).toFixed(2)) : null);
                     return (
                       <tr key={b.code}>
                         <td className={`sticky left-0 z-[1] whitespace-nowrap bg-surface px-2.5 py-2 font-semibold ${sep}`}>
@@ -256,8 +262,17 @@ export function BankingTab({ data }: { data: BankingSnapshot }) {
                         <td className={`px-2.5 py-2 text-right ${sep}`}>{b.a_price.toFixed(2)}</td>
                         <td className={`px-2.5 py-2 text-right ${sep}`}>{b.pb.toFixed(2)}</td>
                         <td className={`px-2.5 py-2 text-right font-semibold text-down ${sep}`}>{b.dividend_yield.toFixed(2)}%</td>
-                        <td className={`px-2.5 py-2 text-right text-ink-2 ${sep}`}>{b.h_price_hkd ? b.h_price_hkd.toFixed(2) : '—'}</td>
-                        <td className={`px-2.5 py-2 text-right font-semibold ${b.ah_premium && b.ah_premium >= 38 ? 'text-warn' : ''} ${sep}`}>
+                        <td className={`px-2.5 py-2 text-right text-ink-2 ${sep}`}>
+                          {b.h_price_hkd ? (
+                            <div className="leading-tight">
+                              <div>{b.h_price_hkd.toFixed(2)}</div>
+                              {hCny !== null && <div className="text-[9.5px] text-ink-3">≈¥{hCny.toFixed(2)}</div>}
+                            </div>
+                          ) : (
+                            '—'
+                          )}
+                        </td>
+                        <td className={`px-2.5 py-2 text-right font-semibold ${b.ah_premium !== null && b.ah_premium >= 38 ? 'text-warn' : ''} ${sep}`}>
                           {b.ah_premium !== null ? `${b.ah_premium >= 0 ? '+' : ''}${b.ah_premium.toFixed(1)}%` : '—'}
                         </td>
                       </tr>

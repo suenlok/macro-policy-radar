@@ -114,7 +114,11 @@ export const MacroPoster = forwardRef<
               <Cell k="整体息差" v={`${bnk.regulatory_quarterly.overall.nim.toFixed(2)}%`} sub={`不良 ${bnk.regulatory_quarterly.overall.npl.toFixed(2)}%`} />
               <Cell k="M1−M2" v={`${bnk.credit_transmission.m1_minus_m2 >= 0 ? '+' : ''}${bnk.credit_transmission.m1_minus_m2.toFixed(1)}pt`} sub={`票据 ${bnk.credit_transmission.bill_share_pct.toFixed(0)}%`} />
               <Cell k="1Y NCD" v={`${bnk.funding_and_valuations.ncd_1y_aaa.toFixed(2)}%`} sub={`${fmt.bp(bnk.funding_and_valuations.ncd_minus_mlf_bp)}BP`} />
-              <Cell k="工行股息" v={icbc ? `${icbc.dividend_yield.toFixed(2)}%` : '—'} sub={icbc?.ah_premium ? `AH +${icbc.ah_premium.toFixed(0)}%` : undefined} />
+              <Cell
+                k="工行股息"
+                v={icbc ? `${icbc.dividend_yield.toFixed(2)}%` : '—'}
+                sub={icbc?.ah_premium !== null && icbc?.ah_premium !== undefined ? `AH ${icbc.ah_premium >= 0 ? '+' : ''}${icbc.ah_premium.toFixed(1)}%` : undefined}
+              />
             </div>
           </section>
         )}

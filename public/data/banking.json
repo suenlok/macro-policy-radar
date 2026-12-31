@@ -23,7 +23,7 @@
         "key": "banks_quote",
         "name": "代表性上市银行 A/H 行情与 PB",
         "status": "live",
-        "note": "腾讯实时行情 · 港币汇率 0.925"
+        "note": "腾讯实时行情 · HKD/CNY=0.8497（CFETS 即期）"
       },
       {
         "key": "nfra_q",
@@ -390,6 +390,8 @@
     "ncd_minus_mlf_bp": -6.0,
     "lpr_1y": 3.0,
     "lpr_5y": 3.5,
+    "hkd_cny_rate": 0.8497,
+    "hkd_cny_source": "CFETS 即期",
     "ncd_history_60d": [
       {
         "date": "2026-10-09",

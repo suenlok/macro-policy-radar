@@ -37,7 +37,7 @@ OVERRIDES_PATH = ROOT / "data" / "banking_overrides.csv"
 BJT = timezone(timedelta(hours=8))
 HTTP_TIMEOUT = float(os.environ.get("RADAR_HTTP_TIMEOUT", "10"))
 MLF_RATE_1Y = float(os.environ.get("BANKING_MLF_RATE", "1.70"))
-HKD_CNY_DEFAULT = float(os.environ.get("HKD_CNY_RATE", "0.925"))
+HKD_CNY_DEFAULT = float(os.environ.get("HKD_CNY_RATE", "0.8500"))
 
 # 季度监管口径基线（2026Q3 参考量级，可用 data/banking_overrides.csv 任意覆盖）
 QUARTERLY_BASELINE: list[dict[str, Any]] = [
@@ -156,8 +156,43 @@ def fetch_tencent_quotes(codes: list[str]) -> dict[str, list[str]]:
     return out
 
 
-def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], bool]:
-    codes: list[str] = []
+def fetch_hkd_cny_rate(live_mode: bool, quotes: Optional[dict[str, list[str]]] = None) -> tuple[float, str, bool]:
+    """实时获取 HKD/CNY 即期汇率：优先 CFETS（akshare fx_spot_quote），次选腾讯外汇 whHKDCNY。"""
+    if not live_mode:
+        return HKD_CNY_DEFAULT, "离线参考", False
+
+    # 1. CFETS 银行间即期外汇报价
+    try:
+        import akshare as ak  # type: ignore
+
+        df = ak.fx_spot_quote()
+        if df is not None and not df.empty:
+            for _, row in df.iterrows():
+                pair = str(row.iloc[0]).strip().upper()
+                if pair == "HKD/CNY":
+                    bid = float(row.iloc[1])
+                    ask = float(row.iloc[2])
+                    mid = (bid + ask) / 2.0
+                    if 0.65 < mid < 1.10:
+                        return round(mid, 4), "CFETS 即期", True
+    except Exception as e:
+        warn(f"CFETS HKD/CNY 抓取失败，尝试腾讯外汇：{e}")
+
+    # 2. 腾讯外汇实时行情 whHKDCNY
+    try:
+        q = quotes if (quotes and "whHKDCNY" in quotes) else fetch_tencent_quotes(["whHKDCNY"])
+        if "whHKDCNY" in q and len(q["whHKDCNY"]) > 3:
+            fx = float(q["whHKDCNY"][3])
+            if 0.65 < fx < 1.10:
+                return round(fx, 4), "腾讯外汇", True
+    except Exception as e:
+        warn(f"腾讯外汇 HKD/CNY 抓取失败：{e}")
+
+    return HKD_CNY_DEFAULT, "参考汇率", False
+
+
+def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], float, str, bool]:
+    codes: list[str] = ["whHKDCNY"]
     for a, h, *_ in BANK_UNIVERSE:
         codes.append(a)
         if h:
@@ -168,9 +203,11 @@ def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], bool]:
     if live_mode:
         try:
             quotes = fetch_tencent_quotes(codes)
-            is_live = len(quotes) >= 4
+            is_live = len(quotes) >= 5
         except Exception as e:
             warn(f"银行 A/H 行情抓取失败：{e}")
+
+    hkd_cny, fx_src, _fx_live = fetch_hkd_cny_rate(live_mode, quotes)
 
     out: list[dict[str, Any]] = []
     for a_code, h_code, name, btype, def_a, def_h, def_pb, def_div in BANK_UNIVERSE:
@@ -202,9 +239,12 @@ def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], bool]:
 
         # 股息率按实时价格相对基准价做反比微调（假设每股分红稳定）
         div_yield = round(def_div * (def_a / a_price), 2) if a_price > 0 else def_div
+        h_price_cny: Optional[float] = None
         ah_prem: Optional[float] = None
         if h_price and h_price > 0:
-            ah_prem = round((a_price / (h_price * HKD_CNY_DEFAULT) - 1.0) * 100.0, 1)
+            h_cny_raw = h_price * hkd_cny
+            h_price_cny = round(h_cny_raw, 2)
+            ah_prem = round((a_price / h_cny_raw - 1.0) * 100.0, 1)
 
         out.append(
             {
@@ -214,12 +254,13 @@ def build_bank_valuations(live_mode: bool) -> tuple[list[dict[str, Any]], bool]:
                 "a_price": a_price,
                 "a_change_pct": a_chg,
                 "h_price_hkd": h_price,
+                "h_price_cny": h_price_cny,
                 "pb": pb,
                 "dividend_yield": div_yield,
                 "ah_premium": ah_prem,
             }
         )
-    return out, is_live
+    return out, hkd_cny, fx_src, is_live
 
 
 def build_ncd_series(today: datetime, mode: str) -> list[dict[str, Any]]:
@@ -343,7 +384,7 @@ def main() -> int:
         lpr_1y, lpr_5y, lpr_date, lpr_live = fetch_lpr()
         ms_live, ms_ok = fetch_money_supply()
 
-    banks, banks_live = build_bank_valuations(live_mode=(mode != "seed"))
+    banks, hkd_cny, fx_src, banks_live = build_bank_valuations(live_mode=(mode != "seed"))
     ncd_60d = build_ncd_series(today, mode)
     credit_24m = build_credit_series(ms_live, today)
 
@@ -379,7 +420,7 @@ def main() -> int:
             "sources": [
                 {"key": "lpr", "name": "全国银行间同业拆借中心 LPR", "status": "live" if lpr_live else "fallback", "note": f"更新日 {lpr_date}"},
                 {"key": "money_supply", "name": "央行 M1 / M2 货币供应量", "status": "live" if ms_ok else "fallback", "note": f"最新 {latest_credit['month']}" if ms_ok else "离线基线"},
-                {"key": "banks_quote", "name": "代表性上市银行 A/H 行情与 PB", "status": "live" if banks_live else "fallback", "note": "腾讯实时行情 · 港币汇率 0.925" if banks_live else "离线基线"},
+                {"key": "banks_quote", "name": "代表性上市银行 A/H 行情与 PB", "status": "live" if banks_live else "fallback", "note": f"腾讯实时行情 · HKD/CNY={hkd_cny:.4f}（{fx_src}）" if banks_live else f"离线基线 · HKD/CNY={hkd_cny:.4f}"},
                 {"key": "nfra_q", "name": "金融监管总局 季度息差/不良/拨备/资本", "status": "cached" if ov_cnt > 0 else "fallback", "note": f"CSV 校对 {ov_cnt} 类 · 可在 data/banking_overrides.csv 维护"},
             ],
             "notes": [
@@ -411,6 +452,8 @@ def main() -> int:
             "ncd_minus_mlf_bp": latest_ncd["ncd_minus_mlf_bp"],
             "lpr_1y": lpr_1y,
             "lpr_5y": lpr_5y,
+            "hkd_cny_rate": hkd_cny,
+            "hkd_cny_source": fx_src,
             "ncd_history_60d": ncd_60d,
             "listed_banks": banks,
             "reform_events": REFORM_EVENTS_BASELINE,
