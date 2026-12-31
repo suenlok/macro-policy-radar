@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-31T13:14:26+08:00",
+    "updated_at": "2026-12-31T19:30:28+08:00",
     "trading_date": "2026-12-30",
     "data_source_status": "live",
     "schema_version": "1.0.0",
@@ -15,13 +15,13 @@
         "key": "csindex",
         "name": "沪深300 / 中证红利估值与 5 年 ERP 实盘",
         "status": "live",
-        "note": "300 PE=14.14 · 5年历史已实盘 · 10Y=1.5589%"
+        "note": "300 PE=14.2 · 5年历史已实盘 · 10Y=1.5641%"
       },
       {
         "key": "market_quote",
         "name": "沪深日度成交、恒生 AH 溢价与券商 PB",
         "status": "live",
-        "note": "AH=132.54（新浪实盘）· 头部券商 PB=1.1x"
+        "note": "AH=133.06（新浪实盘）· 头部券商 PB=1.1x"
       },
       {
         "key": "etf_ipo",
@@ -37,11 +37,11 @@
   },
   "market_activity": {
     "trading_date": "2026-12-30",
-    "a_share_turnover": 12657.0,
-    "turnover_rate": 1.26,
+    "a_share_turnover": 13094.0,
+    "turnover_rate": 1.68,
     "margin_balance": 21809.2,
-    "margin_buy_ratio": 9.34,
-    "hs_ah_premium": 132.54,
+    "margin_buy_ratio": 9.03,
+    "hs_ah_premium": 133.06,
     "history_60d": [
       {
         "date": "2026-10-08",
@@ -458,324 +458,324 @@
       },
       {
         "date": "2026-12-30",
-        "turnover": 12657.0,
+        "turnover": 13094.0,
         "margin_balance": 21809.2,
         "margin_buy": 1182.5,
-        "margin_buy_ratio": 9.34
+        "margin_buy_ratio": 9.03
       }
     ]
   },
   "erp_valuation": {
-    "cgb_10y": 1.5589,
-    "csi300_pe": 12.84,
-    "csi300_dividend_yield": 2.91,
-    "csi300_erp": 6.23,
+    "cgb_10y": 1.5641,
+    "csi300_pe": 12.93,
+    "csi300_dividend_yield": 2.76,
+    "csi300_erp": 6.17,
     "csi300_erp_percentile_5y": 46.7,
-    "dividend_pe": 9.54,
-    "dividend_yield": 4.37,
-    "dividend_erp": 8.92,
-    "dividend_erp_percentile_5y": 51.7,
+    "dividend_pe": 9.43,
+    "dividend_yield": 4.1,
+    "dividend_erp": 9.04,
+    "dividend_erp_percentile_5y": 48.3,
     "erp_mean_5y": 6.26,
     "history_5y": [
       {
         "month": "2022-01",
         "csi300_erp": 5.34,
-        "dividend_erp": 8.48
+        "dividend_erp": 8.66
       },
       {
         "month": "2022-02",
         "csi300_erp": 5.18,
-        "dividend_erp": 8.31
+        "dividend_erp": 8.49
       },
       {
         "month": "2022-03",
         "csi300_erp": 5.74,
-        "dividend_erp": 8.85
+        "dividend_erp": 9.03
       },
       {
         "month": "2022-04",
         "csi300_erp": 6.08,
-        "dividend_erp": 9.15
+        "dividend_erp": 9.33
       },
       {
         "month": "2022-05",
         "csi300_erp": 6.09,
-        "dividend_erp": 9.11
+        "dividend_erp": 9.29
       },
       {
         "month": "2022-06",
         "csi300_erp": 5.3,
-        "dividend_erp": 8.25
+        "dividend_erp": 8.43
       },
       {
         "month": "2022-07",
         "csi300_erp": 5.99,
-        "dividend_erp": 8.87
+        "dividend_erp": 9.05
       },
       {
         "month": "2022-08",
         "csi300_erp": 6.45,
-        "dividend_erp": 9.25
+        "dividend_erp": 9.43
       },
       {
         "month": "2022-09",
         "csi300_erp": 6.79,
-        "dividend_erp": 9.5
+        "dividend_erp": 9.68
       },
       {
         "month": "2022-10",
         "csi300_erp": 7.76,
-        "dividend_erp": 10.39
+        "dividend_erp": 10.57
       },
       {
         "month": "2022-11",
         "csi300_erp": 6.58,
-        "dividend_erp": 9.12
+        "dividend_erp": 9.3
       },
       {
         "month": "2022-12",
         "csi300_erp": 6.61,
-        "dividend_erp": 9.08
+        "dividend_erp": 9.26
       },
       {
         "month": "2023-01",
         "csi300_erp": 5.98,
-        "dividend_erp": 8.38
+        "dividend_erp": 8.56
       },
       {
         "month": "2023-02",
         "csi300_erp": 6.05,
-        "dividend_erp": 8.39
+        "dividend_erp": 8.57
       },
       {
         "month": "2023-03",
         "csi300_erp": 6.02,
-        "dividend_erp": 8.31
+        "dividend_erp": 8.49
       },
       {
         "month": "2023-04",
         "csi300_erp": 5.94,
-        "dividend_erp": 8.2
+        "dividend_erp": 8.38
       },
       {
         "month": "2023-05",
         "csi300_erp": 6.46,
-        "dividend_erp": 8.7
+        "dividend_erp": 8.88
       },
       {
         "month": "2023-06",
         "csi300_erp": 6.48,
-        "dividend_erp": 8.72
+        "dividend_erp": 8.9
       },
       {
         "month": "2023-07",
         "csi300_erp": 6.14,
-        "dividend_erp": 8.4
+        "dividend_erp": 8.58
       },
       {
         "month": "2023-08",
         "csi300_erp": 6.54,
-        "dividend_erp": 8.83
+        "dividend_erp": 9.01
       },
       {
         "month": "2023-09",
         "csi300_erp": 6.52,
-        "dividend_erp": 8.85
+        "dividend_erp": 9.03
       },
       {
         "month": "2023-10",
         "csi300_erp": 6.7,
-        "dividend_erp": 9.09
+        "dividend_erp": 9.27
       },
       {
         "month": "2023-11",
         "csi300_erp": 6.87,
-        "dividend_erp": 9.33
+        "dividend_erp": 9.51
       },
       {
         "month": "2023-12",
         "csi300_erp": 7.08,
-        "dividend_erp": 9.62
+        "dividend_erp": 9.8
       },
       {
         "month": "2024-01",
         "csi300_erp": 7.41,
-        "dividend_erp": 10.03
+        "dividend_erp": 10.21
       },
       {
         "month": "2024-02",
         "csi300_erp": 6.83,
-        "dividend_erp": 9.54
+        "dividend_erp": 9.72
       },
       {
         "month": "2024-03",
         "csi300_erp": 6.63,
-        "dividend_erp": 9.42
+        "dividend_erp": 9.6
       },
       {
         "month": "2024-04",
         "csi300_erp": 6.3,
-        "dividend_erp": 9.17
+        "dividend_erp": 9.35
       },
       {
         "month": "2024-05",
         "csi300_erp": 6.35,
-        "dividend_erp": 9.3
+        "dividend_erp": 9.48
       },
       {
         "month": "2024-06",
         "csi300_erp": 6.51,
-        "dividend_erp": 9.52
+        "dividend_erp": 9.7
       },
       {
         "month": "2024-07",
         "csi300_erp": 6.68,
-        "dividend_erp": 9.75
+        "dividend_erp": 9.93
       },
       {
         "month": "2024-08",
         "csi300_erp": 7.04,
-        "dividend_erp": 10.15
+        "dividend_erp": 10.33
       },
       {
         "month": "2024-09",
         "csi300_erp": 5.75,
-        "dividend_erp": 8.88
+        "dividend_erp": 9.06
       },
       {
         "month": "2024-10",
         "csi300_erp": 6.44,
-        "dividend_erp": 9.58
+        "dividend_erp": 9.76
       },
       {
         "month": "2024-11",
         "csi300_erp": 6.49,
-        "dividend_erp": 9.62
+        "dividend_erp": 9.8
       },
       {
         "month": "2024-12",
         "csi300_erp": 6.53,
-        "dividend_erp": 9.64
+        "dividend_erp": 9.82
       },
       {
         "month": "2025-01",
         "csi300_erp": 6.89,
-        "dividend_erp": 9.96
+        "dividend_erp": 10.14
       },
       {
         "month": "2025-02",
         "csi300_erp": 6.75,
-        "dividend_erp": 9.77
+        "dividend_erp": 9.95
       },
       {
         "month": "2025-03",
         "csi300_erp": 6.68,
-        "dividend_erp": 9.64
+        "dividend_erp": 9.82
       },
       {
         "month": "2025-04",
         "csi300_erp": 7.08,
-        "dividend_erp": 9.96
+        "dividend_erp": 10.14
       },
       {
         "month": "2025-05",
         "csi300_erp": 6.85,
-        "dividend_erp": 9.65
+        "dividend_erp": 9.83
       },
       {
         "month": "2025-06",
         "csi300_erp": 6.46,
-        "dividend_erp": 9.18
+        "dividend_erp": 9.36
       },
       {
         "month": "2025-07",
         "csi300_erp": 6.33,
-        "dividend_erp": 8.96
+        "dividend_erp": 9.14
       },
       {
         "month": "2025-08",
         "csi300_erp": 5.72,
-        "dividend_erp": 8.27
+        "dividend_erp": 8.45
       },
       {
         "month": "2025-09",
         "csi300_erp": 5.65,
-        "dividend_erp": 8.12
+        "dividend_erp": 8.3
       },
       {
         "month": "2025-10",
         "csi300_erp": 5.79,
-        "dividend_erp": 8.19
+        "dividend_erp": 8.37
       },
       {
         "month": "2025-11",
         "csi300_erp": 5.83,
-        "dividend_erp": 8.17
+        "dividend_erp": 8.35
       },
       {
         "month": "2025-12",
         "csi300_erp": 5.65,
-        "dividend_erp": 7.94
+        "dividend_erp": 8.12
       },
       {
         "month": "2026-01",
         "csi300_erp": 5.67,
-        "dividend_erp": 7.93
+        "dividend_erp": 8.11
       },
       {
         "month": "2026-02",
         "csi300_erp": 5.73,
-        "dividend_erp": 7.97
+        "dividend_erp": 8.15
       },
       {
         "month": "2026-03",
         "csi300_erp": 5.7,
-        "dividend_erp": 7.94
+        "dividend_erp": 8.12
       },
       {
         "month": "2026-04",
         "csi300_erp": 5.47,
-        "dividend_erp": 7.73
+        "dividend_erp": 7.91
       },
       {
         "month": "2026-05",
         "csi300_erp": 5.54,
-        "dividend_erp": 7.83
+        "dividend_erp": 8.01
       },
       {
         "month": "2026-06",
         "csi300_erp": 5.53,
-        "dividend_erp": 7.86
+        "dividend_erp": 8.04
       },
       {
         "month": "2026-07",
         "csi300_erp": 5.6,
-        "dividend_erp": 7.99
+        "dividend_erp": 8.17
       },
       {
         "month": "2026-08",
         "csi300_erp": 5.98,
-        "dividend_erp": 8.44
+        "dividend_erp": 8.62
       },
       {
         "month": "2026-09",
         "csi300_erp": 6.33,
-        "dividend_erp": 8.86
+        "dividend_erp": 9.04
       },
       {
         "month": "2026-10",
         "csi300_erp": 6.57,
-        "dividend_erp": 9.19
+        "dividend_erp": 9.37
       },
       {
         "month": "2026-11",
         "csi300_erp": 6.16,
-        "dividend_erp": 8.86
+        "dividend_erp": 9.04
       },
       {
         "month": "2026-12",
-        "csi300_erp": 6.23,
-        "dividend_erp": 8.92
+        "csi300_erp": 6.17,
+        "dividend_erp": 9.04
       }
     ]
   },
@@ -789,8 +789,8 @@
         "index_name": "沪深300",
         "net_inflow_5d": 48.6,
         "net_inflow_20d": 162.4,
-        "aum_est": 2756.3,
-        "daily_change_pct": 0.17
+        "aum_est": 2775.4,
+        "daily_change_pct": 0.87
       },
       {
         "code": "510500",
@@ -798,8 +798,8 @@
         "index_name": "中证500",
         "net_inflow_5d": 16.2,
         "net_inflow_20d": 54.8,
-        "aum_est": 922.8,
-        "daily_change_pct": 0.94
+        "aum_est": 933.0,
+        "daily_change_pct": 2.06
       },
       {
         "code": "588000",
@@ -807,8 +807,8 @@
         "index_name": "科创50",
         "net_inflow_5d": -12.4,
         "net_inflow_20d": 31.5,
-        "aum_est": 1399.8,
-        "daily_change_pct": 0.31
+        "aum_est": 1418.2,
+        "daily_change_pct": 1.63
       },
       {
         "code": "510880",
@@ -816,8 +816,8 @@
         "index_name": "上证红利",
         "net_inflow_5d": 22.8,
         "net_inflow_20d": 78.2,
-        "aum_est": 193.0,
-        "daily_change_pct": -0.71
+        "aum_est": 193.2,
+        "daily_change_pct": -0.62
       },
       {
         "code": "512050",
@@ -825,8 +825,8 @@
         "index_name": "中证A500",
         "net_inflow_5d": 34.5,
         "net_inflow_20d": 118.6,
-        "aum_est": 166.9,
-        "daily_change_pct": 0.39
+        "aum_est": 168.0,
+        "daily_change_pct": 1.08
       }
     ]
   },

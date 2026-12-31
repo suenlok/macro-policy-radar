@@ -1,11 +1,11 @@
 {
  "meta": {
-  "updated_at": "2026-12-31T10:36:31+08:00",
+  "updated_at": "2026-12-31T19:30:11+08:00",
   "trading_date": "2026-12-31",
   "data_source_status": "live",
   "schema_version": "1.2.0",
   "generator": "fetch_pboc_liquidity.py",
-  "run_slot": "09:35 校验",
+  "run_slot": "17:15 收盘",
   "sources": [
    {
     "key": "omo",
@@ -45,8 +45,7 @@
    }
   ],
   "notes": [
-   "MLF / 买断式逆回购到期暂按估算台账（items.source = seed）展示，可在 data/manual_ops.json 补录官方数据以替换。",
-   "以下字段部分日期使用代理值：shibor_1w、shibor_3m"
+   "MLF / 买断式逆回购到期暂按估算台账（items.source = seed）展示，可在 data/manual_ops.json 补录官方数据以替换。"
   ]
  },
  "daily_omo": {
@@ -72,19 +71,19 @@
   ]
  },
  "money_market": {
-  "dr007": 1.4788,
-  "r007": 1.5,
-  "dr007_minus_omo_bp": 7.9,
-  "r007_minus_dr007_bp": 2.1,
-  "shibor_on": 1.3384,
-  "shibor_1w": 1.4788,
-  "shibor_3m": 1.4,
-  "gc001_close": 1.47,
-  "cgb_10y": 1.5589,
-  "cgb_30y": 1.92,
+  "dr007": 1.5157,
+  "r007": 1.58,
+  "dr007_minus_omo_bp": 11.6,
+  "r007_minus_dr007_bp": 6.4,
+  "shibor_on": 1.3573,
+  "shibor_1w": 1.4736,
+  "shibor_3m": 1.379,
+  "gc001_close": 1.215,
+  "cgb_10y": 1.5641,
+  "cgb_30y": 1.9093,
   "tightness_percentile": 99.2,
-  "dr001": 1.3466,
-  "dr001_minus_on_bp": 9.7,
+  "dr001": 1.337,
+  "dr001_minus_on_bp": 8.7,
   "regime_label": "跨年趋紧",
   "regime_level": "neutral_tight"
  },
@@ -1389,19 +1388,19 @@
   },
   {
    "date": "2026-12-31",
-   "dr001": 1.3466,
-   "dr007": 1.4788,
-   "r007": 1.5,
+   "dr001": 1.337,
+   "dr007": 1.5157,
+   "r007": 1.58,
    "omo_rate_7d": 1.4,
-   "dr007_minus_omo_bp": 7.9,
-   "r007_minus_dr007_bp": 2.1,
+   "dr007_minus_omo_bp": 11.6,
+   "r007_minus_dr007_bp": 6.4,
    "injection": 9935.0,
    "maturity": 2115.0,
    "net_injection": 7820.0,
-   "shibor_on": 1.3384,
-   "gc001": 1.47,
-   "cgb_10y": 1.5589,
-   "cgb_30y": 1.92,
+   "shibor_on": 1.3573,
+   "gc001": 1.215,
+   "cgb_10y": 1.5641,
+   "cgb_30y": 1.9093,
    "tightness_percentile": 99.2
   }
  ]
