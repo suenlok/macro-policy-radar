@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2027-01-01T01:16:09+08:00",
+    "updated_at": "2027-01-01T16:34:57+08:00",
     "trading_date": "2026-12-31",
     "quarterly_period": "2026Q3",
     "monthly_period": "2026-11",
@@ -35,7 +35,7 @@
         "key": "banks_quote",
         "name": "上市银行 A/H 实时价、PB 与 TTM 股息",
         "status": "live",
-        "note": "腾讯实时行情 · HKD/CNY=0.8500（CFETS 即期）"
+        "note": "腾讯实时行情 · HKD/CNY=0.8496（腾讯外汇）"
       }
     ],
     "notes": [
@@ -396,8 +396,8 @@
     "ncd_minus_mlf_bp": -30.5,
     "lpr_1y": 3.0,
     "lpr_5y": 3.5,
-    "hkd_cny_rate": 0.85,
-    "hkd_cny_source": "CFETS 即期",
+    "hkd_cny_rate": 0.8496,
+    "hkd_cny_source": "腾讯外汇",
     "ncd_history_60d": [
       {
         "date": "2026-10-10",
@@ -780,10 +780,10 @@
         "a_price": 11.66,
         "a_change_pct": -1.52,
         "h_price_hkd": 10.74,
-        "h_price_cny": 9.13,
+        "h_price_cny": 9.12,
         "pb": 0.84,
         "dividend_yield": 3.46,
-        "ah_premium": 27.7
+        "ah_premium": 27.8
       },
       {
         "code": "601288",
@@ -795,7 +795,7 @@
         "h_price_cny": 6.12,
         "pb": 0.93,
         "dividend_yield": 3.18,
-        "ah_premium": 26.1
+        "ah_premium": 26.2
       },
       {
         "code": "601988",
@@ -804,10 +804,10 @@
         "a_price": 6.94,
         "a_change_pct": -1.56,
         "h_price_hkd": 6.16,
-        "h_price_cny": 5.24,
+        "h_price_cny": 5.23,
         "pb": 0.81,
         "dividend_yield": 3.4,
-        "ah_premium": 32.5
+        "ah_premium": 32.6
       },
       {
         "code": "600036",
@@ -816,7 +816,7 @@
         "a_price": 44.85,
         "a_change_pct": -0.97,
         "h_price_hkd": 55.55,
-        "h_price_cny": 47.22,
+        "h_price_cny": 47.2,
         "pb": 0.96,
         "dividend_yield": 4.49,
         "ah_premium": -5.0
