@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2027-01-01T23:16:50+08:00",
+    "updated_at": "2027-01-02T00:53:58+08:00",
     "trading_date": "2026-12-30",
     "data_source_status": "live",
     "schema_version": "1.0.0",
@@ -37,10 +37,10 @@
   },
   "market_activity": {
     "trading_date": "2026-12-30",
-    "a_share_turnover": 13094.0,
-    "turnover_rate": 1.68,
+    "a_share_turnover": 12392.0,
+    "turnover_rate": 1.26,
     "margin_balance": 21809.2,
-    "margin_buy_ratio": 9.03,
+    "margin_buy_ratio": 9.54,
     "hs_ah_premium": 133.06,
     "history_60d": [
       {
@@ -458,10 +458,10 @@
       },
       {
         "date": "2026-12-30",
-        "turnover": 13094.0,
+        "turnover": 12392.0,
         "margin_balance": 21809.2,
         "margin_buy": 1182.5,
-        "margin_buy_ratio": 9.03
+        "margin_buy_ratio": 9.54
       }
     ]
   },
